@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "sigian-base-i0",
+  "version": 1,
+  "runtimeVersion": 1,
+  "scope": "local-only",
+  "localPolicy": null,
+  "definitions": []
+}
