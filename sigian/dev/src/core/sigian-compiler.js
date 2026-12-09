@@ -400,7 +400,7 @@
       activation.trigger,
       scope === "all-powers" ? A.SIGIAN_EFFECTS.POWER_ALL : A.SIGIAN_EFFECTS.POWER,
       [
-        powerTarget(sigil.slotId, A.SIGIAN_TARGET_SIDES.ENEMY, scope, school),
+        powerTarget(sigil.slotId, sigil.config.side === "self" ? A.SIGIAN_TARGET_SIDES.SELF : A.SIGIAN_TARGET_SIDES.ENEMY, scope, school),
         signedConstantScale(sigil.slotId, -amount),
         activation.condition
       ]

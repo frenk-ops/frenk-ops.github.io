@@ -76,7 +76,8 @@
       return sentence(`Aumenta di ${amount} ${schools}${tail}`);
     }
     if (base === "subtraction") {
-      const target = cfg.scope === "all-powers" ? "tutti i Poteri nemici" : `il ${powerLabel(cfg.school || recipe?.school)} nemico`;
+      const side = cfg.side === "self" ? "proprio" : "nemico";
+      const target = cfg.scope === "all-powers" ? "tutti i Poteri nemici" : `il ${powerLabel(cfg.school || recipe?.school)} ${side}`;
       return sentence(`Riduce di ${amount} ${target}${tail}`);
     }
     if (base === "channeling") {

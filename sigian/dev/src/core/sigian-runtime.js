@@ -66,8 +66,9 @@
   A.createSigianHybridGameplayContext = function(handle, profile, selection) {
     const record = experimentalRecord(handle);
     if (!exactKeys(selection, ["schemaVersion", "id", "version", "newIds", "legacyIds"]) || selection.schemaVersion !== 1
-      || selection.version !== 1 || selection.id !== "hybrid20" || !Array.isArray(selection.newIds) || !Array.isArray(selection.legacyIds)
-      || !selection.newIds.length || !selection.legacyIds.length
+      || selection.version !== 1 || !["hybrid20", "dev-matchup"].includes(selection.id)
+      || !Array.isArray(selection.newIds) || !Array.isArray(selection.legacyIds)
+      || !selection.legacyIds.length || (selection.id === "hybrid20" && !selection.newIds.length)
       || new Set([...selection.newIds, ...selection.legacyIds]).size !== selection.newIds.length + selection.legacyIds.length)
       experimentalError("invalid-hybrid-selection");
     const native = A.getCardSet("astral-original").map(c => A.normalizeCard(c));

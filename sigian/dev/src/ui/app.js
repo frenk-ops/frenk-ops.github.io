@@ -4580,10 +4580,19 @@
   }
 
   function hybridReadabilityInfo(card, side) {
+    const definition = [...engine.state.player.hand, ...engine.state.enemy.hand].find(item => item.id === card.id) ?? card;
     return { name:cardName(card), id:firstFiveDevelopment?.uiIds?.[card.id] || card.id,
       origin:firstFiveDevelopment?.uiIds?.[card.id] ? "SIGIAN" : "ASTRAL", school:card.school,
       cost:duelCardCost(side, card), attack:displayedUnitAttack(side, card), health:card.currentHealth,
-      maxHealth:card.health, effect:cardDescription(card, side) };
+      printedAttack:hybridPrintedAttack(definition), maxHealth:definition.health ?? definition.hp, effect:cardDescription(card, side) };
+  }
+
+  function hybridPrintedAttack(card) {
+    const formula = A.getSigianFormulaFor?.(engine, card);
+    if (card.dynamicAttack || card.attack < 0 || formula?.sigils.some(sigil => sigil.effect === A.SIGIAN_EFFECTS.ATTACK_FROM_POWER)) {
+      return document.documentElement.lang === "en" ? "Dynamic" : "Dinamico";
+    }
+    return printedCardAttack(card);
   }
 
   function syncBoardUnitBadge(cell, className, enabled, title, ariaLabel, html) {
@@ -5053,6 +5062,8 @@
   }
 
   function localizedCardNameById(id, fallback = "") {
+    const devName = firstFiveDevelopment?.displayNames?.[id];
+    if (devName) return devName;
     const card = allAstralCards().find(item => item.id === id);
     return card ? cardName(card) : fallback;
   }
@@ -8403,8 +8414,10 @@
     }
     const inspectedUnit = getInspectedBoardUnit();
     const displayedCard = inspectedUnit || card;
-    const printedAttack = printedCardAttack(card);
-    renderPreviewInto(target, displayedCard, inspectedUnit ? inspectedCardSide : null);
+    const hybridDetails = Boolean(firstFiveDevelopment?.readability);
+    const printedAttack = hybridDetails ? hybridPrintedAttack(card) : printedCardAttack(card);
+    const displayHealth = hybridDetails ? card.health ?? card.hp : displayedCard.currentHealth ?? displayedCard.health;
+    renderPreviewInto(target, hybridDetails ? card : displayedCard, !hybridDetails && inspectedUnit ? inspectedCardSide : null);
     const inspectedUnitIsSick = inspectedUnit && typeof engine.isUnitSummoningSick === "function" && engine.isUnitSummoningSick(inspectedUnit, inspectedCardSide);
     if (inspectedUnitIsSick) {
       const status = document.createElement("div");
@@ -8417,7 +8430,7 @@
     $("#inspectCardAbility").innerHTML = cardDescriptionHtml(card, inspectedCardSide);
     const combatDetails = card.type === "spell" ? "" : `
       <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b>${escapeHtml(printedAttack)}</b></span>
-      <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayedCard.currentHealth ?? displayedCard.health)}</b></span>`;
+      <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayHealth)}</b></span>`;
     $("#inspectCardDetails").innerHTML = `
       <span class="detail-school"><small>${t("ui.school")}</small><b>${escapeHtml(schoolName(card.school))}</b></span>
       <span class="detail-type"><small>${t("ui.type")}</small><b>${card.type === "spell" ? t("ui.spell") : t("ui.creature")}</b></span>
@@ -8425,7 +8438,7 @@
       ${combatDetails}`;
     const previewCombatMeta = card.type === "spell" ? "" : `
         <div><small>${t("ui.attack")}</small><strong>${escapeHtml(printedAttack)}</strong></div>
-        <div><small>${t("cards.health")}</small><strong>${escapeHtml(displayedCard.currentHealth ?? displayedCard.health)}</strong></div>`;
+        <div><small>${t("cards.health")}</small><strong>${escapeHtml(displayHealth)}</strong></div>`;
     const rarity = card.level >= 8 ? t("cards.legendary") : card.level >= 6 ? t("cards.rare") : t("cards.common");
     $("#inspectCardMeta").innerHTML = `
       <div class="inspect-meta-grid">

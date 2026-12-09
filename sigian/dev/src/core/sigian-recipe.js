@@ -288,7 +288,14 @@
         }
       }
 
-      validateConfigAgainstSchema(recipeSigil.config, definition.configSchema, label, errors);
+      const experimentalSelfSubtraction = recipeSigil.sigilId === "subtraction"
+        && options.allowExperimentalLocal === true
+        && A.isSigianExperimentalIdentity?.(recipe.id)
+        && recipeSigil.config.scope === "power";
+      const configSchema = experimentalSelfSubtraction
+        ? { ...definition.configSchema, side: ["self"] }
+        : definition.configSchema;
+      validateConfigAgainstSchema(recipeSigil.config, configSchema, label, errors);
 
       const seenFamilies = new Set();
       (recipeSigil.modifiers || []).forEach((modifier, modifierIndex) => {

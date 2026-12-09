@@ -3,6 +3,29 @@
  A.createHybrid20Readability=function(){
   document.body.classList.add('hybrid20-readable');
   const style=document.createElement('style');style.textContent=`
+  body.hybrid20-readable.first-five-dev-active.ui-classic #gameView #battlePanel:not(.hidden) {
+    position:fixed!important;
+    inset-inline:0!important;
+    bottom:auto!important;
+    top:var(--hybrid-battle-top,42px)!important;
+    height:calc(100dvh - var(--hybrid-battle-top,42px) - env(safe-area-inset-bottom))!important;
+    max-height:calc(100dvh - var(--hybrid-battle-top,42px) - env(safe-area-inset-bottom))!important;
+  }
+  body.hybrid20-readable #battlePanel .classic-duel-body {
+    overflow-y:auto!important;
+    touch-action:pan-y;
+  }
+  @media(max-width:820px) {
+    body.hybrid20-readable #playerHand.hand-showcase.classic-hand-grid[data-card-count] {
+      --hand-overlap:0px;
+      --mobile-card-size:clamp(54px, 17vw, 94px);
+      gap:3px!important;
+      justify-content:safe center!important;
+      overflow-x:auto!important;
+      touch-action:pan-x;
+    }
+    body.hybrid20-readable #playerHand .game-card { transform:none!important;touch-action:pan-x }
+  }
   body.hybrid20-readable .hybrid-unit-label{position:absolute!important;inset:0 0 25px!important;z-index:12;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:7px;background:linear-gradient(145deg,#102e40f5,#091622eb);color:#f7fcff;text-align:center;pointer-events:none;border-left:4px solid var(--hybrid-school,#76d5dd);box-sizing:border-box}
   body.hybrid20-readable .unit>.summoning-sickness-badge,body.hybrid20-readable .unit>.control-state-badge,body.hybrid20-readable .unit>.multi-target-badge{z-index:24!important}
   body.hybrid20-readable .hybrid-unit-label[data-origin="ASTRAL"]{background:linear-gradient(145deg,#41341cf2,#17180feb);color:#fff5d6}
@@ -20,7 +43,7 @@
   const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Chiudi dettaglio carta');close.onclick=()=>{sheet.hidden=true;};
   const badge=document.createElement('span');badge.className='hybrid-origin';const title=document.createElement('h2'),details=document.createElement('dl'),text=document.createElement('p');text.dataset.hybridEffect='true';sheet.append(close,badge,title,details,text);document.body.append(sheet);
   const schools={fire:'Pyrax · Fuoco',water:'Umiria · Acqua',air:'Vailis · Aria',nature:'Gaeron · Terra',death:'Nekiria · Morte'},colors={fire:'#f5a269',water:'#6cceff',air:'#c6b4ff',nature:'#a3da8a',death:'#ddafe7'};
-  function inspect(info){title.textContent=info.name;badge.textContent=info.origin;details.replaceChildren();for(const [label,value]of [['ID',info.id],['Scuola',schools[info.school]],['Costo',info.cost],['ATT',info.attack??'—'],['Vita',info.health==null?'—':info.health+' / '+info.maxHealth]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(value);details.append(dt,dd);}text.textContent=info.effect;sheet.hidden=false;}
+  function inspect(info){title.textContent=info.name;badge.textContent=info.origin;details.replaceChildren();for(const [label,value]of [['ID',info.id],['Scuola',schools[info.school]],['Costo',info.cost],['ATT base',info.printedAttack??'—'],['Vita massima',info.maxHealth??'—']]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(value);details.append(dt,dd);}text.textContent=info.effect;sheet.hidden=false;}
   function decorate(cell,info){let label=cell.querySelector('.hybrid-unit-label');if(!label){label=document.createElement('span');label.className='hybrid-unit-label';cell.append(label);}label.dataset.origin=info.origin;label.style.setProperty('--hybrid-school',colors[info.school]);label.replaceChildren();const identity=document.createElement('span');identity.className='hybrid-identity';const origin=document.createElement('span');origin.className='hybrid-origin';origin.textContent=info.origin;const id=document.createElement('span');id.className='hybrid-id';id.textContent=info.id;identity.append(origin,id);const name=document.createElement('strong');name.className='hybrid-name';name.textContent=info.name;const school=document.createElement('span');school.className='hybrid-school';school.textContent=schools[info.school];label.append(identity,name,school);cell.setAttribute('aria-label',info.name+' · '+info.id+' · '+info.origin+' · '+schools[info.school]+' · ATT '+info.attack+' · Vita '+info.health);cell.title=info.name+' · '+info.id;}
   return {inspect,decorate};
  };
