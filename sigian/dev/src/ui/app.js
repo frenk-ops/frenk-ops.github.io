@@ -61,6 +61,20 @@
   };
 
   let engine = null;
+  let forgeMenuWarmupScheduled = false;
+  let forgeMenuWarmupStarted = false;
+  function scheduleForgeMenuWarmup() {
+    if (!A.SIGIAN_FORGE_STATIC_RUNTIME || forgeMenuWarmupScheduled || forgeMenuWarmupStarted || engine) return;
+    forgeMenuWarmupScheduled = true;
+    const warm = () => {
+      forgeMenuWarmupScheduled = false;
+      if (forgeMenuWarmupStarted || engine || !$("#playView")?.classList.contains("active")) return;
+      forgeMenuWarmupStarted = true;
+      A.prepareSigianForgeMath?.().catch(() => {});
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 1500 });
+    else window.setTimeout(warm, 150);
+  }
   let swapSelectedTargets = [];
   let duelCommandSession = null;
   let firstFiveDevelopment = null;
@@ -2937,7 +2951,8 @@
     }
     if (name === "academy") renderAcademy();
     if (name === "tournament") renderTournament();
-    if (name === "cards") A.SigianArchiveBrowser?.render?.($("#cardsContent"), "collection");
+    if (name === "cards") renderCollectionPanels();
+    if (name === "play") scheduleForgeMenuWarmup();
     if (name === "inventory") A.SigianArchiveBrowser?.render?.($("#inventoryContent"), "inventory");
     if (name === "chronicles") A.SigianArchiveBrowser?.render?.($("#chroniclesContent"), "chronicles");
     if (name === "forge") {
@@ -4558,7 +4573,7 @@
       inspectedCardId = currentUnit.id;
       inspectedCardSide = side;
       inspectedCardInstanceId = currentUnit.instanceId;
-      renderCollectionPanels();
+      renderInspectPanel();
       if (event?.type === "click" || !isMobileDuelLayout())
         firstFiveDevelopment?.readability?.inspect(hybridReadabilityInfo(currentUnit, side));
     };
@@ -8432,9 +8447,12 @@
     const hybridDetails = Boolean(firstFiveDevelopment?.readability);
     const printedAttack = hybridDetails ? hybridPrintedAttack(card) : printedCardAttack(card);
     const displayHealth = hybridDetails ? card.health ?? card.hp : displayedCard.currentHealth ?? displayedCard.health;
-    renderPreviewInto(target, hybridDetails ? card : displayedCard, !hybridDetails && inspectedUnit ? inspectedCardSide : null);
+    // The classic compatibility preview is hidden; the footer text remains live.
+    if (!target.closest(".classic-hidden-ui-support")) {
+      renderPreviewInto(target, hybridDetails ? card : displayedCard, !hybridDetails && inspectedUnit ? inspectedCardSide : null);
+    } else if (target.childNodes.length) target.replaceChildren();
     const inspectedUnitIsSick = inspectedUnit && typeof engine.isUnitSummoningSick === "function" && engine.isUnitSummoningSick(inspectedUnit, inspectedCardSide);
-    if (inspectedUnitIsSick) {
+    if (inspectedUnitIsSick && !target.closest(".classic-hidden-ui-support")) {
       const status = document.createElement("div");
       status.className = "summoning-sickness-preview";
       status.setAttribute("role", "status");
@@ -8522,6 +8540,11 @@
   }
 
   function renderCollectionPanels() {
+    if (!$("#cardsView")?.classList.contains("active")) return;
+    if (A.SigianArchiveBrowser) {
+      A.SigianArchiveBrowser.render?.($("#cardsContent"), "collection");
+      return;
+    }
     const allCards = allAstralCards();
     buildCollectionFilterButtons();
     const filtered = applyCollectionFilters(allCards);
@@ -8530,16 +8553,10 @@
     const grid = $("#collectionGrid");
     const status = $("#collectionStatus");
     if (status) status.textContent = t("cards.shown", { shown: filtered.length, total: allCards.length });
-    if (quick) {
-      quick.innerHTML = "";
-      filtered.slice(0, 18).forEach(card => quick.appendChild(buildCollectionTile(card, true)));
-    }
-    if (grid) {
-      grid.innerHTML = "";
-      filtered.forEach(card => grid.appendChild(buildCollectionTile(card, false)));
-    }
-    renderInspectPanel();
-    if (!A.SigianArchiveBrowser) renderCollectionPage();
+    // Legacy support nodes live in an aria-hidden duel subtree, not the archive.
+    if (quick) quick.replaceChildren();
+    if (grid) grid.replaceChildren();
+    renderCollectionPage();
   }
 
   function renderCollectionCardPreview(card) {
@@ -8883,7 +8900,7 @@
         inspectedCardId = card.id;
         inspectedCardSide = "player";
         inspectedCardInstanceId = null;
-        renderCollectionPanels();
+        renderInspectPanel();
         return;
       }
       if (busy || !canDrag) return;
@@ -8958,7 +8975,7 @@
       clone.querySelector(".keyword").textContent = visibleCardKeyword(card);
       clone.querySelector(".stats").textContent = card.type === "spell" ? `${firstFiveDevelopment ? "DEV C"+cost : "Lv "+card.level}` : `Lv ${card.level} · ⚔ ${card.attack} · ♥ ${card.health}`;
       decorateSigianHandCard(clone, card);
-      const inspectHandCard = () => { inspectedCardId = card.id; inspectedCardSide = "player"; inspectedCardInstanceId = null; renderCollectionPanels(); };
+      const inspectHandCard = () => { inspectedCardId = card.id; inspectedCardSide = "player"; inspectedCardInstanceId = null; renderInspectPanel(); };
       clone.addEventListener("mouseenter", inspectHandCard);
       clone.addEventListener("focus", inspectHandCard);
       clone.addEventListener("pointerdown", event => startMobileHandGesture(event, card, playable));
@@ -9021,7 +9038,7 @@
         inspectedCardId = card.id;
         inspectedCardSide = "enemy";
         inspectedCardInstanceId = null;
-        renderCollectionPanels();
+        renderInspectPanel();
       };
       chip.addEventListener("mouseenter", inspect);
       chip.addEventListener("focus", inspect);
@@ -9101,7 +9118,7 @@
     const enemyManaOrb = $("#enemyManaOrb");
     if (playerManaOrb) playerManaOrb.textContent = `${playerTotalMana}/${playerGrowth >= 0 ? "+" : ""}${playerGrowth}`;
     if (enemyManaOrb) enemyManaOrb.textContent = `${enemyTotalMana}/${enemyGrowth >= 0 ? "+" : ""}${enemyGrowth}`;
-    renderCollectionPanels();
+    renderInspectPanel();
   }
 
   const supportsHoverPreview = (() => {
@@ -9135,7 +9152,7 @@
     inspectedCardId = cardId;
     inspectedCardSide = "player";
     inspectedCardInstanceId = null;
-    renderCollectionPanels();
+    renderInspectPanel();
     if (!engine || busy) return;
     const swapCard = engine.getCard("player", cardId);
     if (swapCard && A.getSigianSwapChoices?.(engine, "player", swapCard) != null) {
@@ -11561,6 +11578,7 @@
     if ($("#optionsCardArtStyle")) $("#optionsCardArtStyle").value = cardArtStyle;
     document.body.dataset.cardArtStyle = cardArtStyle;
     renderCollectionPanels();
+    if (engine && $("#gameView")?.classList.contains("active")) renderInspectPanel();
   });
   $("#cardArtStyleSelect").value = cardArtStyle;
   localStorage.setItem("sigian.cardArtStyle", "new");
@@ -11575,11 +11593,8 @@
   renderRuleset();
   inspectedCardId = allAstralCards()[0]?.id || null;
   collectionSelectedCardId = inspectedCardId;
-  renderCollectionPanels();
   const presentAcademySummons = shouldAutoPresentAcademySummons();
   switchView(presentAcademySummons ? "academy" : rememberedView());
-  // Load a small versioned asset, not Oracle simulations or calibration work.
-  if (A.SIGIAN_FORGE_STATIC_RUNTIME) A.prepareSigianForgeMath?.().catch(() => {});
   if (presentAcademySummons) openAcademySummons();
   let restoredRemoteRoom = false;
   try {
