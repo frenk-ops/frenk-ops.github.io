@@ -4929,37 +4929,28 @@
     wrapper.appendChild(status);
 
     if (firstFiveDevelopment?.recipes[card?.id]) {
-      const approved = A.resolveSigianFormulaArtwork?.(card);
-      if (approved && UI_MODE !== "essential") {
-        wrapper.dataset.artworkId = approved.id;
-        wrapper.dataset.artState = "development-artwork-loading";
-        const missing = () => {
-          wrapper.classList.remove("has-image");
-          wrapper.classList.add("art-placeholder", "first-five-dev-art");
-          wrapper.dataset.artState = "development-artwork-unavailable";
-          fallback.querySelector("small").textContent = "ART DEV";
-          wrapper.title = "Illustrazione non disponibile";
-        };
-        img.onload = () => {
-          wrapper.classList.add("has-image");
-          wrapper.classList.remove("art-error", "art-placeholder");
-          wrapper.dataset.artState = "development-artwork-loaded";
-        };
-        img.onerror = missing;
-        img.src = approved.path + "?art=" + approved.revision;
-        return wrapper;
-      }
-      // These admitted local definitions have no approved artwork assignment.
-      // Do not send their development IDs through the legacy asset URL guesses.
+      const art = A.resolveSigianFormulaArtwork?.(card, variant);
       wrapper.classList.add("art-placeholder", "first-five-dev-art");
       wrapper.dataset.artState = "development-artwork-unassigned";
-      wrapper.title = "Segnaposto di sviluppo · illustrazione non assegnata";
       fallback.querySelector("small").textContent = "ART DEV";
-      fallback.setAttribute("aria-label", wrapper.title);
-      if (!developmentArtNotices.has(card.id)) {
-        developmentArtNotices.add(card.id);
-        console.info("FIRST5 artwork unassigned; development placeholder", { cardId: card.id });
-      }
+      if (!art || UI_MODE === "essential") return wrapper;
+      if (art.id) wrapper.dataset.artworkId = art.id;
+      const show = async (src, state) => {
+        if (!src || !(await A.loadSigianFormulaArtwork(src))) return false;
+        img.src = src;
+        wrapper.classList.add("has-image");
+        wrapper.classList.remove("art-error", "art-placeholder", "first-five-dev-art");
+        wrapper.dataset.artState = state;
+        return true;
+      };
+      (async () => {
+        if (art.primary) {
+          if (art.tier === "large" && art.medium) await show(art.medium, "development-artwork-loaded");
+          if (await show(art.primary, "development-artwork-loaded")) return;
+          if (wrapper.classList.contains("has-image")) return;
+        }
+        await show(art.placeholder, "development-school-placeholder");
+      })();
       return wrapper;
     }
 
