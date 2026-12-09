@@ -4936,8 +4936,11 @@
       if (!art || UI_MODE === "essential") return wrapper;
       if (art.id) wrapper.dataset.artworkId = art.id;
       const show = async (src, state) => {
-        if (!src || !(await A.loadSigianFormulaArtwork(src))) return false;
-        img.src = src;
+        if (!src) return false;
+        const loaded = await A.loadSigianFormulaArtwork(src);
+        if (!loaded) return false;
+        if (!wrapper.isConnected) return true;
+        img.src = loaded;
         wrapper.classList.add("has-image");
         wrapper.classList.remove("art-error", "art-placeholder", "first-five-dev-art");
         wrapper.dataset.artState = state;
@@ -4948,8 +4951,9 @@
           if (art.tier === "large" && art.medium) await show(art.medium, "development-artwork-loaded");
           if (await show(art.primary, "development-artwork-loaded")) return;
           if (wrapper.classList.contains("has-image")) return;
+          wrapper.dataset.artState = "development-artwork-load-failed";
         }
-        await show(art.placeholder, "development-school-placeholder");
+        await show(art.placeholder, art.id ? "development-artwork-failed-school-placeholder" : "development-school-placeholder");
       })();
       return wrapper;
     }
