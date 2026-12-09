@@ -4929,6 +4929,26 @@
     wrapper.appendChild(status);
 
     if (firstFiveDevelopment?.recipes[card?.id]) {
+      const approved = A.resolveSigianFormulaArtwork?.(card);
+      if (approved && UI_MODE !== "essential") {
+        wrapper.dataset.artworkId = approved.id;
+        wrapper.dataset.artState = "development-artwork-loading";
+        const missing = () => {
+          wrapper.classList.remove("has-image");
+          wrapper.classList.add("art-placeholder", "first-five-dev-art");
+          wrapper.dataset.artState = "development-artwork-unavailable";
+          fallback.querySelector("small").textContent = "ART DEV";
+          wrapper.title = "Illustrazione non disponibile";
+        };
+        img.onload = () => {
+          wrapper.classList.add("has-image");
+          wrapper.classList.remove("art-error", "art-placeholder");
+          wrapper.dataset.artState = "development-artwork-loaded";
+        };
+        img.onerror = missing;
+        img.src = approved.path + "?art=" + approved.revision;
+        return wrapper;
+      }
       // These admitted local definitions have no approved artwork assignment.
       // Do not send their development IDs through the legacy asset URL guesses.
       wrapper.classList.add("art-placeholder", "first-five-dev-art");

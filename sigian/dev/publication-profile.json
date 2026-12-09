@@ -16,8 +16,8 @@
     "legacy": 5
   },
   "seed": "sigian-hybrid-20-v1",
-  "files": 115,
-  "bytes": 45241573,
+  "files": 121,
+  "bytes": 59866226,
   "integrity": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/audio/bgm.ogg": "f0b97a9eea0a183a383e205eab915167d0b52b92f5ba16f3ec83a94b3db4bafd",
@@ -38,6 +38,11 @@
     "assets/cards/remastered/astral_earth_04.png": "490a79d4cf43698bf1dd9437a150f201b6d359b94ce4c1a5444b8b37c3ee9550",
     "assets/cards/remastered/astral_fire_02.png": "b45c5c9062b3e2105bfd631970e281f0cf29ee1b62de6c737fbeb173f6c0aafe",
     "assets/cards/remastered/astral_fire_04.png": "96e5d1c9574c012a19c28f7f7091ea4f9b986580b25142d77a97bdd7e1da7b2e",
+    "assets/formula-art/lot01/G01.png": "7260447008472f7c1d8dd0bf18e7dea18960e8ff8fa08f1f0ee73dbad6893f2b",
+    "assets/formula-art/lot01/N08.png": "aa5fc7b9c452c1b5746dea120e54f4f3292399ea101e403e7924aab1c68cb044",
+    "assets/formula-art/lot01/P01.png": "80f1224cbec26bae28ba9ec56f30585f6a3df285f79f7335a4863e3a39f52894",
+    "assets/formula-art/lot01/U01.png": "088df1dd01fa764230f9dceb88a4b8e13f80a9aebd09d6fd02182831b4e254c7",
+    "assets/formula-art/lot01/V06.png": "aa2d1f646e591de14b9d10a22d65015d7c9f350191f0b566bf4b7b7c918d333f",
     "assets/ui/original-combat/slot.png": "a06f43a946c6a706977d0a7a5cb05227df1dbf19e087f225433f8e700e9d46b8",
     "assets/ui/portraits/alice.png": "665d3060eec0bdf53abc41575d8f0bd141e47b650e88cfb7464e3fa98e1a6835",
     "assets/ui/portraits/cooler.png": "bd6750713ed18485a4a28e32301d0032e08886335402b142cac1ed0d03b33134",
@@ -49,8 +54,9 @@
     "forge-lab-designer.css": "705ce48386777d078477001f8925065b556d293992656fc447657adbade95461",
     "forge-lab-magic.css": "13af822d92f1867984c9e6567a95defaddb6bb21fb57c46b2b91cbb93421b6b9",
     "forge-ui-lab.css": "6fd52bc3838a2ead8237908fbd388e8f126a0b53dcfdff98e874fd8b281ddcc2",
-    "index.html": "51331d62e8ef5320b656f1d564552b32e2bf780199e8aa4842cc7bccdbcf709d",
+    "index.html": "a0265777b85689b956f8f22bb8ae18b242ae322cddcc49d9c6917b33ac0cd0bd",
     "preview/dev-matchups.js": "1b4c6e193b27dab74af3cb168cd90c7cc869b0db45c4b37cac7e4225e56361cd",
+    "preview/formula-artwork.js": "da00645016e30f37f6fece67efd769a62f3a1280c29e0a6e2c786d29f8c47595",
     "preview/hybrid20-controller.js": "08116a388daa5a7fe3ed7bfed8683562b3c66ffdd94316b91f326d36eb50b2ad",
     "preview/hybrid20-payload.js": "bb92b08e2318f63f70cab8e8e318241ba2a50a6837f8e2c61c88bdb6b93b07df",
     "preview/hybrid20-readability.js": "c80fdf4a9e453270dd018441dd14e1d7ce7839dba28fbe9484135f1e278ef3b7",
@@ -123,7 +129,7 @@
     "src/i18n/index.js": "6ae2b78af5605bb532e9bf0d0fcbe619691ec1fd1053ee3a289d33c1a4e0a20e",
     "src/i18n/it.js": "5e42d2254449e71c1ab259ab38461a4e21ba8c1d0f85364ec9bf9f045493b892",
     "src/i18n/ui-labels.js": "8cac679d73a9d4e478cc652ad2961015b339a106a3614bdea2660ac0d97e0165",
-    "src/ui/app.js": "1896c64970ef5162619de76c3ce35647b133c735bd1ed31a88287560498c9fbf",
+    "src/ui/app.js": "ab948260417a78c8c2c0ab946507fe787ecf184dff4e7d5771d74633d6469c33",
     "src/ui/archive-browser.js": "3992671b0dab54d844f467655f54c9eda1be2117439c83774fa1c57ba5d72c45",
     "src/ui/forge-lab-approved-design.js": "c96fa3c5ed6709bcc050300f01a9777ee259a7bb0d9033baf059cefc5a41fd9c",
     "src/ui/forge-lab-designer.js": "03ed85c2856ee1aeda15a3a44d3e939723e82e9c9318e86c20cc4e79c73522ad",
@@ -134,5 +140,13 @@
     "src/ui/pause-menu.js": "f3b2284478fb2c6387516c6853b18cf89a94524302d08de9c0bff0e6950910fb",
     "src/ui/tournament-view.js": "edd1f55d2f4a668081a5f30e32d5123fc7aca1dd971fa21c3a0f5372e685a61e",
     "styles.css": "fa0ff831e15cbda3d497f633d41a140e19c5e1fbc8df30dcd7eac0578712235c"
+  },
+  "artworkOverlay": {
+    "sourceCommit": "e4da86180ab40e4a6e4cc8a5327db4ab489810e6",
+    "basePagesCommit": "b52e898ed661c8c0a11d85137676eeb53e5421f9",
+    "assetCount": 5,
+    "format": "approved-original-png",
+    "assetHashes": "recorded-master-sha256-and-matching-git-blob",
+    "browserValidation": "NOT_RUN"
   }
 }
