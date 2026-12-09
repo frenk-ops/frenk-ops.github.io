@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "kind": "sigian-artwork-catalog",
+  "status": "APPROVED_ART_CANDIDATE_IDENTIFIERS_NOT_RUNTIME",
+  "locales": [
+    "it",
+    "en"
+  ],
+  "artworks": [
+    {
+      "id": "ART-000001",
+      "originFormulaId": "SIG-000001",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Schegge del Crogiolo",
+        "en": "Crucible Shards"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [
+        "fire"
+      ],
+      "tags": [
+        "forge",
+        "fire",
+        "shards"
+      ],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot01/P01.png",
+        "gitBlob": "97802ae2231e6b82b991c4ebb955b422188aae3c",
+        "sha256": "80f1224cbec26bae28ba9ec56f30585f6a3df285f79f7335a4863e3a39f52894",
+        "sha256Verification": "RECORDED_ORIGINAL_NOT_REHASHED"
+      },
+      "distribution": {
+        "filename": "ART-000001.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "legacyDevPath": "assets/formula-art/lot01/P01.png",
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000002",
+      "originFormulaId": "SIG-000014",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Richiamo della Sorgente",
+        "en": "Call of the Spring"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [
+        "water"
+      ],
+      "tags": [
+        "water",
+        "healing"
+      ],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot01/U01.png",
+        "gitBlob": "6f3283f51530ccea0ae03d9908da1c478ea204e1",
+        "sha256": "088df1dd01fa764230f9dceb88a4b8e13f80a9aebd09d6fd02182831b4e254c7",
+        "sha256Verification": "RECORDED_ORIGINAL_NOT_REHASHED"
+      },
+      "distribution": {
+        "filename": "ART-000002.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "legacyDevPath": "assets/formula-art/lot01/U01.png",
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000003",
+      "originFormulaId": "SIG-000032",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Scarica elettrica",
+        "en": "Lightning Discharge"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [
+        "air"
+      ],
+      "tags": [
+        "air",
+        "lightning"
+      ],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot01/V06.png",
+        "gitBlob": "3284fad08f492049cca8dd144a74590afa0552df",
+        "sha256": "aa2d1f646e591de14b9d10a22d65015d7c9f350191f0b566bf4b7b7c918d333f",
+        "sha256Verification": "RECORDED_ORIGINAL_NOT_REHASHED"
+      },
+      "distribution": {
+        "filename": "ART-000003.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "legacyDevPath": "assets/formula-art/lot01/V06.png",
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000004",
+      "originFormulaId": "SIG-000040",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Custode delle Radici",
+        "en": "Guardian of the Roots"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [
+        "roots",
+        "stone",
+        "vitality"
+      ],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot01/G01.png",
+        "gitBlob": "a823f2c06956d6acd985df9800f043c73c8da7aa",
+        "sha256": "7260447008472f7c1d8dd0bf18e7dea18960e8ff8fa08f1f0ee73dbad6893f2b",
+        "sha256Verification": "RECORDED_ORIGINAL_NOT_REHASHED"
+      },
+      "distribution": {
+        "filename": "ART-000004.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "legacyDevPath": "assets/formula-art/lot01/G01.png",
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000005",
+      "originFormulaId": "SIG-000060",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Fauce Spirituale",
+        "en": "Spiritual Maw"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [
+        "death"
+      ],
+      "tags": [
+        "resonance",
+        "drain"
+      ],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot01/N08.png",
+        "gitBlob": "70aa30685fb0a1d05ed5975bc045fa6a0f6b95a9",
+        "sha256": "aa5fc7b9c452c1b5746dea120e54f4f3292399ea101e403e7924aab1c68cb044",
+        "sha256Verification": "RECORDED_ORIGINAL_NOT_REHASHED"
+      },
+      "distribution": {
+        "filename": "ART-000005.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "legacyDevPath": "assets/formula-art/lot01/N08.png",
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000006",
+      "originFormulaId": "SIG-000003",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Rito della Prima Fiamma",
+        "en": "Rite of the First Flame"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [
+        "fire"
+      ],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot02/P03.png",
+        "gitBlob": "895a16877ee98df650e255dd7009fe98458ff541",
+        "sha256": "fe9a0aaffc0308db166a260862b9f0acf2476ce1613f39899a47fd1739c64570",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000006.webp",
+        "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000007",
+      "originFormulaId": "SIG-000015",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Intessitore degli Abissi",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot02/U02.png",
+        "gitBlob": "ecd71fb25e6f439cd2e76dfc1e3682dc95f82e3e",
+        "sha256": "793472cd71b5566831ee03707fc335065a72cc92cffb6c321903ded401c638ff",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000007.webp",
+        "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000008",
+      "originFormulaId": "SIG-000028",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Antilope alata",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot02/V02.png",
+        "gitBlob": "1e64b0c3f85f872200a37ef751440ad46be67b61",
+        "sha256": "3e349d834f02a179d811921948c8672242a621ba9a6f917efeabba2e48031c1e",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000008.webp",
+        "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000009",
+      "originFormulaId": "SIG-000041",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Spirito delle Faglie",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot02/G02.png",
+        "gitBlob": "dbcf5d9e736dddad745aff64340099e47b815d9e",
+        "sha256": "b8ab92c670aafdab323db070bfe8de1331a5aa5fe5ef5d8250ab6b73ac96b414",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000009.webp",
+        "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000010",
+      "originFormulaId": "SIG-000054",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Memoria Incarnata",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot02/N02.png",
+        "gitBlob": "34bd91a67a587c5086111045cb02f81470121849",
+        "sha256": "f423643bab7ee3b4b28bf12ad4e9e820ad9572b1bd0af7642b4b832ae148ca3f",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000010.webp",
+        "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
+      },
+      "approval": "APPROVED_ART"
+    }
+  ]
+}

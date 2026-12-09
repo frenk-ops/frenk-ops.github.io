@@ -189,6 +189,10 @@
       if (options.gameplayProfile === undefined || stableStringify(replay.sigianGameplay) !== stableStringify(options.gameplayProfile)) throw new Error("SIGIAN experimental: replay-gameplay-mismatch");
     }
     const engine = A.GameEngine.fromSnapshot(replay.initialSnapshot, cards, options);
+    if (options.grimoireId) {
+      const runtime = A.installSigianGrimoireRuntime(engine, options.grimoireId);
+      if (!runtime.ready) throw new Error("Grimorio personale non disponibile per il replay.");
+    }
     const session = new CommandSession(engine, {
       matchId: replay.matchId,
       protocolVersion: replay.protocolVersion,

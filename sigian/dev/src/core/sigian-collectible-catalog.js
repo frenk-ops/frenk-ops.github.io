@@ -128,7 +128,8 @@
     name:"Danno Potere Incantatore",
     baseSigilId:"damage",
     family:"damage-power",
-    intensityBands:{ 1:[0], 2:[0], 3:[0] },
+    // Keep the historical zero offset available for saved compositions.
+    intensityBands:{ ...DAMAGE_BANDS, 1:[0,...DAMAGE_BANDS[1]], 2:[0,...DAMAGE_BANDS[2]], 3:[0,...DAMAGE_BANDS[3]] },
     presetConfig:{ when:"onDeploy", target:"enemy-hero" },
     modifierByGrade:POWER_SCALE_BY_GRADE,
     hiddenConfigKeys:["when","target","selector"],
@@ -140,7 +141,8 @@
     name:"Onda Creature",
     baseSigilId:"wave",
     family:"area-damage",
-    intensityBands:AREA_BANDS,
+    grades:[1,2,3,4,5],
+    intensityBands:{ ...AREA_BANDS, 4:[11,12,13,14,15], 5:[16,17,18,19,20] },
     presetConfig:{ when:"onDeploy", scope:"field" },
     hiddenConfigKeys:["when","scope"],
     hiddenModifierFamilies:["scaling"]
@@ -299,7 +301,8 @@
     name:"Infusione",
     baseSigilId:"infusion",
     family:"power-gain",
-    intensityBands:SMALL_RESOURCE_BANDS,
+    // Keep intensity 2 readable for existing Grade II compositions.
+    intensityBands:{ ...SMALL_RESOURCE_BANDS, 2:[2,4,5,6] },
     schoolConfig:schoolId => ({ when:"onDeploy", schools:[schoolId] }),
     hiddenConfigKeys:["when","schools"]
   });
@@ -405,7 +408,7 @@
     baseSigilId:"protection",
     family:"protection",
     atomic:true,
-    presetConfig:{ mode:"halve", targetScope:"hero", stacking:"per-copy" },
+    presetConfig:{ mode:"halve", targetScope:"hero", stacking:"presence" },
     hiddenConfigKeys:["mode","targetScope","stacking","threshold"]
   });
   addGraded({
@@ -443,7 +446,7 @@
     baseSigilId:"combat-fury",
     family:"combat-amplification",
     atomic:true,
-    presetConfig:{ mode:"multiplier", numerator:3, denominator:2, stacking:"per-copy" },
+    presetConfig:{ mode:"multiplier", numerator:3, denominator:2, stacking:"presence" },
     hiddenConfigKeys:["mode","numerator","denominator","stacking"]
   });
   add({

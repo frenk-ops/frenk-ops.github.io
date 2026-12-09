@@ -649,6 +649,8 @@
       throw new Error(`FormulaRecipe non valida: ${validation.errors.join("; ")}`);
     }
     const recipe = validation.recipe;
+    const personalDamageThreshold = options.allowPersonalDamageThreshold === true
+      && A.supportsSigianPersonalDamageThreshold?.(recipe);
     const technicalSigils = [];
     recipe.sigils.forEach(recipeSigil => {
       const definition = A.getCanonicalSigil(recipeSigil.sigilId);
@@ -658,7 +660,17 @@
       }
       const compiled = compiler({
         recipe,
-        sigil: recipeSigil,
+        sigil: options.allowPersonalFriendlyWave === true && A.supportsSigianFriendlyWaveSpell?.(recipe)
+          ? { ...recipeSigil, modifiers: [...recipeSigil.modifiers, {
+            id: "constraint-friendly-fire-power-threshold",
+            params: { school: recipe.constraint.school, op: "lt", value: recipe.constraint.threshold }
+          }] }
+          : personalDamageThreshold
+            ? { ...recipeSigil, modifiers: [...recipeSigil.modifiers, {
+              id: "activation-power-threshold",
+              params: { side:"self", school:recipe.constraint.school, op:"gte", value:recipe.constraint.threshold }
+            }] }
+            : recipeSigil,
         definition,
         context: options
       });
@@ -667,6 +679,30 @@
       }
       technicalSigils.push(...compiled);
     });
+
+    const tribute = recipe.constraint;
+    if ((options.allowPersonalTribute === true || (options.validation?.allowExperimentalLocal === true
+      && A.isSigianExperimentalIdentity?.(recipe.id)))
+      && A.supportsSigianTributeSpell?.(recipe)) {
+      technicalSigils.push(A.createSigil({
+        id: "constraint:tribute-school", kind: A.SIGIAN_SIGIL_KINDS.EFFECT,
+        trigger: recipe.type === "spell" ? "onPlay" : "onSummon", effect: A.SIGIAN_EFFECTS.POWER,
+        modifiers: [
+          powerTarget("constraint:tribute-school", A.SIGIAN_TARGET_SIDES.SELF, "power", tribute.school),
+          signedConstantScale("constraint:tribute-school", -tribute.intensity),
+          configModifier("constraint:tribute-school", { tributeFallback: true })
+        ]
+      }));
+    }
+
+    if (options.allowPersonalErosion === true && A.supportsSigianPersonalErosion?.(recipe)) {
+      const { school, intensity } = recipe.constraint;
+      const id = "constraint:erosion-school";
+      technicalSigils.push(A.createSigil({
+        id, kind:A.SIGIAN_SIGIL_KINDS.EFFECT, trigger:"whileAlive", effect:A.SIGIAN_EFFECTS.POWER_GROWTH,
+        modifiers:[powerTarget(id, A.SIGIAN_TARGET_SIDES.SELF, "power", school), signedConstantScale(id, -intensity)]
+      }));
+    }
 
     const compatibilityExtras = typeof options.compatibilityTechnicalSigils === "function"
       ? options.compatibilityTechnicalSigils({ recipe, technicalSigils: [...technicalSigils] })

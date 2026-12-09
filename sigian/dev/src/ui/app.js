@@ -35,7 +35,13 @@
     reportRevision();
   }
   const localizedCard = card => A.i18n?.card(card) || { name: card?.name || "", description: card?.text || "" };
-  const cardName = card => firstFiveDevelopment?.displayNames?.[card?.id] || localizedCard(card).name;
+  const cardName = card => {
+    const presentation = A.SIGIAN_ART_PRESENTATION;
+    const identity = presentation?.identities?.[presentation.runtime[card?.id]];
+    const language = A.i18n?.getLanguage?.() || "it";
+    return (language === "it" ? identity?.name.it : null)
+      || firstFiveDevelopment?.displayNames?.[card?.id] || localizedCard(card).name;
+  };
   const cardText = card => localizedCard(card).description;
   function duelCardCost(side, card) {
     // Live board instances carry mutable combat state; cost authority is the admitted card.
@@ -2884,6 +2890,7 @@
   }
 
   function setupLocalServerLifecycle() {
+    if (hybrid20WebPreview || document.body.classList.contains("pages-static-profile")) return;
     if (!/^https?:$/.test(location.protocol) || !["127.0.0.1", "localhost", "::1"].includes(location.hostname)) return;
     const clientId = globalThis.crypto?.randomUUID?.()
       || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -4854,9 +4861,10 @@
   }
 
   const cardArtPreloadCache = new Map();
-  const developmentArtNotices = new Set();
+  const previewLegacyArtwork = window.__SIGIAN_HYBRID20_WEB_BUNDLE__?.legacyArtwork;
 
   function remasteredCardImage(card) {
+    if (previewLegacyArtwork) return "";
     const id = card?.id || "";
     if (!id || cardArtStyle !== "new") return "";
     if (!["fire", "water", "air", "earth", "nature", "death"].includes(card.school)) return "";
@@ -4864,10 +4872,13 @@
   }
 
   function originalCardImage(card) {
+    if (previewLegacyArtwork) return Object.hasOwn(previewLegacyArtwork, card?.id)
+      ? previewLegacyArtwork[card.id] : "";
     return card?.id ? `assets/cards/original/${card.id}.png` : "";
   }
 
   function getCardImageCandidates(card) {
+    if (previewLegacyArtwork) return [];
     const id = card?.id || "";
     const ownedArt = card?.imageKey ? A.getSigianInventoryArt?.(card.imageKey)?.image : "";
     if (!id && !ownedArt) return [];
@@ -4980,6 +4991,11 @@
     }
 
     const ownedArtSrc = card?.imageKey ? A.getSigianInventoryArt?.(card.imageKey)?.image : "";
+    if (card.__forgePreview && card.formulaRecipe && card.set === "custom" && !ownedArtSrc) {
+      wrapper.classList.add("art-placeholder");
+      status.textContent = "";
+      return wrapper;
+    }
     const originalSrc = ownedArtSrc || originalCardImage(card);
     const candidates = getCardImageCandidates(card).filter(src => src !== remasteredCardImage(card) && src !== originalSrc);
     let fallbackIndex = 0;
@@ -4991,7 +5007,7 @@
     };
     const loadFallbackCandidate = () => {
       if (fallbackIndex >= candidates.length) {
-        if (card.__forgePreview) {
+        if (card.__forgePreview || previewLegacyArtwork) {
           wrapper.classList.remove("art-error");
           wrapper.classList.add("art-placeholder");
           status.textContent = "";
@@ -11593,6 +11609,7 @@
   renderRuleset();
   inspectedCardId = allAstralCards()[0]?.id || null;
   collectionSelectedCardId = inspectedCardId;
+  renderCollectionPanels();
   const presentAcademySummons = shouldAutoPresentAcademySummons();
   switchView(presentAcademySummons ? "academy" : rememberedView());
   if (presentAcademySummons) openAcademySummons();

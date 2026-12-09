@@ -156,6 +156,161 @@
           "quality": 90
         }
       }
+    },
+    "ART-000006": {
+      "initialSlot": "P03",
+      "revision": 1,
+      "masterSha256": "fe9a0aaffc0308db166a260862b9f0acf2476ce1613f39899a47fd1739c64570",
+      "variants": {
+        "small": {
+          "path": "assets/formula-art/ART-000006/small.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 29500,
+          "sha256": "b29949c60ceeadfa5cf8c216e7c64c3bcac771eae90e51ddea0ee339350c37e4",
+          "quality": null
+        },
+        "medium": {
+          "path": "assets/formula-art/ART-000006/medium.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 90614,
+          "sha256": "107ac21407e33ed9d1545055411e38a34156cc3cc4be46372b717e3bf8253833",
+          "quality": null
+        },
+        "large": {
+          "path": "assets/formula-art/ART-000006/large.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 251728,
+          "sha256": "61ba3245cf6191a3ba33940dfb787d011557a0acea44d0ac759499b5a954b7c5",
+          "quality": null
+        }
+      }
+    },
+    "ART-000007": {
+      "initialSlot": "U02",
+      "revision": 1,
+      "masterSha256": "793472cd71b5566831ee03707fc335065a72cc92cffb6c321903ded401c638ff",
+      "variants": {
+        "small": {
+          "path": "assets/formula-art/ART-000007/small.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 26452,
+          "sha256": "c42d5b4d54b00b23bd188b95a4e8b4fe16db198bee69d341f9807984c273f71b",
+          "quality": null
+        },
+        "medium": {
+          "path": "assets/formula-art/ART-000007/medium.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 87758,
+          "sha256": "1850eb9dfe216688d3e6c43a85e13cefe4ab3d490e1b2872ba45e7cb59200c73",
+          "quality": null
+        },
+        "large": {
+          "path": "assets/formula-art/ART-000007/large.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 249974,
+          "sha256": "126fca15db886c6783e80c153921f44f6b19702d4a3e94b647aca9a552a79be1",
+          "quality": null
+        }
+      }
+    },
+    "ART-000008": {
+      "initialSlot": "V02",
+      "revision": 1,
+      "masterSha256": "3e349d834f02a179d811921948c8672242a621ba9a6f917efeabba2e48031c1e",
+      "variants": {
+        "small": {
+          "path": "assets/formula-art/ART-000008/small.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 25544,
+          "sha256": "ce4f03013e4ed9d7f0754b3d2387dc49cf63e3fe20c1d434b0c9fd4adb14bf39",
+          "quality": null
+        },
+        "medium": {
+          "path": "assets/formula-art/ART-000008/medium.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 83904,
+          "sha256": "4f903c1131c35b284c10f0948c8a63709bdba1cda151adb70b27c9e54da59493",
+          "quality": null
+        },
+        "large": {
+          "path": "assets/formula-art/ART-000008/large.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 240394,
+          "sha256": "89ed6e106a52be604e2ca2fe7a8571bcd3f4429fb595432d5b23abaa3512dbf2",
+          "quality": null
+        }
+      }
+    },
+    "ART-000009": {
+      "initialSlot": "G02",
+      "revision": 1,
+      "masterSha256": "b8ab92c670aafdab323db070bfe8de1331a5aa5fe5ef5d8250ab6b73ac96b414",
+      "variants": {
+        "small": {
+          "path": "assets/formula-art/ART-000009/small.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 28558,
+          "sha256": "a33dd069144f29a5bc1599ffbe8a2b258d5bf71f5bfe41dc1b323a33990ab7ef",
+          "quality": null
+        },
+        "medium": {
+          "path": "assets/formula-art/ART-000009/medium.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 93032,
+          "sha256": "b61bd5d2f6e83dd9a53a10fd36932535296ac921a62a5e35a199a41c9684ba9c",
+          "quality": null
+        },
+        "large": {
+          "path": "assets/formula-art/ART-000009/large.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 225212,
+          "sha256": "b1c52dfa54c6954b16bdf0b1eceb082c9463a73a0b0d03e4e5accad431c7393b",
+          "quality": null
+        }
+      }
+    },
+    "ART-000010": {
+      "initialSlot": "N02",
+      "revision": 1,
+      "masterSha256": "f423643bab7ee3b4b28bf12ad4e9e820ad9572b1bd0af7642b4b832ae148ca3f",
+      "variants": {
+        "small": {
+          "path": "assets/formula-art/ART-000010/small.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 24806,
+          "sha256": "dbed81a9fbae20f20fa115e235085a2d76aa942d0e68548523db4492c6629a7d",
+          "quality": null
+        },
+        "medium": {
+          "path": "assets/formula-art/ART-000010/medium.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 84642,
+          "sha256": "153434de860e7d2fd4cbc437da5ba311fc894c245b3f86a1befd351f6713e621",
+          "quality": null
+        },
+        "large": {
+          "path": "assets/formula-art/ART-000010/large.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 211204,
+          "sha256": "66fc849a84189ac3dae33c5e6ea4106fdfe153f227f7aab2724efe8e597b77d0",
+          "quality": null
+        }
+      }
     }
   },
   "placeholders": {

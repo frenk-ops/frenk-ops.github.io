@@ -140,6 +140,42 @@
       if (!event || typeof event.type !== "string" || event.schemaVersion !== expected) experimentalError("incompatible-event-or-payload-version");
     }
   };
+  function supportsSigianTributeSpell(recipe) {
+    const tribute = recipe?.constraint;
+    return recipe?.type === "spell" && tribute?.definitionId === "v2-constraint-tribute-school"
+      && A.SCHOOLS.some(school => school.id === tribute.school)
+      && Number.isInteger(tribute.grade) && tribute.grade >= 1 && tribute.grade <= 5
+      && tribute.grade === tribute.intensity;
+  }
+  A.supportsSigianTributeSpell = supportsSigianTributeSpell;
+  A.supportsSigianPersonalErosion = function (recipe) {
+    const c = recipe?.constraint;
+    return recipe?.type === "creature" && c?.definitionId === "v2-constraint-erosion-school"
+      && A.SCHOOLS.some(school => school.id === c.school)
+      && Number.isInteger(c.grade) && c.grade >= 1 && c.grade <= 5 && c.grade === c.intensity;
+  };
+  A.supportsSigianPersonalDamageThreshold = function (recipe) {
+    const constraint = recipe?.constraint;
+    const band = [[1,3], [4,6], [7,10], [11,15], [16,20]][constraint?.grade - 1];
+    const sigil = recipe?.sigils?.[0];
+    return recipe?.type === "creature" && constraint?.definitionId === "v2-constraint-threshold-school"
+      && A.SCHOOLS.some(school => school.id === constraint.school)
+      && band && Number.isInteger(constraint.threshold) && constraint.threshold >= band[0] && constraint.threshold <= band[1]
+      && recipe.sigils.length === 1 && sigil.sigilId === "damage"
+      && sigil.config.when === "onDeploy" && sigil.config.target === "enemy-hero"
+      && !sigil.modifiers.some(modifier => modifier.id.startsWith("activation-"));
+  };
+  A.supportsSigianFriendlyWaveSpell = function (recipe) {
+    const c = recipe?.constraint;
+    const band = [[1,3], [4,6], [7,10], [11,15], [16,20]][c?.grade - 1];
+    return recipe?.type === "spell" && c?.definitionId === "v2-constraint-friendly-fire-limit"
+      && A.SCHOOLS.some(school => school.id === c.school)
+      && band && Number.isInteger(c.threshold) && c.threshold >= band[0] && c.threshold <= band[1]
+      && recipe.sigils.length === 1 && recipe.sigils[0].sigilId === "wave"
+      && recipe.sigils[0].config.scope === "field"
+      && !recipe.sigils[0].modifiers.some(modifier => modifier.id.startsWith("constraint-"));
+  };
+
   function compileExperimentalManifest(input) {
     if (!plainJson(input) || !exactKeys(input, ["schemaVersion", "id", "version", "runtimeVersion", "scope", "localPolicy", "definitions"])
       || ![1, 2].includes(input.schemaVersion) || input.runtimeVersion !== input.schemaVersion || input.scope !== "local-only"
@@ -160,7 +196,7 @@
         || !["spell", "creature"].includes(recipe.type) || recipe.schemaVersion !== A.SIGIAN_RECIPE_SCHEMA_VERSION
         || typeof recipe.id !== "string" || !recipe.id.startsWith(`${experimentalPrefix}${manifest.id}:`)
         || !/^[a-z0-9-]+$/.test(recipe.id.slice(`${experimentalPrefix}${manifest.id}:`.length))
-        || byId[recipe.id] || recipe.constraint !== null
+        || byId[recipe.id] || (recipe.constraint !== null && !(executable && supportsSigianTributeSpell(recipe)))
         || (recipe.type === "creature" && (!Number.isSafeInteger(recipe.stats?.attack) || recipe.stats.attack < 0
           || !Number.isSafeInteger(recipe.stats?.health) || recipe.stats.health < 1))) experimentalError("invalid-definition");
       if (executable && (!exactKeys(entry.localCost, ["amount", "approvalRef"])
@@ -869,7 +905,17 @@
             const applied = fighter.power[target.school] - before;
             if (applied > 0) events?.push({ type: "astralDeathKeeper", side: targetSide, amount: applied, deadId: context.deadUnit?.id });
           } else {
-            changePower(engine, targetSide, target.school, amount, formula.id, events);
+            let school = target.school;
+            if (cfg.tributeFallback && Number(engine.getFighter(targetSide).power[school] || 0) === 0) {
+              const eligible = A.SCHOOLS.map(entry => entry.id).filter(id =>
+                id !== school && engine.getFighter(targetSide).power[id] > 0);
+              if (!eligible.length) continue;
+              const rng = A.createRng(JSON.stringify([
+                engine.state.seed, engine.state.round, engine.state.turnCounters[targetSide], targetSide, formula.id
+              ]));
+              school = eligible[rng.int(eligible.length)];
+            }
+            changePower(engine, targetSide, school, amount, formula.id, events);
           }
         }
         return { executed: true };
@@ -1130,7 +1176,12 @@
       || Math.trunc(Number(evaluation.minimumLevel)) < 1) {
       blockers.push("production-evaluation-required");
     }
-    if (persisted?.composition?.constraint) blockers.push("global-constraint-runtime-pending");
+    const allowPersonalTribute = supportsSigianTributeSpell(persisted?.composition);
+    const allowPersonalFriendlyWave = A.supportsSigianFriendlyWaveSpell(persisted?.composition);
+    const allowPersonalDamageThreshold = A.supportsSigianPersonalDamageThreshold(persisted?.composition);
+    const allowPersonalErosion = A.supportsSigianPersonalErosion(persisted?.composition);
+    if (persisted?.composition?.constraint && !allowPersonalTribute && !allowPersonalFriendlyWave
+      && !allowPersonalDamageThreshold && !allowPersonalErosion) blockers.push("global-constraint-runtime-pending");
     if (typeof A.compileFormulaRecipe !== "function" || typeof A.materializeLegacyCardFromFormula !== "function") {
       blockers.push("formula-runtime-compiler-unavailable");
     }
@@ -1143,7 +1194,11 @@
         recipe.id = instance.formulaInstanceId;
         formula = A.compileFormulaRecipe(recipe, {
           level:Math.trunc(Number(evaluation.minimumLevel)),
-          set:"sigian-inventory"
+          set:"sigian-inventory",
+          allowPersonalTribute,
+          allowPersonalFriendlyWave,
+          allowPersonalDamageThreshold,
+          allowPersonalErosion
         });
         card = A.materializeLegacyCardFromFormula(formula);
         card.formulaInstanceId = instance.formulaInstanceId;
@@ -1640,6 +1695,8 @@
   A.sigianCombatAttack = function sigianCombatAttack(engine, side, unit) {
     let amount = A.sigianEffectiveAttack(engine, side, unit);
     let additiveMultiplierBonus = 0;
+    let presenceBonus = 0;
+    const grimorio65 = A.isSigianGrimorio65Engine(engine);
     engine.getFighter(side).board.forEach(source => {
       if (!source || source.currentHealth <= 0) return;
       sigilsFor(engine, source, { effect: A.SIGIAN_EFFECTS.ATTACK_MULTIPLIER }).forEach(sigil => {
@@ -1648,10 +1705,15 @@
         const numerator = Number(cfg.numerator ?? 3);
         const denominator = Number(cfg.denominator ?? 2) || 1;
         const bonus = (numerator - denominator) / denominator;
-        additiveMultiplierBonus = A.isSigianGrimorio65Engine(engine) ? Math.max(additiveMultiplierBonus, bonus) : additiveMultiplierBonus + bonus;
+        if (grimorio65 || (source.formulaInstanceId && cfg.stacking === "presence")) {
+          presenceBonus = Math.max(presenceBonus, bonus);
+        } else {
+          additiveMultiplierBonus += bonus;
+        }
       });
     });
-    if (additiveMultiplierBonus !== 0) amount = A.isSigianGrimorio65Engine(engine) ? Math.ceil(amount * (1 + additiveMultiplierBonus)) : Math.trunc(amount * (1 + additiveMultiplierBonus));
+    const multiplier = 1 + additiveMultiplierBonus + presenceBonus;
+    if (multiplier !== 1) amount = presenceBonus ? Math.ceil(amount * multiplier) : Math.trunc(amount * multiplier);
     return Math.max(0, amount);
   };
 
@@ -1683,20 +1745,29 @@
     const active = [];
     engine.getFighter(targetSide).board.forEach(source => {
       if (!source || source.currentHealth <= 0) return;
-      sigilsFor(engine, source, { effect: A.SIGIAN_EFFECTS.DAMAGE_REDUCTION }).forEach(sigil => active.push(sigil));
+      sigilsFor(engine, source, { effect: A.SIGIAN_EFFECTS.DAMAGE_REDUCTION })
+        .forEach(sigil => active.push({ sigil, personal:Boolean(source.formulaInstanceId) }));
     });
 
-    active.filter(sigil => {
+    let presenceApplied = false;
+    active.filter(({ sigil }) => {
       const cfg = configOf(sigil);
       return cfg.mode === "halve" && (!cfg.targetKinds || cfg.targetKinds.includes(targetKind));
-    }).forEach((sigil, index) => { if (!A.isSigianGrimorio65Engine(engine)) result = Math.trunc(result / 2); else if (index === 0) result = Math.ceil(result / 2); });
+    }).forEach(({ sigil, personal }) => {
+      if (A.isSigianGrimorio65Engine(engine) || (personal && configOf(sigil).stacking === "presence")) {
+        if (!presenceApplied) result = Math.ceil(result / 2);
+        presenceApplied = true;
+      } else {
+        result = Math.trunc(result / 2);
+      }
+    });
 
-    const subtractors = active.filter(sigil => {
+    const subtractors = active.filter(({ sigil }) => {
       const cfg = configOf(sigil);
       return cfg.mode === "subtract" && (!cfg.targetKinds || cfg.targetKinds.includes(targetKind));
     });
     if (subtractors.length > 0) {
-      const cfg = configOf(subtractors[0]);
+      const cfg = configOf(subtractors[0].sigil);
       if (result > Number(cfg.threshold ?? 0)) result -= Math.max(0, Math.trunc(Number(cfg.value || 0)));
     }
 

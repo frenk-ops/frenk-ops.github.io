@@ -1,0 +1,2165 @@
+{
+  "schemaVersion": 1,
+  "kind": "sigian-canonical-formula-presentation",
+  "status": "APPROVED_DIRECTION_CANDIDATE_DATA_NOT_RUNTIME",
+  "sourceCommit": "5db872b344f08b49e9657e083df1a691a593d74b",
+  "source": "docs/SIGIAN_65_DEV_DATA_PROJECTION_2026-11-01.json",
+  "locales": [
+    "it",
+    "en"
+  ],
+  "formulas": [
+    {
+      "id": "SIG-000001",
+      "initialSlot": "P01",
+      "school": "fire",
+      "type": "spell",
+      "name": {
+        "it": "Schegge del Crogiolo",
+        "en": "Crucible Shards"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "3 danni simultanei alle creature nemiche.",
+        "en": "Deals 3 damage simultaneously to all enemy creatures."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000001",
+      "recipeReference": {
+        "legacySlot": "P01",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000002",
+      "initialSlot": "P02",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Apprendista della Forgia",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso, se Fuoco proprio > Fuoco nemico, imprime Danno Piro (+1 danno alle creature) su sé stesso.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P02",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000003",
+      "initialSlot": "P03",
+      "school": "fire",
+      "type": "spell",
+      "name": {
+        "it": "Rito della Prima Fiamma",
+        "en": "Rite of the First Flame"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "Ottieni 5 Fuoco. Poi perdi 1 Acqua propria; se Acqua è già a zero, perdi 1 Potere da una sola altra Scuola propria con Potere positivo. Il Fuoco partecipa alla scelta dopo l’Infusione. Il Tributo precede l’addebito del costo.",
+        "en": "Gain 5 Fire Power. Then lose 1 of your Water Power; if Water is already zero, lose 1 Power from exactly one other School of your own with positive Power. Fire is eligible after the infusion. Tribute resolves before the cost is charged."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 2,
+      "descriptionSource": "https://github.com/frenk-ops/sigian/blob/be1feb9b2a2389b2a38a969fd8128e95831f257e/docs/SIGIAN_65_FORGE_PILOT_2026-12-09.md",
+      "historicalDescriptions": [
+        {
+          "revision": 1,
+          "it": "+5 Fuoco proprio; −1 Acqua propria.",
+          "source": "docs/SIGIAN_65_DEV_DATA_PROJECTION_2026-11-01.json"
+        }
+      ],
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000006",
+      "recipeReference": {
+        "legacySlot": "P03",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000004",
+      "initialSlot": "P04",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Gusciocorno",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Dopo attacco diretto subito e sopravvissuto, infligge 2 all'attaccante.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P04",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000005",
+      "initialSlot": "P05",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Maestro Forgiatore",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Imprime Fiamma Temprata (+2 ATT) ad alleato anche sé; niente doppione, limite Sigilli runtime; ingresso valido senza target.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P05",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000006",
+      "initialSlot": "P06",
+      "school": "fire",
+      "type": "spell",
+      "name": {
+        "it": "Marea Fiammante",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "3 + ceil(Fuoco pre-costo/2) a tutte le creature nemiche.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P06",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000007",
+      "initialSlot": "P07",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Simbionte Incisore",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso imprime Assalto Totale ad alleato anche sé; −1 crescita Fuoco per copia attiva, cumulabile; Silenzio/Neutralizzazione sospendono.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P07",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000008",
+      "initialSlot": "P08",
+      "school": "fire",
+      "type": "spell",
+      "name": {
+        "it": "Fenditure Ardenti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "2 + ceil(Fuoco pre-costo/2) alle creature nemiche e al Caster nemico.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P08",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000009",
+      "initialSlot": "P09",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Risonanza del Conflitto",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+50% ATT (ceil) ad alleati incluso sé, aura non cumulabile.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P09",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000010",
+      "initialSlot": "P10",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Custode delle Braci",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "ATT dinamico=Fuoco corrente; +1 crescita Fuoco; sigilli d'ingresso per Fuoco residuo post-costo 0–2/3–5/6–8/≥9.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P10",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000011",
+      "initialSlot": "P11",
+      "school": "fire",
+      "type": "spell",
+      "name": {
+        "it": "Collasso Risonante",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "4 + ceil(Fuoco pre-costo/2) a tutte le creature, nessun Caster; morti nella coda canonica.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P11",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000012",
+      "initialSlot": "P12",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Congegno della Conflagrazione",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+50% danno delle Magie proprie, ceil per bersaglio prima delle protezioni; non cumulabile.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P12",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000013",
+      "initialSlot": "P13",
+      "school": "fire",
+      "type": "creature",
+      "name": {
+        "it": "Il Sovrano delle Ceneri",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso 10 a tutte le creature nemiche; 1/2/3+ uccisioni dirette imprimono tier di Sigilli, non conteggiare morti di catena.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "P13",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000014",
+      "initialSlot": "U01",
+      "school": "water",
+      "type": "spell",
+      "name": {
+        "it": "Richiamo della Sorgente",
+        "en": "Call of the Spring"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "Cura di 3 il Caster proprio e tutte le proprie creature (senza tetto massimo al Caster).",
+        "en": "Heals your Caster and all your creatures by 3 (no maximum Health cap for the Caster)."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000002",
+      "recipeReference": {
+        "legacySlot": "U01",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000015",
+      "initialSlot": "U02",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Intessitore degli Abissi",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 crescita Terra propria.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000007",
+      "recipeReference": {
+        "legacySlot": "U02",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000016",
+      "initialSlot": "U03",
+      "school": "water",
+      "type": "spell",
+      "name": {
+        "it": "Specchio delle Maree",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Ogni creatura nemica subisce danno pari al proprio ATT corrente.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U03",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000017",
+      "initialSlot": "U04",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Guardiano delle Acque Quiete",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso −2 Acqua corrente nemica; Neutralizza per 2 turni del proprietario la creatura nella corsia opposta; se vuota nessuna neutralizzazione differita.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U04",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000018",
+      "initialSlot": "U05",
+      "school": "water",
+      "type": "spell",
+      "name": {
+        "it": "Marchio Glaciale",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Solo creatura nemica: −2 ATT permanente min1 + Vincolo runtime; illegale prima del costo se 2 slot occupati, legale se ATT già 1 e slot libero.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U05",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000019",
+      "initialSlot": "U06",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Discepolo delle Maree",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Dimezza (ceil) i danni al Caster proprio dopo bonus offensivi, non cumulabile.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U06",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000020",
+      "initialSlot": "U07",
+      "school": "water",
+      "type": "spell",
+      "name": {
+        "it": "Silenzio!",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Magia su creatura alleata/nemica, 2 turni completi del proprietario del target; permanente se Acqua propria > nemica pre-costo, condizione fotografata al lancio.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U07",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000021",
+      "initialSlot": "U08",
+      "school": "water",
+      "type": "spell",
+      "name": {
+        "it": "Pioggia del Disfacimento",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "15 danni simultanei a tutte le creature → morte/coda FIFO → −1 a tutti i Poteri nemici.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U08",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000022",
+      "initialSlot": "U09",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Maestro delle Correnti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 crescita Acqua propria, −1 crescita Acqua nemica; copie stesse Formula non cumulabili.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U09",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000023",
+      "initialSlot": "U10",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Marea Vivente",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "ATT dinamico=Acqua corrente; +1 crescita Acqua; all'ingresso cura il proprio Caster di 8 + Acqua pre-costo.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U10",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000024",
+      "initialSlot": "U11",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Cartografo delle Risonanze",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 crescita di tutti i Poteri propri; stesse copie non cumulabili.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U11",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000025",
+      "initialSlot": "U12",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Interdittore delle Correnti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "−1 crescita di tutti i Poteri nemici; stesse copie non cumulabili.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U12",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000026",
+      "initialSlot": "U13",
+      "school": "water",
+      "type": "creature",
+      "name": {
+        "it": "Leviatano dei Relitti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "−1 danno per fonte alle creature alleate inclusa sé stessa (anche da Magie proprie), min1 se positivo, zero resta zero; non cumulabile; +1 crescita Morte.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "U13",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000027",
+      "initialSlot": "V01",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Tagliavento",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso, se Aria propria ≥7, infligge 5 al Caster nemico.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V01",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000028",
+      "initialSlot": "V02",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Antilope alata",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Prima di attaccare, se opposto da nemico, si muove automaticamente nella prima corsia completamente libera.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000008",
+      "recipeReference": {
+        "legacySlot": "V02",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000029",
+      "initialSlot": "V03",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Allieva all'Orizzonte",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 crescita Aria.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V03",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000030",
+      "initialSlot": "V04",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Ricognitore d'Altura",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 danno Magie proprie; dimezza (ceil) il danno da attacco ricevuto, ridistribuendo il resto a 1–2 creature nemiche adiacenti all'attaccante; se nessuna prende tutto.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V04",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000031",
+      "initialSlot": "V05",
+      "school": "air",
+      "type": "spell",
+      "name": {
+        "it": "Inversione dei Venti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Scambia istanze vive alleato/nemico oppure qualunque coppia se Aria propria > Aria nemica; preserva stato, niente ingresso/morte.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V05",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000032",
+      "initialSlot": "V06",
+      "school": "air",
+      "type": "spell",
+      "name": {
+        "it": "Scarica elettrica",
+        "en": "Lightning Discharge"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "Aria pre-costo +5 danni al Caster nemico.",
+        "en": "Deals damage equal to your pre-cost Air Power plus 5 to the enemy Caster."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000003",
+      "recipeReference": {
+        "legacySlot": "V06",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000033",
+      "initialSlot": "V07",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Rapace delle Torri",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Due distinti eventi reali di attacco.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V07",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000034",
+      "initialSlot": "V08",
+      "school": "air",
+      "type": "spell",
+      "name": {
+        "it": "Reticolo elettrico",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Target creatura nemica: X=Aria pre-costo; adiacenti ceil(70% X) o X se Aria propria > Acqua nemica; non ricorsiva.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V08",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000035",
+      "initialSlot": "V09",
+      "school": "air",
+      "type": "spell",
+      "name": {
+        "it": "Spirale dei cinque venti",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Giocatore sceglie 1–2 creature nemiche; GameEngine seleziona via RNG destinazioni inizialmente libere e distinte; con 1 slot libero al massimo 1 bersaglio, con 0 cast illegale pre-costo; spostamento simultaneo, stati preservati.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V09",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000036",
+      "initialSlot": "V10",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Essenza di Vailis",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "ATT dinamico=Aria corrente; +1 crescita Aria; Iniziativa.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V10",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000037",
+      "initialSlot": "V11",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Manta della Bufera",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Assalto Totale verso creature nemiche e Caster nemico; senza malus crescita Aria storico.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V11",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000038",
+      "initialSlot": "V12",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Spirito Atmosferico",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Iniziativa Collettiva; nome definitivo, non Sky Archangel.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V12",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000039",
+      "initialSlot": "V13",
+      "school": "air",
+      "type": "creature",
+      "name": {
+        "it": "Colosso dei Nembi",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso 15 danni diretti al Caster nemico.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "V13",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000040",
+      "initialSlot": "G01",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Custode delle Radici",
+        "en": "Guardian of the Roots"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "Prima di attaccare cura di 2 il proprio Caster.",
+        "en": "Before attacking, heals its own Caster by 2."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000004",
+      "recipeReference": {
+        "legacySlot": "G01",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000041",
+      "initialSlot": "G02",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Spirito delle Faglie",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 Terra corrente per ogni evento di danno effettivo ricevuto (anche letale, mai se prevenuto interamente).",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000009",
+      "recipeReference": {
+        "legacySlot": "G02",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000042",
+      "initialSlot": "G03",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Sentinella del Sottobosco",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Impeto del Branco: attacca tutte le creature nemiche, non il Caster.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G03",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000043",
+      "initialSlot": "G04",
+      "school": "nature",
+      "type": "spell",
+      "name": {
+        "it": "Rito delle Tre Germinazioni",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'inizio dei prossimi 3 turni del lanciatore cura 2 a tutte le proprie creature allora in campo; nessuna cura immediata.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G04",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000044",
+      "initialSlot": "G05",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Testuggine del Bosco Antico",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+2 crescita Terra; cura sé di 1 a inizio proprio turno.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G05",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000045",
+      "initialSlot": "G06",
+      "school": "nature",
+      "type": "spell",
+      "name": {
+        "it": "Yggdrasil",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Solo creature alleate attualmente in campo: +X Vita massima permanente e cura X, con X=ceil(Terra pre-costo/2).",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G06",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000046",
+      "initialSlot": "G07",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Viandante del Crepuscolo",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+2 crescita Morte e −1 crescita Terra proprie.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G07",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000047",
+      "initialSlot": "G08",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Troll della Selva Fossile",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Inizio turno: cura 1, poi se Vita attuale <5 ottiene +1 ATT permanente.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G08",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000048",
+      "initialSlot": "G09",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Maestra della Linfa",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Prima di attaccare cura 2 al Caster e alle creature alleate.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G09",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000049",
+      "initialSlot": "G10",
+      "school": "nature",
+      "type": "spell",
+      "name": {
+        "it": "Il Peso della Scelta",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "20 danni simultanei a nemici; anche alleati se Terra propria pre-costo <12; nessun Caster.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G10",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000050",
+      "initialSlot": "G11",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Custode della Foresta",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "ATT dinamico=Terra; +1 crescita Terra; Sfondamento se Terra nemica <6.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G11",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000051",
+      "initialSlot": "G12",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Squadra d'emergenza",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Prima di attaccare cura sé di 3; se cura effettivamente guadagna +1 ATT fino alla fine del turno.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G12",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000052",
+      "initialSlot": "G13",
+      "school": "nature",
+      "type": "creature",
+      "name": {
+        "it": "Ariete di Basalto",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso 20 al nemico con maggior Vita; se eliminato, eccesso via Sfondamento al Caster nemico.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "G13",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000053",
+      "initialSlot": "N01",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Sentinella dell'Oblio",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Ingresso Contraccolpo 1+ceil(Morte/2) sul Caster proprio; morte se Morte≥13 distrugge tutte le creature.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N01",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000054",
+      "initialSlot": "N02",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Memoria Incarnata",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Prima di attaccare cura sé di 2; nome definitivo, non Zombie.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000010",
+      "recipeReference": {
+        "legacySlot": "N02",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000055",
+      "initialSlot": "N03",
+      "school": "death",
+      "type": "spell",
+      "name": {
+        "it": "Condanna",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Maledice creatura nemica; alla morte 3 danni e −1 tutti i Poteri del Caster avversario fissato all'applicazione.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N03",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000056",
+      "initialSlot": "N04",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Traghettatore del Passaggio",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 Morte corrente per ogni morte effettiva per ciascun Emissario applicabile; non dalla propria morte simultanea.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N04",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000057",
+      "initialSlot": "N05",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Adepto della Cenere Eterna",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 crescita Fuoco proprio.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N05",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000058",
+      "initialSlot": "N06",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Ombra Vorace",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 ATT permanente per ogni morte di creatura nemica.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N06",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000059",
+      "initialSlot": "N07",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Fenice del Firmamento",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Muore davvero, poi risorge stessa istanza a Vita piena se Fuoco controllore >9; trigger morte contano.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N07",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000060",
+      "initialSlot": "N08",
+      "school": "death",
+      "type": "spell",
+      "name": {
+        "it": "Fauce Spirituale",
+        "en": "Spiritual Maw"
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "DRAFT"
+      },
+      "canonicalDescription": {
+        "it": "Infligge Morte pre-costo +5 al Caster nemico; cura Caster proprio in base a Vita positiva realmente sottratta (no overkill sotto zero).",
+        "en": "Deals damage equal to your pre-cost Death Power plus 5 to the enemy Caster; heals your Caster by the positive Health actually removed, excluding overkill."
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "DRAFT"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": "ART-000005",
+      "recipeReference": {
+        "legacySlot": "N08",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000061",
+      "initialSlot": "N09",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Bastione delle Ultime Luci",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "+1 Anima per ogni altra morte effettiva senza cap; alla propria morte danni pari Anime al Caster nemico del controllore corrente.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N09",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000062",
+      "initialSlot": "N10",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Magister delle Ceneri",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "All'ingresso rievoca automaticamente l'ultima creatura alleata morta nella prima corsia libera crescente dopo che Lich è entrato; se nessuna libera non rievoca. Metà Vita massima ceil, istanza nuova pulita senza trigger d'ingresso.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N10",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000063",
+      "initialSlot": "N11",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Predatore delle Sabbie Eterne",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Attacco con Vampirismo: recupera su sé ceil(50% danno effettivamente inflitto), entro Vita massima della creatura.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N11",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000064",
+      "initialSlot": "N12",
+      "school": "death",
+      "type": "spell",
+      "name": {
+        "it": "Il Raccolto degli Echi",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Distrugge tutte le creature, cura il Caster proprio 4 per ogni morte reale, dopo eventuali prevenzioni.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N12",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    },
+    {
+      "id": "SIG-000065",
+      "initialSlot": "N13",
+      "school": "death",
+      "type": "creature",
+      "name": {
+        "it": "Ricettacolo degli Echi",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "canonicalDescription": {
+        "it": "Ingresso −1 tutti i Poteri propri; 1 Anima ogni 3 morti match max3 snapshot ingresso; spende 1 Anima per evitare una distruzione e restare a 1 Vita.",
+        "en": null
+      },
+      "canonicalDescriptionStatus": {
+        "it": "SOURCE_SUMMARY_NOT_EXECUTABLE",
+        "en": "MISSING"
+      },
+      "descriptionRevision": 1,
+      "descriptionSource": "docs/SIGIAN_APPROVED_CREATIVE_REGISTRY_65_FINAL_2026-10-29.md",
+      "lore": {
+        "it": null,
+        "en": null
+      },
+      "defaultArtworkId": null,
+      "recipeReference": {
+        "legacySlot": "N13",
+        "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
+      }
+    }
+  ]
+}

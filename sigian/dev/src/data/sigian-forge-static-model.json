@@ -813,8 +813,8 @@
     },
     "schemaVersion": 1
   },
-  "modelId": "49a4cefaf6ab86f4057fd5aacdb9bb67ec9fa8c7ceacde659fa59f46f7d89973",
-  "sourceFingerprint": "89816f25c128f89cf55fbf1eadf0172ecc42ca16c0b96e8a2c64549706020ac4",
+  "modelId": "739f5c5cf83a35ec958b3044a82c7b4a13d0705ea3661a351692aeb83eb3cb02",
+  "sourceFingerprint": "f56e3ed8e5764e5c002491f1737ae237b44fca4001c15f32de20245a7d12b948",
   "sourceManifest": [
     {
       "path": "src/core/constants.js",
@@ -854,11 +854,11 @@
     },
     {
       "path": "src/core/sigian-collectible-catalog.js",
-      "sha256": "a3ae2daea231d9f468602b51572a2cbe0e756a834289f88958637f2c167bb113"
+      "sha256": "12cf31ac5a2a97b183de19354baaec3be84ba0f3660bd5cfd58673e0d4dbe36c"
     },
     {
       "path": "src/core/sigian-recipe.js",
-      "sha256": "215a90162221a93112100769279940f9a926f8791602033c71d0210fe66c0623"
+      "sha256": "d723f944cd87f4dfda7b4ed286156024f501b3c4465af6a7ea18a77c63926cd2"
     },
     {
       "path": "src/core/sigian-crafting.js",
@@ -870,7 +870,7 @@
     },
     {
       "path": "src/core/sigian-compiler.js",
-      "sha256": "fd10afa6780306f545dfec5cac064638abdfd0362ae1d7e3dd687d0d65da0654"
+      "sha256": "762ce0880d56cda2654b28434406fdef2b8ee667ac159a54d9daef5906350865"
     },
     {
       "path": "src/data/astral-ai-card-metadata.js",
@@ -942,7 +942,7 @@
     },
     {
       "path": "src/core/sigian-runtime.js",
-      "sha256": "ff1f59d1ad3e7e4c66a4cdbbc6d88936d74b27579b01c43bdd6e98abb5dcde6b"
+      "sha256": "defdf3c1606778a01bd8498f5976ae60afac58504a2c7914f4e06a3d8da06fbc"
     },
     {
       "path": "src/core/game-engine.js",
