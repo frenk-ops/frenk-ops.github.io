@@ -99,6 +99,8 @@
     "arcane-amplification-x15":"v2-spell-amplification-powerful",
     "combat-fury-x15":"v2-allied-amplification",
     "total-assault":"v2-total-assault",
+    "initiative-v1":"initiative-v1",
+    "collective-initiative-v1":"collective-initiative-v1",
     "absorption-source-half":"v2-vampirism",
     "absorption-hero-full":"v2-life-drain",
     "destruction-highest-life":"v2-uprooting",
@@ -158,7 +160,7 @@
       .map(item => {
         const identity = collectibleInventoryIdentity(item.id, formulaSchool);
         if (!identity) return null;
-        const quantity = ownedQuantity("component", identity.inventoryId, 3);
+        const quantity = A.getSigianSeedComponentQuantity("sigil", identity.inventoryId);
         return {
           ...item,
           inventoryId:identity.inventoryId,
@@ -293,7 +295,7 @@
             affinityStatus:"provisional",
             rarity:null,
             rarityStatus:"pending",
-            quantity:3
+            quantity:A.getSigianSeedComponentQuantity(entry.kind, itemId)
           });
         });
       });
@@ -565,7 +567,7 @@
       formulas:formulas.map(item => ({ ...item, inventory })),
       recipes:recipes.map(item => ({ ...item, inventory })),
       components:components.map(item => {
-        const seededQuantity = ownedQuantity(item.kind === "constraint" ? "constraint" : "component", item.id, 3);
+        const seededQuantity = A.getSigianSeedComponentQuantity(item.kind, item.id);
         const availability = componentAvailability?.[item.id] || null;
         const quantity = availability ? availability.total : seededQuantity;
         return {
@@ -608,6 +610,7 @@
   A.SIGIAN_AFFINITY_SCHOOL_ORDER = SCHOOL_ORDER;
   A.SIGIAN_INVENTORY_QUANTITY_STORAGE_KEY = INVENTORY_QUANTITY_STORAGE_KEY;
   A.getSigianSeedComponentQuantity = function getSigianSeedComponentQuantity(kind, inventoryId, fallback = 3) {
+    if (kind === "sigil" && /^(?:collective-)?initiative-v1:neutral:special$/.test(inventoryId)) return 0;
     const storageKind = kind === "constraint" ? "constraint" : "component";
     return ownedQuantity(storageKind, inventoryId, fallback);
   };
@@ -653,7 +656,7 @@
         };
       })
       .filter(option =>
-        Number(option.ownedQuantity) > 0
+        option.calibrationPending || Number(option.ownedQuantity) > 0
         || Number(option.projectedFreeQuantity || 0) > 0
       )
       .map(clone);
@@ -669,7 +672,7 @@
     const identity = collectibleInventoryIdentity(collectibleId, formulaSchool);
     if (!identity) return 0;
     const availability = A.getSigianComponentAvailabilityByInventoryId?.(identity.inventoryId);
-    return availability ? availability.total : ownedQuantity("component", identity.inventoryId, 3);
+    return availability ? availability.total : A.getSigianSeedComponentQuantity("sigil", identity.inventoryId);
   };
   A.sigianCanonicalComponentInventoryId = function sigianCanonicalComponentInventoryId(component) {
     return canonicalComponentInventoryId(component);

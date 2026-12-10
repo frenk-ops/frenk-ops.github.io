@@ -358,6 +358,294 @@
         "status": "WEBP_UPLOADED_PAGES_NOT_RUNTIME_INTEGRATED"
       },
       "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000011",
+      "originFormulaId": "SIG-000009",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Risonanza del Conflitto",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/P09.png",
+        "gitBlob": "d2fb59b133b407460bed2664eb95ff613debcd3f",
+        "sha256": "962c5ff1faa504171f678e1729bcd63b1b06a19a19ba9057a07e0e774b1a20f1",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000011.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000012",
+      "originFormulaId": "SIG-000019",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Discepolo delle Maree",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/U06.png",
+        "gitBlob": "18b518beb5f7144e78140715ce7f0ed7c5c04962",
+        "sha256": "f145c4f5acb3ea5c8045b352d09f0507464de1c78c61485db4c6a3111b6e5b17",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000012.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000013",
+      "originFormulaId": "SIG-000036",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Essenza di Vailis",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/V10.png",
+        "gitBlob": "1bb3e8e0be0cfbdd6552b4b0e5237daacd1ccbb2",
+        "sha256": "5cf06ae2f68472c310f5feefd98d874fc758c65067aab2ca96f36b7369296db4",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000013.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000014",
+      "originFormulaId": "SIG-000046",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Viandante del Crepuscolo",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/G07.png",
+        "gitBlob": "d5689d9e90663f9fb802ead04a479ac29851a9c7",
+        "sha256": "39e1a447eb8bb8f2aea65f029ba8c761dd717f49bb5d9977946f5d4645b9ba8a",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000014.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000015",
+      "originFormulaId": "SIG-000056",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Traghettatore del Passaggio",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/N04.png",
+        "gitBlob": "9364e67027c74de4ebf48252fbf91e9a62a3f2ee",
+        "sha256": "607bf0c6e9dcb07bc8233f060ef4819299f85061351060b65fff5ab7dd9ef4d7",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000015.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000016",
+      "originFormulaId": "SIG-000009",
+      "variant": "tamburino",
+      "revision": 1,
+      "name": {
+        "it": "Risonanza del Conflitto",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/P09-tamburino.png",
+        "gitBlob": "5c980a5ac3d4dbc0056ca7e67db12474efb4bcdb",
+        "sha256": "6a6215492c0b705ac86bfeccc2df1927fe11c3eb5f8ba6577b986e29241696f0",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000016.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000017",
+      "originFormulaId": "SIG-000009",
+      "variant": "tamburino-carica",
+      "revision": 1,
+      "name": {
+        "it": "Risonanza del Conflitto",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/P09-tamburino-carica.png",
+        "gitBlob": "694f37536369f4e4af8a1732f3e4bba9dafd34f1",
+        "sha256": "575db3428ffe2225e75c7e6792bb6e962762383340241fd545896cd1f77e2bfa",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000017.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000018",
+      "originFormulaId": "SIG-000046",
+      "variant": "studio-foglia",
+      "revision": 1,
+      "name": {
+        "it": "Viandante del Crepuscolo",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/G07-studio-foglia.png",
+        "gitBlob": "5d2901d60c18fb2d0ffafee2e029be154dfa0013",
+        "sha256": "045fbb9f8604b2b5144a5b96ef0eb092ab25726bd4f5b410a8e87f420f798285",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000018.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000019",
+      "originFormulaId": "SIG-000046",
+      "variant": "cammino-foresta",
+      "revision": 1,
+      "name": {
+        "it": "Viandante del Crepuscolo",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03/G07-cammino-foresta.png",
+        "gitBlob": "f0d4e10d5fcd52d608d06b9ead2d187d08699d55",
+        "sha256": "b59a8feddfec1fb05955504d3c0053e4df10e468142f02caf1fca422cc4d6bbf",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000019.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
     }
   ]
 }

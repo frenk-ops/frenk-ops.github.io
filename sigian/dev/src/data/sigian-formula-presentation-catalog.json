@@ -307,7 +307,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000011",
       "recipeReference": {
         "legacySlot": "P09",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -637,7 +637,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000012",
       "recipeReference": {
         "legacySlot": "U06",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1198,7 +1198,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000013",
       "recipeReference": {
         "legacySlot": "V10",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1528,7 +1528,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000014",
       "recipeReference": {
         "legacySlot": "G07",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1858,7 +1858,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000015",
       "recipeReference": {
         "legacySlot": "N04",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"

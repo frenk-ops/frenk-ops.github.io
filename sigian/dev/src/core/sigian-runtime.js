@@ -1720,6 +1720,8 @@
   A.sigianSpellDamage = function sigianSpellDamage(engine, side, baseAmount) {
     let amount = Math.max(0, Math.trunc(baseAmount || 0));
     let additiveMultiplierBonus = 0;
+    let presenceBonus = 0;
+    const grimorio65 = A.isSigianGrimorio65Engine(engine);
     let flatBonus = 0;
     engine.getFighter(side).board.forEach(source => {
       if (!source || source.currentHealth <= 0) return;
@@ -1728,13 +1730,18 @@
         const numerator = Number(cfg.numerator ?? 3);
         const denominator = Number(cfg.denominator ?? 2) || 1;
         const bonus = (numerator - denominator) / denominator;
-        additiveMultiplierBonus = A.isSigianGrimorio65Engine(engine) ? Math.max(additiveMultiplierBonus, bonus) : additiveMultiplierBonus + bonus;
+        if (grimorio65 || (source.formulaInstanceId && cfg.stacking === "presence")) {
+          presenceBonus = Math.max(presenceBonus, bonus);
+        } else {
+          additiveMultiplierBonus += bonus;
+        }
       });
       sigilsFor(engine, source, { effect: A.SIGIAN_EFFECTS.SPELL_DAMAGE_BONUS }).forEach(sigil => {
         flatBonus += scaleAmount(engine, side, formulaFor(engine, source), sigil);
       });
     });
-    if (additiveMultiplierBonus !== 0) amount = A.isSigianGrimorio65Engine(engine) ? Math.ceil(amount * (1 + additiveMultiplierBonus)) : Math.trunc(amount * (1 + additiveMultiplierBonus));
+    const multiplier = 1 + additiveMultiplierBonus + presenceBonus;
+    if (multiplier !== 1) amount = presenceBonus ? Math.ceil(amount * multiplier) : Math.trunc(amount * multiplier);
     amount += flatBonus;
     if (engine.getFighter(side).passives?.includes("battle_lord")) amount += 1;
     return Math.max(0, amount);

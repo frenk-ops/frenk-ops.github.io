@@ -108,7 +108,8 @@
     name:"Danno Incantatore",
     baseSigilId:"damage",
     family:"damage",
-    intensityBands:DAMAGE_BANDS,
+    grades:[1,2,3,4,5],
+    intensityBands:{ ...DAMAGE_BANDS, 4:[11,12,13,14,15], 5:[16,17,18,19,20] },
     presetConfig:{ when:"onDeploy", target:"enemy-hero" },
     hiddenConfigKeys:["when","target","selector"],
     hiddenModifierFamilies:["scaling"]
@@ -436,7 +437,7 @@
     baseSigilId:"arcane-amplification",
     family:"spell-amplification",
     atomic:true,
-    presetConfig:{ mode:"multiplier", numerator:3, denominator:2, stacking:"per-copy" },
+    presetConfig:{ mode:"multiplier", numerator:3, denominator:2, stacking:"presence" },
     hiddenConfigKeys:["mode","numerator","denominator","stacking"]
   });
 
@@ -456,6 +457,11 @@
     family:"combat",
     atomic:true
   });
+
+  for (const [id, name] of [["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"]]) {
+    add({ id, name, baseSigilId:id, family:"combat", atomic:true,
+      calibrationPending:true, presetConfig:{ capabilityVersion:1 } });
+  }
 
   activeSchools().forEach(school => add({
     id:`arcane-attack-${school.id}`,
@@ -583,6 +589,7 @@
       family:template.family,
       grade,
       atomic:Boolean(template.atomic),
+      ...(template.calibrationPending ? { calibrationPending:true } : {}),
       affinitySupport:["mono","dual","triple","universal"],
       intensityValues:intensityValues ? [...intensityValues] : null,
       defaultIntensity:intensityValues?.[0] ?? (template.atomic ? null : grade),
@@ -637,6 +644,7 @@
   A.createRecipeSigilFromCollectible = function createRecipeSigilFromCollectible(collectibleId, options = {}) {
     const entry = byId.get(String(collectibleId || ""));
     if (!entry || entry.status !== "active") throw new Error(`Sigillo collezionabile non attivo: ${collectibleId}.`);
+    if (entry.calibrationPending) throw new Error(`Sigillo in attesa di calibrazione: ${collectibleId}.`);
     const formulaSchool = String(options.formulaSchool || activeSchools()[0]?.id || "fire");
     const modifiers = entry.fixedModifiers.map(modifier => materializeModifier(modifier, formulaSchool));
     const baseDefinition = A.getCanonicalSigil?.(entry.baseSigilId);

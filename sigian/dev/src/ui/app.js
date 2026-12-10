@@ -6766,7 +6766,7 @@
     const available = Number(definition.projectedFreeQuantity ?? free);
     const reclaimableCount = Number(definition.reclaimableQuantity ?? inUse);
     const reclaimable = available < 1 && reclaimableCount > 0;
-    const unavailable = disabled || (available < 1 && !reclaimable);
+    const unavailable = disabled || definition.calibrationPending || (available < 1 && !reclaimable);
     return `<button type="button" class="forge-sigil-tile ${available < 1 ? "is-unavailable" : ""} ${reclaimable ? "is-reclaimable" : ""}" data-forge-add-collectible="${escapeHtml(definition.id)}" ${unavailable ? "disabled" : ""}>
       <span class="forge-sigil-tile-icon">${sigianCanonicalSigilIconMarkup(definition.baseSigilId, "sigian-sigil-icon")}</span>
       <span class="forge-sigil-tile-copy"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(forgeCollectibleSummary(definition))}</small><em>${escapeHtml(t("forge.inventoryAvailability", { available, compatible, free, inUse, owned }))}</em></span>
