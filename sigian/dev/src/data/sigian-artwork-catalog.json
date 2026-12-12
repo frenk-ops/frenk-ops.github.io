@@ -646,6 +646,422 @@
         "status": "PENDING_OPTIMIZATION"
       },
       "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000020",
+      "originFormulaId": "SIG-000010",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Costrutto delle Braci",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03-b/P10.png",
+        "gitBlob": "ad21a2eee211f43f050b150f2e9a6d95ea313245",
+        "sha256": "59e4a700210246c8026d704cb4eeb427306e9cd7740b51031e6a6867d125ea77",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000020.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000021",
+      "originFormulaId": "SIG-000019",
+      "variant": "difesa-costiera",
+      "revision": 1,
+      "name": {
+        "it": "Discepolo delle Maree",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03-b/U06-difesa-costiera.png",
+        "gitBlob": "9e876ffa140ce0695c96b9bd7d29e985254eba1d",
+        "sha256": "8a09bba8f8f226436e1e5d316ec8526d018d5d9ecfe9276267f36f260fa65ea5",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000021.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000022",
+      "originFormulaId": "SIG-000036",
+      "variant": "picchiata",
+      "revision": 1,
+      "name": {
+        "it": "Essenza di Vailis",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03-b/V10-picchiata.png",
+        "gitBlob": "574b8fa04c1e660d9a6bb7f8e65020e4fd304755",
+        "sha256": "10e9e056143b09f6fbe6e127d71472a8dd59f70f9bfbbb92ffff2aac362085e0",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000022.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000023",
+      "originFormulaId": "SIG-000046",
+      "variant": "sentiero-crepuscolare",
+      "revision": 1,
+      "name": {
+        "it": "Viandante del Crepuscolo",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03-b/G07-sentiero-crepuscolare.png",
+        "gitBlob": "91b954a04506659a90b190c8217d6d988bc802fd",
+        "sha256": "7d2bdd554984ebbe4da6d653d8b6c00599f514bcca0b7f795d2e8c52dfe50d93",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000023.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000024",
+      "originFormulaId": "SIG-000056",
+      "variant": "guida-memoriale",
+      "revision": 1,
+      "name": {
+        "it": "Traghettatore del Passaggio",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot03-b/N04-guida-memoriale.png",
+        "gitBlob": "73924208b8ff8224a51b3dea8c55cfcabf2743f9",
+        "sha256": "6eae7ae1eb657b0d6fb1e1fdcb4cbe2514a51af1c2bb6c01ca3dda40d1a81f1d",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000024.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000025",
+      "originFormulaId": "SIG-000012",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Congegno della Conflagrazione",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/P12.png",
+        "gitBlob": "8ec102b4aff9a34b925ebcbcc2cd9d1399ae71c9",
+        "sha256": "223b0beff92c3d739ef9fca18c20b4eaceb92cbfd847681486073ba3c8643a11",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000025.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000026",
+      "originFormulaId": "SIG-000021",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Pioggia del Disfacimento",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "spell"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/U08.png",
+        "gitBlob": "d27abe87e99a14550a93d48c7b99c0880cfaec6b",
+        "sha256": "8eeca9f9dddf9f3564c28c47028dcd1ff3b46748784f650ed5d7354507ba1021",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000026.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000027",
+      "originFormulaId": "SIG-000038",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Spirito Atmosferico",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/V12.png",
+        "gitBlob": "b89694ae489ddf85323b4f0210633ee6e7f755d9",
+        "sha256": "8022b6374872c09486c26720ba8d9e535c4fe75cdd1aabbdd85887723053b4d8",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000027.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000028",
+      "originFormulaId": "SIG-000048",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Maestra della Linfa",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/G09.png",
+        "gitBlob": "242e5f8c1c288c4e1701172e899ab69d15db3306",
+        "sha256": "bc0a18d549536cc8e5c97996eafa7f797a9c179331848c460aef761c01c8299f",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000028.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000029",
+      "originFormulaId": "SIG-000057",
+      "variant": "original",
+      "revision": 1,
+      "name": {
+        "it": "Adepto della Cenere Eterna",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/N05.png",
+        "gitBlob": "26e7f03729f1dcaa0b85d15a8c1bc053847c686d",
+        "sha256": "ab49cf5ddc5f887b500e4378941273414226f037d04615086896c98c291b3294",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000029.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000030",
+      "originFormulaId": "SIG-000048",
+      "variant": "bosco",
+      "revision": 1,
+      "name": {
+        "it": "Maestra della Linfa",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/G09-bosco.png",
+        "gitBlob": "031a36378ad2669a2a6a7c2988c3ae060ed98402",
+        "sha256": "c37ad243141e019e979d70bce2788ff8a7f73e7e26e619908b9fa10cc67e5f1d",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000030.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000031",
+      "originFormulaId": "SIG-000057",
+      "variant": "grimorio",
+      "revision": 1,
+      "name": {
+        "it": "Adepto della Cenere Eterna",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/N05-grimorio.png",
+        "gitBlob": "7191d6a72c20531db8e7e09a273bd7755c18641a",
+        "sha256": "e6c4cc7f2cb04d0b239cfd045de7579c1e336828169e5666f4103b3233393a18",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000031.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
+    },
+    {
+      "id": "ART-000032",
+      "originFormulaId": "SIG-000036",
+      "variant": "draconica",
+      "revision": 1,
+      "name": {
+        "it": "Essenza di Vailis",
+        "en": null
+      },
+      "nameStatus": {
+        "it": "APPROVED",
+        "en": "MISSING"
+      },
+      "compatibleTypes": [
+        "creature"
+      ],
+      "schoolAffinities": [],
+      "tags": [],
+      "compatibilityPolicy": "OPEN_NOT_ENFORCED",
+      "acquisitionPolicy": "OPEN_DEFAULT_REUSABLE_PROPOSAL",
+      "master": {
+        "path": "references/formula-art/lot04/V10-draconica.png",
+        "gitBlob": "73b67dfcf790ee4b6457142b997e66a2c8dd31ef",
+        "sha256": "02e2b1600f7b6a0e3b81e449c397c192f474b81eef2f0cf0ca78d5ef96c9310a",
+        "sha256Verification": "LOCAL_ORIGINAL_GIT_BLOB_MATCH"
+      },
+      "distribution": {
+        "filename": "ART-000032.webp",
+        "status": "PENDING_OPTIMIZATION"
+      },
+      "approval": "APPROVED_ART"
     }
   ]
 }

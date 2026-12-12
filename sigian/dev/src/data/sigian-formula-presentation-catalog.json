@@ -319,7 +319,7 @@
       "school": "fire",
       "type": "creature",
       "name": {
-        "it": "Custode delle Braci",
+        "it": "Costrutto delle Braci",
         "en": null
       },
       "nameStatus": {
@@ -340,7 +340,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000020",
       "recipeReference": {
         "legacySlot": "P10",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -406,7 +406,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000025",
       "recipeReference": {
         "legacySlot": "P12",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -703,7 +703,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000026",
       "recipeReference": {
         "legacySlot": "U08",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1264,7 +1264,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000027",
       "recipeReference": {
         "legacySlot": "V12",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1594,7 +1594,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000028",
       "recipeReference": {
         "legacySlot": "G09",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
@@ -1891,7 +1891,7 @@
         "it": null,
         "en": null
       },
-      "defaultArtworkId": null,
+      "defaultArtworkId": "ART-000029",
       "recipeReference": {
         "legacySlot": "N05",
         "status": "BINDING_PENDING_NO_RUNTIME_ID_CHANGE"
