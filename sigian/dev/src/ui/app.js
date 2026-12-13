@@ -4848,6 +4848,7 @@
         const powerValue = fighter.power[item.id];
         button.className = `school-status school-${item.id} ${selected === item.id ? "active" : ""}`;
         button.setAttribute("aria-label", `${schoolName(item.id)}: ${powerValue}`);
+        if (side === "player") button.setAttribute("aria-pressed", String(selected === item.id));
         button.title = side === "enemy"
           ? `${schoolName(item.id)} · ${powerValue} · ${t("cards.revealed")}`
           : `${schoolName(item.id)} · ${powerValue}`;

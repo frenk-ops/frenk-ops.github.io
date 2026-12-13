@@ -25662,3 +25662,33 @@ body.ui-classic .classic-topbar .classic-nav {
   22% { opacity:.85; }
   100% { opacity:0; transform:translate(-50%,-50%) scale(1.08); }
 }
+
+/* UI-DUEL-05: anchor the selection to the player's controls. */
+@media (min-width:821px) {
+  .classic-power-left #schoolFilters {
+    height:auto !important;
+    align-self:start;
+    flex:none;
+  }
+  .classic-power-left #activeSchoolLabel {
+    position:static;
+    transform:none;
+    justify-self:center;
+    align-self:center;
+    margin-inline:auto;
+  }
+}
+@media (max-width:820px) {
+  #schoolFilters .school-status.active { position:relative; }
+  #schoolFilters .school-status.active::after {
+    content:"";
+    position:absolute;
+    inset:3px auto auto 3px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#ffe565;
+    box-shadow:0 0 0 1px #201506;
+    pointer-events:none;
+  }
+}
