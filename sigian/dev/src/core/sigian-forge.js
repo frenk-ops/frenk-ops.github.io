@@ -2219,6 +2219,31 @@
     };
   };
 
+  A.createSigianForgeSessionForStarter = function createSigianForgeSessionForStarter(formulaInstanceId) {
+    if (!A.SIGIAN_STARTER_FORMULAS?.some(entry =>
+      entry.recipe && A.sigianStarterFormulaId(entry.slot) === formulaInstanceId)) return null;
+    const saved = A.getSigianFormulaComposition(formulaInstanceId, { allowCanonicalFallback:false });
+    if (!saved) return null;
+    let transaction = A.createSigianForgeTransactionPlan();
+    const assigned = new Map(A.listSigianFormulaComponentAssignments(formulaInstanceId)
+      .map(copy => [copy.allocation.slotId, copy]));
+    const slots = saved.composition.sigils.map(sigil => ({ ...sigil, kind:"sigil" }));
+    if (saved.composition.constraint) slots.push({ ...saved.composition.constraint, kind:"constraint", slotId:"constraint" });
+    for (const slot of slots) {
+      const inventoryId = slot.kind === "sigil"
+        ? A.sigianCollectibleInventoryIdentity(slot.collectibleId, saved.composition.school)?.inventoryId
+        : A.sigianConstraintInventoryId(slot);
+      const recovered = A.getSigianComponentInstance(A.sigianStarterComponentId(formulaInstanceId, slot.slotId));
+      const copy = assigned.get(slot.slotId) || (recovered?.allocation.state === "free" ? recovered : null);
+      if (copy?.inventoryId !== inventoryId) continue;
+      transaction = A.bindSigianForgeTransactionComponent(transaction, {
+        kind:copy.kind, slotId:slot.slotId,
+        componentInstanceId:copy.componentInstanceId, inventoryId:copy.inventoryId
+      });
+    }
+    return createSession({ draft:{ id:formulaInstanceId, recipe:saved.composition, transaction } });
+  };
+
   A.loadSigianForgeDraft = function loadSigianForgeDraft(storage) {
     const target = resolveStorage(storage);
     try {

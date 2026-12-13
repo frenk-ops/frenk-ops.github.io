@@ -555,6 +555,16 @@
       [configModifier(sigil.slotId, { capabilityVersion: 1 })], A.SIGIAN_SIGIL_KINDS.EFFECT)];
   });
 
+  A.registerSigianSigilCompiler("death-curse-v1", function compileDeathCurse({ recipe, sigil }) {
+    if (recipe.type !== "spell" || sigil.config.capabilityVersion !== 1
+      || Object.keys(sigil.config).length !== 1
+      || sigil.grade != null || sigil.intensity != null || sigil.modifiers.length) {
+      throw new Error(`FormulaRecipe ${recipe.id}: Maledizione richiede Magia, versione esplicita 1 e nessun parametro extra.`);
+    }
+    return [technicalSigil(sigil, "death-curse-v1", "onPlay", A.SIGIAN_EFFECTS.DEATH_CURSE,
+      [configModifier(sigil.slotId, { capabilityVersion: 1 })])];
+  });
+
   A.registerSigianSigilCompiler("arcane-attack", function compileArcaneAttack({ recipe, sigil }) {
     const activation = activationPlan(recipe, sigil, "passive");
     if (activation.condition) {

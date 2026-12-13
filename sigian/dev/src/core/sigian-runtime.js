@@ -335,7 +335,7 @@
     if (canonicalJson(card) !== canonicalJson(A.normalizeCard(A.materializeLegacyCardFromFormula(definition.formula)))) {
       experimentalError("definition-card-mismatch");
     }
-    if (definition.formula.sigils.some(sigil => configOf(sigil).resolutionTrait || sigil.trigger === "onSelfDeath" && sigil.effect !== A.SIGIAN_EFFECTS.RESURRECT) && !A.isSigianGrimorio65Engine(engine)) experimentalError("resolution-profile-required");
+    if (definition.formula.sigils.some(sigil => configOf(sigil).resolutionTrait || sigil.effect === A.SIGIAN_EFFECTS.DEATH_CURSE || sigil.trigger === "onSelfDeath" && sigil.effect !== A.SIGIAN_EFFECTS.RESURRECT) && !A.isSigianGrimorio65Engine(engine)) experimentalError("resolution-profile-required");
     if (record.manifest.schemaVersion === 1) return null;
     return { cost: definition.localCost.amount, approvalRef: definition.localCost.approvalRef,
       definitionVersion: definition.version, manifest: cloneRuntime(record.ref) };
@@ -373,8 +373,8 @@
   };
   A.applySigianDeathCurse = function (engine, targetRef) {
     A.assertSigianGameplayExecution(engine);
-    if (!A.isSigianGrimorio65Engine(engine)) experimentalError("resolution-profile-required");
     const unit = engine.state[targetRef?.side]?.board?.[targetRef?.slot];
+    if (!A.isSigianGrimorio65Engine(engine) && !A.sigianPersonalRebirthRequiresDeath(engine, unit)) experimentalError("resolution-profile-required");
     if (!unit || unit.instanceId !== targetRef.instanceId || unit.currentHealth <= 0) experimentalError("invalid-curse-target");
     (unit.sigianDeathCurses ||= []).push({ schemaVersion: 1, targetSide: targetRef.side });
   };
@@ -433,11 +433,7 @@
     }
     for (const item of deaths) context.queue.push(() => {
       const { unit, side, slot } = item;
-      // The N03 recipient is pinned at application, independent of Wind Shift.
-      for (const curse of unit.sigianDeathCurses || []) {
-        A.astralApplyHeroDamage(engine, side, curse.targetSide, 3, { sourceKind: "effect", sourceUnit: unit, reason: "death-curse" }, events);
-        changeAllPowers(engine, curse.targetSide, -1, "death-curse", events);
-      }
+      A.sigianResolveDeathCurses(engine, side, unit, events);
       for (const observer of observers) {
         const observerFormula = formulaFor(engine, observer.unit);
         if (observerFormula?.sigils.some(s => s.trigger === "onAnyDeath") && observer.unit !== unit) {
@@ -813,6 +809,14 @@
     const targetSideList = target ? targetSides(engine, actingSide, target.side) : [];
 
     switch (sigil.effect) {
+      case A.SIGIAN_EFFECTS.DEATH_CURSE: {
+        const [ref] = context.targets || [];
+        if (!A.isSigianGrimorio65Engine(engine) || ref?.side !== engine.getOpponentSide(actingSide)) {
+          experimentalError("invalid-curse-target");
+        }
+        A.applySigianDeathCurse(engine, ref);
+        return { executed: true };
+      }
       case A.SIGIAN_EFFECTS.SWAP_CREATURES: {
         const result = engine.swapCreatures(actingSide, source, context.targets);
         if (result.ok) events.push(result.event);
@@ -1307,6 +1311,62 @@
     };
   };
 
+  // Prepare an explicit local admission before constructing the engine.
+  A.prepareSigianPersonalGrimoireR2R3 = async function (grimoireId, { legacyIds = [] } = {}) {
+    const runtime = A.materializeSigianGrimoireForRuntime(grimoireId);
+    if (!runtime.ready || !runtime.entries.length || runtime.grimoire.kind === "STANDARD") {
+      experimentalError("personal-grimoire-not-ready");
+    }
+    const selectedLegacyIds = cloneRuntime(legacyIds);
+    const entries = runtime.entries.map((entry, index) => {
+      if (entry.source !== "persistent" || entry.lifecycleState !== "SEALED") experimentalError("personal-grimoire-sealed-composition-required");
+      const certified = A.getSigianForgeProductionEvaluation(entry.composition);
+      const { minimumLevel, arcaneValue, evaluatorId } = entry.evaluation;
+      if (!Number.isSafeInteger(minimumLevel) || minimumLevel < 1 || certified.minimumLevel !== minimumLevel
+        || certified.arcaneValue !== arcaneValue || certified.evaluatorId !== evaluatorId) {
+        experimentalError("personal-grimoire-evaluation-mismatch");
+      }
+      return {
+        version:1,
+        localCost:{ amount:minimumLevel, approvalRef:"forge-production:" + evaluatorId },
+        recipe:{ ...entry.composition, id:"formula-" + (index + 1), metadata:{} }
+      };
+    });
+    const data = canonicalJson({ grimoireId:runtime.grimoire.id, formulaIds:runtime.grimoire.formulaIds,
+      entries, legacyIds:selectedLegacyIds });
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data));
+    const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+    const id = "personal-" + key.slice(0, 48);
+    const definitions = entries.map(entry => ({
+      ...entry,
+      recipe:{ ...entry.recipe, id:experimentalPrefix + id + ":" + entry.recipe.id }
+    }));
+    const manifest = {
+      schemaVersion:2, id, version:1, runtimeVersion:2, scope:"local-only",
+      localPolicy:{ schemaVersion:1, kind:"explicit-school-power-v1", effectPower:"before-payment",
+        payment:"after-effects", modifiers:"none" },
+      definitions
+    };
+    const candidate = compileExperimentalManifest(manifest);
+    const personalCards = definitions.map(({ recipe }, index) => {
+      const formula = candidate.byId[recipe.id].formula;
+      if (canonicalJson(formula.sigils) !== canonicalJson(runtime.entries[index].formula.sigils)) {
+        experimentalError("personal-grimoire-effect-mismatch");
+      }
+      return A.normalizeCard(A.materializeLegacyCardFromFormula(formula));
+    });
+    const gameplayProfile = A.getSigianExecutableGrimorio65Profile();
+    const handle = A.registerSigianExperimentalManifest(manifest);
+    const selection = selectedLegacyIds.length ? {
+      schemaVersion:1, id:"dev-matchup", version:1, newIds:personalCards.map(card => card.id), legacyIds:selectedLegacyIds
+    } : null;
+    const experimentalContext = selection
+      ? A.createSigianHybridGameplayContext(handle, gameplayProfile, selection)
+      : A.createSigianGameplayContext(handle, gameplayProfile);
+    const legacyCards = selectedLegacyIds.map(id => cloneRuntime(hybridCapabilities.get(experimentalContext).cards[id]));
+    return { manifest:cloneRuntime(manifest), selection, personalCards, legacyCards, gameplayProfile, experimentalContext };
+  };
+
   function schoolOrderIndex(schoolId) {
     const order = (A.SCHOOLS || []).map(item => item.id);
     const index = order.indexOf(schoolId);
@@ -1633,6 +1693,18 @@
     return pairs;
   };
 
+  A.getSigianDeathCurseChoices = function (engine, side, source) {
+    if (!formulaFor(engine, source)?.sigils.some(sigil => sigil.effect === A.SIGIAN_EFFECTS.DEATH_CURSE)) return null;
+    if (!A.isSigianGrimorio65Engine(engine)) return [];
+    const enemy = engine.getOpponentSide(side);
+    return engine.getFighter(enemy).board.flatMap((unit, slot) =>
+      unit && unit.currentHealth > 0 ? [[{ side:enemy, slot, instanceId:unit.instanceId }]] : []);
+  };
+
+  A.getSigianCastTargetChoices = function (engine, side, source) {
+    return A.getSigianDeathCurseChoices(engine, side, source) ?? A.getSigianSwapChoices(engine, side, source);
+  };
+
   A.setSigianFormulaOverride = function setSigianFormulaOverride(engine, formula) {
     if (!engine) throw new Error("Override Formula: engine mancante.");
     if (experimentalEngines.has(engine) || String(formula?.id || "").startsWith(experimentalPrefix)) experimentalError("temporary-overrides-forbidden");
@@ -1858,6 +1930,20 @@
       eventSourceSlot: engine.getFighter(sourceSide).board.indexOf(sourceUnit),
       damageDealt: actual
     }, events);
+  };
+
+  A.sigianPersonalRebirthRequiresDeath = function (engine, unit) {
+    return Boolean(engine.__sigianFormulaOverrides?.[unit?.id]
+      && sigilsFor(engine, unit, { trigger:"onSelfDeath", effect:A.SIGIAN_EFFECTS.RESURRECT })
+        .some(sigil => configOf(sigil).eternal === true));
+  };
+
+  A.sigianResolveDeathCurses = function (engine, side, unit, events) {
+    // The N03 recipient is pinned at application, independent of Wind Shift.
+    for (const curse of unit.sigianDeathCurses || []) {
+      A.astralApplyHeroDamage(engine, side, curse.targetSide, 3, { sourceKind:"effect", sourceUnit:unit, reason:"death-curse" }, events);
+      changeAllPowers(engine, curse.targetSide, -1, "death-curse", events);
+    }
   };
 
   A.sigianResolveSelfDeath = function sigianResolveSelfDeath(engine, side, slot, unit, events, options = {}) {

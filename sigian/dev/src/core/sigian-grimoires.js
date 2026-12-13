@@ -143,6 +143,20 @@
     };
   }
 
+  function starterGrimoire() {
+    const entries = A.SIGIAN_STARTER_FORMULAS;
+    if (!entries || !A.initializeSigianStarterInventory?.()) return null;
+    return {
+      id:"sigian-starter",
+      kind:"STARTER",
+      immutable:true,
+      name:"Grimorio SIGIAN",
+      schoolIds:[...new Set(entries.map(entry => entry.school))],
+      formulaIds:entries.map(entry => A.sigianStarterFormulaId(entry.slot)),
+      specializationFormulaId:null
+    };
+  }
+
   function emptyState() {
     return { schemaVersion:SCHEMA_VERSION, grimoires:[] };
   }
@@ -265,20 +279,25 @@
   };
 
   A.listSigianAllGrimoires = function listSigianAllGrimoires() {
-    return [A.getSigianStandardGrimoire(), ...A.listSigianGrimoires()];
+    return [A.getSigianStandardGrimoire(), starterGrimoire(), ...A.listSigianGrimoires()].filter(Boolean);
   };
 
   A.getSigianGrimoire = function getSigianGrimoire(id) {
     if (isStandardId(id)) return A.getSigianStandardGrimoire();
+    if (id === "sigian-starter") return starterGrimoire();
     const found = readState().grimoires.find(item => item.id === String(id || ""));
     return found ? clone(found) : null;
   };
 
   A.getSigianGrimoireFormulaEntries = function getSigianGrimoireFormulaEntries(id) {
     const grimoire = A.getSigianGrimoire(id);
-    return (grimoire?.formulaIds || []).map(formulaInstanceId => formulaReference(formulaInstanceId, {
-      standard:grimoire?.kind === "STANDARD"
-    }));
+    return (grimoire?.formulaIds || []).map((formulaInstanceId, index) => {
+      const entry = formulaReference(formulaInstanceId, { standard:grimoire.kind === "STANDARD" });
+      if (grimoire.kind !== "STARTER") return entry;
+      const slot = A.SIGIAN_STARTER_FORMULAS[index];
+      return { ...entry, school:slot.school, slot:slot.slot,
+        lifecycleState:entry.lifecycleState || "UNAVAILABLE" };
+    });
   };
 
   A.getSigianGrimoireSchoolCounts = function getSigianGrimoireSchoolCounts(id) {
@@ -289,6 +308,11 @@
       (A.RAW_CARD_SETS?.["astral-original"] || []).forEach(card => {
         if (Object.prototype.hasOwnProperty.call(counts, card.school)) counts[card.school] += 1;
       });
+      return counts;
+    }
+    if (grimoire.kind === "STARTER") {
+      const counts = Object.fromEntries(grimoire.schoolIds.map(school => [school, 0]));
+      A.SIGIAN_STARTER_FORMULAS.forEach(entry => { counts[entry.school] += 1; });
       return counts;
     }
     return schoolCounts(grimoire);

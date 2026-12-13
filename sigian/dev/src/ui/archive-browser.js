@@ -482,6 +482,7 @@
     const key = ({
       SEALED:"archive.lifecycle.sealed",
       NEEDS_RESEAL:"archive.lifecycle.needsReseal",
+      UNAVAILABLE:"archive.lifecycle.unavailable",
       DISSOLVED:"archive.lifecycle.dissolved"
     })[item?.lifecycleState] || "archive.lifecycle.sealed";
     return t(key);
@@ -491,6 +492,7 @@
     const key = ({
       SEALED:"archive.lifecycle.sealedHint",
       NEEDS_RESEAL:"archive.lifecycle.needsResealHint",
+      UNAVAILABLE:"archive.lifecycle.unavailable",
       DISSOLVED:"archive.lifecycle.dissolvedHint"
     })[item?.lifecycleState] || "archive.lifecycle.sealedHint";
     return t(key);
@@ -499,14 +501,14 @@
   function formulaTileMarkup(item, scope, selected) {
     const localized = localizedFormula(item);
     const typeLabel = t(item.type === "spell" ? "archive.spell" : "archive.creature");
-    const quantityLabel = scope === "inventory" ? `, ×${item.quantity || 1}` : "";
-    const rowLabel = `${localized.name}, ${schoolName(item.school)}, ${typeLabel}, ${t("archive.cost")} ${item.level}${quantityLabel}`;
+    const quantityLabel = scope === "inventory" ? `, ×${item.quantity ?? 1}` : "";
+    const rowLabel = `${localized.name}, ${schoolName(item.school)}, ${typeLabel}, ${item.level == null ? formulaLifecycleLabel(item) : t("archive.cost") + " " + item.level}${quantityLabel}`;
     return `
       <article class="archive-formula-tile archive-formula-index-row archive-school-${escapeHtml(item.school)} lifecycle-${escapeHtml(String(item.lifecycleState || "SEALED").toLowerCase())} ${selected ? "active" : ""}" data-archive-item="${escapeHtml(item.id)}" tabindex="0" aria-label="${escapeHtml(rowLabel)}">
         <span class="archive-index-school-rail" aria-hidden="true"></span>
         <span class="archive-formula-art" aria-hidden="true">
-          <img src="${escapeHtml(item.image)}" alt="" loading="lazy">
-          <span class="archive-formula-cost-seal">${escapeHtml(item.level)}</span>
+          ${item.image ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy">` : ""}
+          ${item.level == null ? "" : `<span class="archive-formula-cost-seal">${escapeHtml(item.level)}</span>`}
         </span>
         <span class="archive-formula-copy">
           <strong>${escapeHtml(localized.name)}</strong>
@@ -515,11 +517,11 @@
             <span class="archive-formula-meta-separator">·</span>
             <span>${escapeHtml(typeLabel)}</span>
           </small>
-          <em>${escapeHtml(t(scope === "collection" ? "archive.originalFormula" : "archive.ownedFormula"))}${scope === "inventory" ? ` · ${escapeHtml(formulaLifecycleLabel(item))}` : ""}</em>
+          <em>${escapeHtml(item.starterSlot || t(scope === "collection" ? "archive.originalFormula" : "archive.ownedFormula"))}${scope === "inventory" ? ` · ${escapeHtml(formulaLifecycleLabel(item))}` : ""}</em>
         </span>
         <span class="archive-formula-index-tail">
           ${scope === "inventory"
-            ? `<strong class="archive-quantity archive-formula-index-quantity">×${escapeHtml(item.quantity || 1)}</strong>`
+            ? `<strong class="archive-quantity archive-formula-index-quantity">×${escapeHtml(item.quantity ?? 1)}</strong>`
             : ""}
           <span class="archive-formula-index-chevron" aria-hidden="true">›</span>
         </span>
@@ -549,6 +551,11 @@
 
   function formulaDetailMarkup(item, scope, selectedComponentId, grimoires = [], state = {}) {
     if (!item) return `<div class="archive-empty">${escapeHtml(t("archive.noFormula"))}</div>`;
+    if (item.lifecycleState === "UNAVAILABLE") return `
+      <article class="archive-detail-card"><strong>${escapeHtml(item.name)}</strong>
+        <p>${escapeHtml(item.starterSlot)} · ${schoolLabelMarkup(item.school)}</p>
+        <p>${escapeHtml(formulaLifecycleLabel(item))}</p>
+      </article>`;
     const targetId = grimoires.some(grimoire => grimoire.id === state.targetGrimoireId)
       ? state.targetGrimoireId
       : grimoires[0]?.id || null;
@@ -584,7 +591,9 @@
           <div class="archive-formula-actions">
             ${item.recipeId && A.isSigianRecipeKnown?.(item.recipeId) ? `<button type="button" class="classic-stone-button ghost" data-open-recipe="${escapeHtml(item.recipeId)}">📜 <span>${escapeHtml(t("archive.openRecipe"))}</span></button>` : ""}
             <button type="button" class="classic-stone-button" data-archive-forge="${escapeHtml(item.id)}" title="${escapeHtml(t("archive.openForge"))}">⚒ <span>${escapeHtml(t("archive.forge"))}</span></button>
-            <button type="button" class="classic-stone-button danger" disabled title="${escapeHtml(t("archive.craftingInactive"))}">🔥 <span>${escapeHtml(t("archive.destroy"))}</span></button>
+            ${item.starterSlot && item.lifecycleState === "SEALED"
+              ? `<button type="button" class="classic-stone-button danger" data-dismantle-starter="${escapeHtml(item.id)}">${escapeHtml(t("archive.dismantleStarter"))}</button>`
+              : `<button type="button" class="classic-stone-button danger" disabled title="${escapeHtml(t("archive.craftingInactive"))}">🔥 <span>${escapeHtml(t("archive.destroy"))}</span></button>`}
           </div>` : ""}
       </article>`;
   }
@@ -768,7 +777,7 @@
         <span class="archive-grimoire-icon" aria-hidden="true">${standard ? "📜" : "📖"}</span>
         <span class="archive-grimoire-copy">
           <strong>${escapeHtml(standard ? t("menu.grimoireStandard") : grimoire.name)}</strong>
-          <small>${escapeHtml(t(standard ? "archive.standardGrimoire" : "archive.personalGrimoire"))} · ${formulaItems.length}/65 · ${escapeHtml(t(validation.ready ? "archive.ready" : "archive.notReady"))}</small>
+          <small>${escapeHtml(t(standard ? "archive.standardGrimoire" : "archive.personalGrimoire"))} · ${grimoire.kind === "STARTER" ? formulaItems.filter(item => item.playable).length : formulaItems.length}/65 · ${escapeHtml(t(validation.ready ? "archive.ready" : "archive.notReady"))}</small>
           <span class="archive-grimoire-schools">${schoolChips || `<em>${escapeHtml(t("archive.empty"))}</em>`}</span>
         </span>
       </button>`;
@@ -824,7 +833,7 @@
           return { spec, formula, localized:formula ? localizedFormula(formula) : null };
         }).filter(item => item.formula && item.localized)
       : [];
-    const specializationField = standard
+    const specializationField = grimoire.kind === "STARTER" ? "" : standard
       ? `
         <section class="archive-grimoire-specialization is-standard-preset">
           <div class="archive-block-heading">
@@ -901,7 +910,7 @@
           <span class="archive-grimoire-large-icon" aria-hidden="true">${standard ? "📜" : "📖"}</span>
           ${standard
             ? `<div><small>${escapeHtml(t("archive.standardGrimoire"))}</small><h3>${escapeHtml(t("menu.grimoireStandard"))}</h3></div>`
-            : `<label><span>${escapeHtml(t("archive.grimoireName"))}</span><input type="text" maxlength="48" value="${escapeHtml(grimoire.name)}" data-grimoire-name="${escapeHtml(grimoire.id)}"></label>`}
+            : grimoire.immutable ? `<h3>${escapeHtml(grimoire.name)}</h3>` : `<label><span>${escapeHtml(t("archive.grimoireName"))}</span><input type="text" maxlength="48" value="${escapeHtml(grimoire.name)}" data-grimoire-name="${escapeHtml(grimoire.id)}"></label>`}
         </div>
         <div class="archive-grimoire-summary">
           <div><small>${escapeHtml(t("archive.formulasLabel"))}</small><strong>${formulaItems.length}/65</strong></div>
@@ -925,20 +934,20 @@
                 <article class="archive-grimoire-formula archive-grimoire-index-formula archive-school-${escapeHtml(formula.school)} ${isSpecialization ? "is-specialization" : ""}">
                   <span class="archive-index-school-rail" aria-hidden="true"></span>
                   <span class="archive-formula-art" aria-hidden="true">
-                    <img src="${escapeHtml(formula.image)}" alt="" loading="lazy">
-                    <span class="archive-formula-cost-seal">${escapeHtml(formula.level)}</span>
+                    ${formula.image ? `<img src="${escapeHtml(formula.image)}" alt="" loading="lazy">` : ""}
+                    ${formula.level == null ? "" : `<span class="archive-formula-cost-seal">${escapeHtml(formula.level)}</span>`}
                   </span>
                   <span class="archive-formula-copy">
                     <strong>${escapeHtml(localized.name)}</strong>
-                    <small>${schoolLabelMarkup(formula.school)}${isSpecialization ? ` · ${escapeHtml(t("archive.specializationFormula"))}` : ""}</small>
+                    <small>${formula.starterSlot ? escapeHtml(formula.starterSlot) + " · " : ""}${schoolLabelMarkup(formula.school)}${isSpecialization ? ` · ${escapeHtml(t("archive.specializationFormula"))}` : ""}</small>
                     <em class="archive-grimoire-formula-lifecycle lifecycle-${escapeHtml(String(formula.lifecycleState || "SEALED").toLowerCase())}" title="${escapeHtml(formulaLifecycleHint(formula))}">${escapeHtml(formulaLifecycleLabel(formula))}</em>
                   </span>
-                  ${standard ? "" : `<button type="button" data-grimoire-remove-formula="${escapeHtml(formulaId)}" data-grimoire-id="${escapeHtml(grimoire.id)}" aria-label="${escapeHtml(t("archive.remove", { name:localized.name }))}">×</button>`}
+                  ${grimoire.immutable ? "" : `<button type="button" data-grimoire-remove-formula="${escapeHtml(formulaId)}" data-grimoire-id="${escapeHtml(grimoire.id)}" aria-label="${escapeHtml(t("archive.remove", { name:localized.name }))}">×</button>`}
                 </article>`;
             }).join("") : `<div class="archive-empty">${escapeHtml(t("archive.emptyGrimoire"))}</div>`}
           </div>
         </section>
-        ${standard ? "" : `
+        ${grimoire.immutable ? "" : `
           <div class="archive-grimoire-actions">
             <button type="button" class="classic-stone-button" data-grimoire-open-formulas="${escapeHtml(grimoire.id)}">＋ ${escapeHtml(t("archive.addFormulas"))}</button>
             <button type="button" class="classic-stone-button ghost" data-grimoire-duplicate="${escapeHtml(grimoire.id)}">${escapeHtml(t("archive.duplicate"))}</button>
@@ -954,7 +963,7 @@
     const constraintCopies = constraints.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
     return `
       <section class="archive-overview sigian-ui-panel archive-codex-overview" aria-label="${escapeHtml(t("archive.inventory"))}">
-        <button type="button" class="${state?.section === "formulas" ? "active" : ""}" data-archive-jump="formulas" ${state?.section === "formulas" ? 'aria-current="page"' : ""}><small>${escapeHtml(t("archive.formulas"))}</small><strong>${data.formulas.length}</strong><span>${escapeHtml(t("archive.formulasOwned"))}</span></button>
+        <button type="button" class="${state?.section === "formulas" ? "active" : ""}" data-archive-jump="formulas" ${state?.section === "formulas" ? 'aria-current="page"' : ""}><small>${escapeHtml(t("archive.formulas"))}</small><strong>${data.formulas.filter(item => item.owned).length}</strong><span>${escapeHtml(t("archive.formulasOwned"))}</span></button>
         <button type="button" class="${state?.section === "recipes" ? "active" : ""}" data-archive-jump="recipes" ${state?.section === "recipes" ? 'aria-current="page"' : ""}><small>${escapeHtml(t("archive.recipes"))}</small><strong>${(data.recipes || []).length}</strong><span>${escapeHtml(t("archive.known"))}</span></button>
         <button type="button" class="${state?.section === "sigils" ? "active" : ""}" data-archive-jump="sigils" ${state?.section === "sigils" ? 'aria-current="page"' : ""}><small>${escapeHtml(t("archive.sigils"))}</small><strong>${sigilCopies}</strong><span>${escapeHtml(t("archive.copies"))}</span></button>
         <button type="button" class="${state?.section === "constraints" ? "active" : ""}" data-archive-jump="constraints" ${state?.section === "constraints" ? 'aria-current="page"' : ""}><small>${escapeHtml(t("archive.constraints"))}</small><strong>${constraintCopies}</strong><span>${escapeHtml(t("archive.copies"))}</span></button>
@@ -1316,6 +1325,11 @@
       closeDetail(state, root, scope);
     });
 
+    root.querySelector("[data-dismantle-starter]")?.addEventListener("click", event => {
+      if (!window.confirm(t("archive.confirmDismantleStarter"))) return;
+      if (A.dismantleSigianStarterFormula?.(event.currentTarget.dataset.dismantleStarter)) render(root, scope);
+    });
+
     root.querySelector("[data-archive-forge]")?.addEventListener("click", event => {
       window.dispatchEvent(new CustomEvent("sigian:inventory-forge-request", {
         detail:{ cardId:event.currentTarget.dataset.archiveForge }
@@ -1329,7 +1343,12 @@
 
     root.querySelector("[data-add-formula-grimoire]")?.addEventListener("click", event => {
       const grimoires = A.listSigianGrimoires?.() || [];
-      const targetId = grimoires.some(item => item.id === state.targetGrimoireId)
+      if (item.lifecycleState === "UNAVAILABLE") return `
+      <article class="archive-detail-card"><strong>${escapeHtml(item.name)}</strong>
+        <p>${escapeHtml(item.starterSlot)} · ${schoolLabelMarkup(item.school)}</p>
+        <p>${escapeHtml(formulaLifecycleLabel(item))}</p>
+      </article>`;
+    const targetId = grimoires.some(item => item.id === state.targetGrimoireId)
         ? state.targetGrimoireId
         : grimoires[0]?.id;
       if (!targetId) return;

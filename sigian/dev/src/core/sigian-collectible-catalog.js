@@ -458,7 +458,7 @@
     atomic:true
   });
 
-  for (const [id, name] of [["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"]]) {
+  for (const [id, name] of [["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"], ["death-curse-v1","Maledizione"]]) {
     add({ id, name, baseSigilId:id, family:"combat", atomic:true,
       calibrationPending:true, presetConfig:{ capabilityVersion:1 } });
   }

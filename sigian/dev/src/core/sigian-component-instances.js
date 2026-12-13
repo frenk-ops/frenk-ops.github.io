@@ -137,6 +137,7 @@
         out.push({
           inventoryId,
           kind,
+          school:card.school,
           formulaInstanceId:`owned:${card.id}`,
           slotId:`${kind}:${counters[kind]}`
         });
@@ -203,6 +204,24 @@
         changed = true;
       });
       store.originalFormulaBootstrapVersion = 1;
+      changed = true;
+    }
+
+    if (store.originalFormulaBootstrapVersion < 2 && starterRequirements.length) {
+      for (const requirement of starterRequirements) {
+        const instance = store.instances.find(copy => copy.inventoryId === requirement.inventoryId
+          && copy.allocation?.state === "assigned"
+          && copy.allocation.formulaInstanceId === requirement.formulaInstanceId
+          && copy.allocation.slotId === requirement.slotId);
+        if (!instance || affinityAllows(instance.affinity, requirement.school)) continue;
+        const affinity = instance.affinity;
+        const schools = (affinity?.schools || []).slice(0, -1);
+        instance.affinity = normalizeAffinity({
+          mode:affinity?.mode || "mono",
+          schools:[...schools, requirement.school]
+        });
+      }
+      store.originalFormulaBootstrapVersion = 2;
       changed = true;
     }
 

@@ -562,17 +562,7 @@
     }
   };
 
-  A.commitSigianForgeTransactionAtomic = function commitSigianForgeTransactionAtomic(input = {}) {
-    if (committing) throw new Error("Un commit Forgia è già in corso.");
-    const target = storage();
-    if (!target) throw new Error("Persistenza locale Forgia non disponibile.");
-
-    const prepared = prepareCommit(input);
-    if (!prepared.valid) {
-      const detail = prepared.blockers?.join(", ") || "commit non valido";
-      throw new Error(`Commit Forgia bloccato: ${detail}.`);
-    }
-
+  function persistAtomic(target, next, formulaInstanceId) {
     const keys = storeKeys();
     const before = {
       [keys.components]:rawValue(target, keys.components),
@@ -580,22 +570,22 @@
       [keys.compositions]:rawValue(target, keys.compositions)
     };
     const after = {
-      [keys.components]:JSON.stringify(prepared.next.components),
-      [keys.formulas]:JSON.stringify(prepared.next.formulas),
-      [keys.compositions]:JSON.stringify(prepared.next.compositions)
+      [keys.components]:JSON.stringify(next.components),
+      [keys.formulas]:JSON.stringify(next.formulas),
+      [keys.compositions]:JSON.stringify(next.compositions)
     };
     const journal = {
       schemaVersion:JOURNAL_SCHEMA_VERSION,
       commitId:`forge-commit-${Date.now()}`,
       createdAt:nowIso(),
-      targetFormulaInstanceId:prepared.targetFormulaInstanceId,
+      targetFormulaInstanceId:formulaInstanceId,
       before,
       after
     };
 
     committing = true;
-    target.setItem(JOURNAL_KEY, JSON.stringify(journal));
     try {
+      target.setItem(JOURNAL_KEY, JSON.stringify(journal));
       Object.entries(after).forEach(([key, value]) => applyRaw(target, key, value));
       target.removeItem(JOURNAL_KEY);
     } catch (error) {
@@ -612,6 +602,112 @@
     } finally {
       committing = false;
     }
+  }
+
+  function inventoryStores() {
+    A.recoverSigianForgeAtomicCommit();
+    return {
+      formulas:A.getSigianFormulaInventorySnapshot(),
+      components:A.getSigianComponentInventorySnapshot(),
+      compositions:A.getSigianFormulaCompositionSnapshot()
+    };
+  }
+
+  A.sigianStarterComponentId = (formulaInstanceId, slotId) => `cmp:${formulaInstanceId}:${slotId}`;
+
+  A.initializeSigianStarterInventory = function initializeSigianStarterInventory() {
+    const target = storage();
+    const entries = A.SIGIAN_STARTER_FORMULAS;
+    if (!target || !entries || committing) return false;
+    A.recoverSigianForgeAtomicCommit();
+    const available = entries.filter(entry => entry.recipe);
+    const marker = "sigian.starterInventory.v1";
+    const version = JSON.stringify(available.map(entry => entry.slot));
+    if (target.getItem(marker) === version) return true;
+    if (A.SIGIAN_FORGE_STATIC_RUNTIME && A.getSigianForgeModelState()?.status !== "ready") return false;
+    const next = inventoryStores();
+    const catalog = new Map(A.listSigianCanonicalCollectibles({ status:"approved" }).map(item => [item.id, item]));
+    const ownedIds = new Set(next.formulas.instances.map(item => item.formulaInstanceId));
+    const usedIds = new Set(next.components.instances.map(item => item.componentInstanceId));
+    const now = nowIso();
+    let changed = false;
+    for (const entry of available) {
+      const formulaInstanceId = A.sigianStarterFormulaId(entry.slot);
+      if (ownedIds.has(formulaInstanceId)) continue;
+      const recipe = A.createFormulaRecipe(entry.recipe);
+      const evaluation = normalizedProductionEvaluation(A.getSigianForgeProductionEvaluation(recipe));
+      if (formulaValidationBlockers(recipe).blockers.length || !evaluation) {
+        throw new Error(`Ricetta iniziale SIGIAN non sigillabile: ${entry.slot}.`);
+      }
+      const requirements = recipe.sigils.map(sigil => ({
+        slotId:sigil.slotId, binding:sigil,
+        inventoryId:A.sigianCollectibleInventoryIdentity(sigil.collectibleId, recipe.school)?.inventoryId
+      }));
+      if (recipe.constraint) requirements.push({
+        slotId:"constraint", binding:recipe.constraint,
+        inventoryId:A.sigianConstraintInventoryId(recipe.constraint)
+      });
+      for (const { slotId, binding, inventoryId } of requirements) {
+        const item = catalog.get(inventoryId);
+        if (!item || !affinityAllows(binding.affinity, recipe.school)) {
+          throw new Error(`Componente iniziale SIGIAN non compatibile: ${entry.slot}/${slotId}.`);
+        }
+        const copy = {
+          componentInstanceId:A.sigianStarterComponentId(formulaInstanceId, slotId),
+          kind:item.kind, inventoryId, definitionId:item.definitionId,
+          effectSchool:item.effectSchool, grade:item.grade, affinity:binding.affinity, createdAt:now
+        };
+        if (usedIds.has(copy.componentInstanceId)) throw new Error(`Copia iniziale duplicata: ${copy.componentInstanceId}.`);
+        usedIds.add(copy.componentInstanceId);
+        copy.allocation = { state:"assigned", formulaInstanceId, slotId };
+        next.components.instances.push(copy);
+      }
+      next.formulas.instances.push({
+        formulaInstanceId, recipeId:null, sourceCardId:null, lifecycleState:"SEALED",
+        createdAt:now, updatedAt:now
+      });
+      next.compositions.entries.push({ formulaInstanceId, composition:recipe, evaluation, createdAt:now, updatedAt:now });
+      changed = true;
+    }
+    if (changed) {
+      Object.values(next).forEach(store => { store.revision += 1; });
+      persistAtomic(target, next, "starter-sigian");
+    }
+    target.setItem(marker, version);
+    return true;
+  };
+
+  A.dismantleSigianStarterFormula = function dismantleSigianStarterFormula(formulaInstanceId) {
+    const target = storage();
+    if (!target || committing || !A.SIGIAN_STARTER_FORMULAS?.some(entry =>
+      entry.recipe && A.sigianStarterFormulaId(entry.slot) === formulaInstanceId)) return false;
+    const next = inventoryStores();
+    const formula = next.formulas.instances.find(item => item.formulaInstanceId === formulaInstanceId);
+    const composition = next.compositions.entries.find(item => item.formulaInstanceId === formulaInstanceId);
+    if (!formula || formula.lifecycleState !== "SEALED" || !composition) return false;
+    for (const copy of next.components.instances) {
+      if (copy.allocation.formulaInstanceId === formulaInstanceId) copy.allocation = { state:"free" };
+    }
+    formula.lifecycleState = "DISSOLVED";
+    composition.evaluation = null;
+    formula.updatedAt = composition.updatedAt = nowIso();
+    Object.values(next).forEach(store => { store.revision += 1; });
+    persistAtomic(target, next, formulaInstanceId);
+    return true;
+  };
+
+  A.commitSigianForgeTransactionAtomic = function commitSigianForgeTransactionAtomic(input = {}) {
+    if (committing) throw new Error("Un commit Forgia è già in corso.");
+    const target = storage();
+    if (!target) throw new Error("Persistenza locale Forgia non disponibile.");
+
+    const prepared = prepareCommit(input);
+    if (!prepared.valid) {
+      const detail = prepared.blockers?.join(", ") || "commit non valido";
+      throw new Error(`Commit Forgia bloccato: ${detail}.`);
+    }
+
+    persistAtomic(target, prepared.next, prepared.targetFormulaInstanceId);
 
     return {
       committed:true,

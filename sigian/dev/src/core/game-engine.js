@@ -561,8 +561,8 @@
           return { ok: false, reason: "Lo slot selezionato non è disponibile." };
         }
       }
-      const pairs = A.getSigianSwapChoices?.(this, side, card);
-      if (pairs && !pairs.length) return { ok: false, reason: "Nessuna coppia di creature valida per lo Scambio." };
+      const pairs = A.getSigianCastTargetChoices?.(this, side, card);
+      if (pairs && !pairs.length) return { ok: false, reason: A.getSigianDeathCurseChoices?.(this, side, card) ? "Nessuna creatura nemica valida per Maledizione." : "Nessuna coppia di creature valida per lo Scambio." };
       return { ok: true, reason: "" };
     }
 
@@ -598,7 +598,7 @@
       this.state.pendingCardId = cardId;
       this.state.phase = A.PHASES.PLAYER_TARGET;
       return { ok: true, card: A.deepClone(card), requiresSlot: card.type === "creature",
-        ...(A.getSigianSwapChoices?.(this, "player", card) ? { requiresTargets: true } : {}) };
+        ...(A.getSigianCastTargetChoices?.(this, "player", card) ? { requiresTargets: true } : {}) };
     }
 
     cancelSelection() {
@@ -615,7 +615,7 @@
         return { ok: false, reason: "Prima seleziona una carta." };
       }
       const cardId = this.state.pendingCardId;
-      if (A.getSigianSwapChoices?.(this, "player", this.getCard("player", cardId)) == null) this.state.pendingCardId = null;
+      if (A.getSigianCastTargetChoices?.(this, "player", this.getCard("player", cardId)) == null) this.state.pendingCardId = null;
       return this.playMove("player", { type: "play", cardId, slot, ...(targets ? { targets } : {}) });
     }
 
@@ -626,7 +626,7 @@
       fighter.hand.forEach(card => {
         if (!this.canPlay(side, card)) return;
         if (card.type === "spell") {
-          const pairs = A.getSigianSwapChoices?.(this, side, card);
+          const pairs = A.getSigianCastTargetChoices?.(this, side, card);
           if (pairs) pairs.forEach(targets => moves.push({ type: "play", cardId: card.id, slot: null, targets }));
           else moves.push({ type: "play", cardId: card.id, slot: null });
         } else {
@@ -644,8 +644,15 @@
       if (move?.type === "pass") return this.pass(side);
       const card = this.getCard(side, move?.cardId);
       if (!card) return { ok: false, reason: "Carta non trovata." };
-      const pairs = A.getSigianSwapChoices?.(this, side, card);
-      if (pairs && !this.isValidSwapChoice(side, card, move.targets)) return { ok: false, reason: "Seleziona due creature valide per lo Scambio." };
+      const pairs = A.getSigianCastTargetChoices?.(this, side, card);
+      const curses = A.getSigianDeathCurseChoices?.(this, side, card);
+      if (curses) {
+        const ref = Array.isArray(move.targets) && move.targets.length === 1 ? move.targets[0] : null;
+        if (!ref || !curses.some(([choice]) =>
+          choice.side === ref.side && choice.slot === ref.slot && choice.instanceId === ref.instanceId)) {
+          return { ok:false, reason:"Seleziona una creatura nemica valida per Maledizione." };
+        }
+      } else if (pairs && !this.isValidSwapChoice(side, card, move.targets)) return { ok: false, reason: "Seleziona due creature valide per lo Scambio." };
       if (card.type === "creature") {
         const slot = move?.slot;
         if (!Number.isInteger(slot) || slot < 0 || slot >= this.rules.boardSize) {

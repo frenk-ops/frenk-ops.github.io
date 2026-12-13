@@ -27,6 +27,7 @@
     ATTACK_ALL: "attack-all",
     INITIATIVE: "initiative",
     MOVE_FIRST_FREE_LANE: "move-first-free-lane",
+    DEATH_CURSE: "death-curse",
     SWAP_CREATURES: "swap-creatures",
     ATTACK_FROM_POWER: "attack-from-power",
     ATTACK_MULTIPLIER: "attack-multiplier",
@@ -247,13 +248,13 @@
             errors.push(`Sigillo ${sigil.id}: Movimento richiede creatura, pre-attacco e versione esplicita 1 senza parametri extra.`);
           }
         }
-        if (sigil?.effect === EFFECTS.SWAP_CREATURES) {
+        if ([EFFECTS.SWAP_CREATURES, EFFECTS.DEATH_CURSE].includes(sigil?.effect)) {
           const config = sigil.modifiers?.[0];
           if (formula.type !== "spell" || sigil.trigger !== "onPlay"
             || sigil.kind !== SIGIL_KINDS.EFFECT || sigil.modifiers?.length !== 1
             || config?.kind !== MODIFIER_KINDS.CONFIG || config.params?.capabilityVersion !== 1
             || Object.keys(config.params || {}).some(key => key !== "capabilityVersion")) {
-            errors.push(`Sigillo ${sigil.id}: Scambio richiede Magia, onPlay e versione esplicita 1 senza parametri extra.`);
+            errors.push(`Sigillo ${sigil.id}: Il Sigillo mirato richiede Magia, onPlay e versione esplicita 1 senza parametri extra.`);
           }
         }
         if (sigil?.effect === EFFECTS.INITIATIVE) {
@@ -267,7 +268,9 @@
           }
         }
       });
-      if (formula.sigils.filter(sigil => sigil?.effect === EFFECTS.SWAP_CREATURES).length > 1) errors.push("Formula: un solo Scambio per lancio.");
+      const targeted = formula.sigils.filter(sigil => [EFFECTS.SWAP_CREATURES, EFFECTS.DEATH_CURSE].includes(sigil?.effect));
+      if (targeted.length > 1) errors.push(targeted.some(sigil => sigil.effect === EFFECTS.DEATH_CURSE)
+        ? "Formula: un solo Sigillo mirato per lancio." : "Formula: un solo Scambio per lancio.");
     }
     return { valid: errors.length === 0, errors };
   };

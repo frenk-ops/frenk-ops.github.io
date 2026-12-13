@@ -99,6 +99,7 @@
     "arcane-amplification-x15":"v2-spell-amplification-powerful",
     "combat-fury-x15":"v2-allied-amplification",
     "total-assault":"v2-total-assault",
+    "death-curse-v1":"death-curse-v1",
     "initiative-v1":"initiative-v1",
     "collective-initiative-v1":"collective-initiative-v1",
     "absorption-source-half":"v2-vampirism",
@@ -542,7 +543,20 @@
   function formulaItems(options = {}) {
     const originals = originalFormulaItems();
     if (options.includeConstructed === false) return originals;
-    return [...originals, ...constructedFormulaItems()];
+    const initialized = A.initializeSigianStarterInventory?.();
+    const constructed = constructedFormulaItems();
+    const starter = initialized ? A.SIGIAN_STARTER_FORMULAS : [];
+    const slots = new Map(starter.map(entry => [A.sigianStarterFormulaId(entry.slot), entry]));
+    for (const item of constructed) {
+      const entry = slots.get(item.id);
+      if (entry) Object.assign(item, { starterSlot:entry.slot });
+    }
+    const unavailable = starter.filter(entry => !entry.recipe).map(entry => ({
+      id:A.sigianStarterFormulaId(entry.slot),
+      name:entry.name, school:entry.school, type:entry.type, starterSlot:entry.slot,
+      lifecycleState:"UNAVAILABLE", playable:false, owned:false, quantity:0, components:[]
+    }));
+    return [...originals, ...constructed, ...unavailable];
   }
 
   function cosmeticItems() {
@@ -610,7 +624,7 @@
   A.SIGIAN_AFFINITY_SCHOOL_ORDER = SCHOOL_ORDER;
   A.SIGIAN_INVENTORY_QUANTITY_STORAGE_KEY = INVENTORY_QUANTITY_STORAGE_KEY;
   A.getSigianSeedComponentQuantity = function getSigianSeedComponentQuantity(kind, inventoryId, fallback = 3) {
-    if (kind === "sigil" && /^(?:collective-)?initiative-v1:neutral:special$/.test(inventoryId)) return 0;
+    if (kind === "sigil" && /^(?:(?:collective-)?initiative|death-curse)-v1:neutral:special$/.test(inventoryId)) return 0;
     const storageKind = kind === "constraint" ? "constraint" : "component";
     return ownedQuantity(storageKind, inventoryId, fallback);
   };

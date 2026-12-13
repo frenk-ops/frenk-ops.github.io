@@ -2998,6 +2998,14 @@
     const cardId = String(event.detail?.cardId || "");
     const formula = A.getSigianInventoryFormula?.(cardId);
     if (!formula) return;
+    if (formula.starterSlot && formula.formulaRecipe) {
+      forgeInventoryPreviewCardId = null;
+      forgeSelectedSigilSlotId = null;
+      forgeReclaimRequest = null;
+      forgeSession = A.createSigianForgeSessionForStarter?.(formula.formulaInstanceId) || null;
+      if (forgeSession) switchView("forge", { forgeArea:"workbench" });
+      return;
+    }
     const catalog = A.buildSigianBaseRecipeCatalog?.(allAstralCards());
     const recipe = catalog?.byId?.[cardId];
     if (!recipe) return;
@@ -11572,6 +11580,16 @@
   }
   setupLocalServerLifecycle();
   setupAstralSpecializationOptions();
+  if (A.SIGIAN_STARTER_FORMULAS && (!firstFiveLabRequested || hybrid20WebPreview)) {
+    const initializeStarter = () => {
+      if (!A.initializeSigianStarterInventory?.()) return;
+      setupGrimoireOptions();
+      if ($("#inventoryView")?.classList.contains("active")) A.SigianArchiveBrowser?.render?.($("#inventoryContent"), "inventory");
+    };
+    if (!A.initializeSigianStarterInventory?.()) A.prepareSigianForgeMath?.().then(initializeStarter).catch(error => {
+      console.error("Inventario iniziale SIGIAN:", error);
+    });
+  }
   setupGrimoireOptions();
   syncOnlineDuelMode();
   $("#duelModeSelect").addEventListener("change", renderTalentChoices);
@@ -11651,7 +11669,7 @@
         if (busy) throw new Error("Attendere la fine della risoluzione corrente.");
         firstFiveDevelopment = context;
         forgeTestDuel = false; tournamentMatch = false; remoteDuelActive = false;
-        engine = new A.GameEngine({ ...context.options, cards:context.cards, rules:A.ASTRAL_ORIGINAL_RULESET,
+        engine = context.session?.engine || new A.GameEngine({ ...context.options, cards:context.cards, rules:A.ASTRAL_ORIGINAL_RULESET,
           seed:context.seed, hands:context.hands });
         if (context.initialSnapshot) {
           const admitted = engine.snapshot();
@@ -11664,8 +11682,8 @@
           engine = A.GameEngine.fromSnapshot(admitted, context.cards, context.options);
         }
         engine.aiDifficulty = "advanced";
-        duelCommandSession = new A.CommandSession(engine, { ...context.options, matchId:`first-five-dev:${engine.state.seed}` });
-        context.initial = engine.snapshot();
+        duelCommandSession = context.session || new A.CommandSession(engine, { ...context.options, matchId:`first-five-dev:${engine.state.seed}` });
+        context.initial = duelCommandSession.initialSnapshot;
         currentDuelLaunch = null; currentPlayerName = "Sviluppo · giocatore"; currentOpponentName = "Sviluppo · IA";
         activeSchool = "fire"; enemySchool = engine.state.enemy.talent;
         inspectedCardId = engine.state.player.hand[0]?.id || null;

@@ -253,6 +253,24 @@
     const unit = board[slot];
     if (!unit || unit.currentHealth > 0) return false;
 
+    if (A.sigianPersonalRebirthRequiresDeath?.(engine, unit)) {
+      const persistentModifiers = unit.astralPowerModifiers || [];
+      removePersistentModifiers(engine, unit);
+      board[slot] = null;
+      const deathOrdinal = (engine.state.sigianDeathCount || 0) + 1;
+      engine.state.sigianDeathCount = deathOrdinal;
+      events?.push({ type:"astralDeath", side, slot, cardId:unit.id, cardName:unit.name,
+        instanceId:unit.instanceId, deathOrdinal });
+      A.sigianResolveDeathCurses(engine, side, unit, events);
+      deathTrigger(engine, side, unit, events);
+      if (A.sigianResolveSelfDeath(engine, side, slot, unit, events, { afterRealDeath:true })) {
+        unit.astralPowerModifiers = persistentModifiers;
+        persistentModifiers.forEach(mod => { fighter(engine, mod.targetSide).powerGain[mod.school] += mod.delta; });
+        board[slot] = unit;
+      }
+      return true;
+    }
+
     // Phoenix and future self-death replacements are driven by Formula when available.
     if (typeof A.sigianResolveSelfDeath === "function") {
       if (A.sigianResolveSelfDeath(engine, side, slot, unit, events)) return true;

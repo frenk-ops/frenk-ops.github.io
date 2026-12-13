@@ -296,7 +296,7 @@
   });
 
   // Executable but not admitted to the collectible/Forge catalog until calibration.
-  ["initiative-v1", "collective-initiative-v1", "move-first-free-lane-v1", "swap-creatures-v1"].forEach(id => sigils.register({
+  ["initiative-v1", "collective-initiative-v1", "move-first-free-lane-v1", "swap-creatures-v1", "death-curse-v1"].forEach(id => sigils.register({
     id, version: 1, family: "combat", status: "reserved",
     gradeModel: { type: "binary" },
     modifierFamilies: [], modifierOptions: {},
@@ -404,6 +404,7 @@
     { id:"v2-spell-amplification-flat", kind:"sigil", name:"Amplificazione Magie", status:"approved", grades:"I +1 · II +2 · III +3 · IV +4 · V +5", summary:"Aggiunge danno fisso alle proprie Magie; non cumulabile con copie della stessa identità." },
     { id:"v2-spell-amplification-powerful", kind:"sigil", name:"Amplificazione Magie Potente", status:"approved", grades:"I 25% · II 50% · III 75% · IV 100%", summary:"Aggiunge una percentuale del danno base della Magia; distinta da Amplificazione Magie e non cumulabile con copie della stessa identità." },
     { id:"v2-total-assault", kind:"sigil", name:"Assalto Totale", status:"approved", grades:"speciale · senza Gradi", summary:"Quando la creatura attacca, colpisce l'Incantatore nemico e tutte le creature nemiche." },
+    { id:"death-curse-v1", kind:"sigil", name:"Maledizione", status:"approved", grades:"speciale · senza Gradi", summary:"Maledice una creatura nemica. Alla sua morte, il Caster avversario fissato al lancio subisce 3 danni e perde 1 da ciascun Potere." },
     { id:"initiative-v1", kind:"sigil", name:"Iniziativa", status:"approved", grades:"speciale · senza Gradi", summary:"La creatura può attaccare nel turno in cui viene evocata." },
     { id:"collective-initiative-v1", kind:"sigil", name:"Iniziativa Collettiva", status:"approved", grades:"speciale · senza Gradi", summary:"Finché questa creatura è in campo, tutte le creature alleate, inclusa sé stessa, possono attaccare già nel turno in cui vengono evocate." },
     { id:"v2-retaliation", kind:"sigil", name:"Ritorsione", status:"approved", grades:"I 1 · II 2 · III 3 · IV 4 · V 5", summary:"Dopo aver subito danno da combattimento da una creatura nemica, infligge X danni all'attaccante; si attiva anche se muore, una volta per attacco, e non genera altra Ritorsione." },
