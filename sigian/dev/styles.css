@@ -25692,3 +25692,24 @@ body.ui-classic .classic-topbar .classic-nav {
     pointer-events:none;
   }
 }
+
+/* UI-DUEL-03: shared geometry without changing card dimensions or selection effects. */
+body :is(#playerHand .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip).type-creature,
+body:not([data-spell-frame="parchment"]) :is(#playerHand .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip).type-spell {
+  --duel-rim:#efc76b;
+  --duel-inlay:#684315;
+  border-radius:9px !important;
+  overflow:hidden;
+  border-color:var(--duel-rim) !important;
+  outline:2px solid var(--duel-rim) !important;
+  outline-offset:-2px !important;
+  box-shadow:inset 0 0 0 3px var(--duel-inlay),0 3px 9px #0007 !important;
+}
+body:not([data-spell-frame="parchment"]) :is(#playerHand .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip).type-spell {
+  --duel-rim:#68e4ff;
+  --duel-inlay:#7137b8;
+}
+body :is(#playerHand .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell):is(.selected,:focus-visible) {
+  outline:2px solid white !important;
+  outline-offset:1px !important;
+}

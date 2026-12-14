@@ -3700,6 +3700,7 @@
   }
 
   function startDuel(playerTalent, fromTournament, selectedSpecialization, requestedMode, seedOverride = null, enemySpecializationOverride = null) {
+    clearDuelComponents();
     firstFiveDevelopment = null;
     forgeTestDuel = false;
     const setId = "astral-original";
@@ -3916,6 +3917,7 @@
     if (!enemyHand.length && standardCards[0]) enemyHand.push(A.deepClone(standardCards[0]));
 
     const enemyTalent = enemyHand[0]?.school || "water";
+    clearDuelComponents();
     firstFiveDevelopment = null;
     forgeTestDuel = true;
     tournamentMatch = false;
@@ -3985,6 +3987,7 @@
 
   function restartDuel() {
     if (!forgeTestDuel && !firstFiveDevelopment) clearPersistedLocalDuel();
+    clearDuelComponents();
     firstFiveDevelopment = null;
     forgeTestDuel = false;
     engine = null;
@@ -5367,8 +5370,8 @@
 
   function cardDescription(card, side = inspectedCardSide) {
     const devRecipe = firstFiveDevelopment?.recipes[card?.id];
-    const approvedDevText = firstFiveDevelopment?.descriptions?.[card?.id];
-    const composed = approvedDevText || (devRecipe ? devRecipe.sigils.map(sigil => A.describeSigianRecipeSigil?.(devRecipe, sigil) || "").filter(Boolean).join(". ") : A.composeSigianCardDescription?.(card) || "");
+    if (devRecipe) return A.composeSigianDuelDescription(devRecipe, A.i18n?.getLanguage?.() || "it");
+    const composed = A.composeSigianCardDescription?.(card) || "";
     const raw = composed || cardText(card) || visibleCardKeyword(card) || t("ui.selectCardForDetails");
     const dynamic = integrateCurrentValue(raw, currentCardPreview(card, side));
     const separated = dynamic.startsWith("+")
@@ -8455,12 +8458,199 @@
     return allAstralCards().find(card => card.id === collectionSelectedCardId) || null;
   }
 
+  // UI-DUEL-04 C. Only consume public data for the inspected instance.
+  function renderDuelComponents(card, unit) {
+    const title = $("#inspectCardTitle");
+    const recipe = firstFiveDevelopment?.recipes[card?.id];
+    let button = $("#duelComponentsToggle");
+    let panel = $("#duelComponentsPanel");
+    if (!recipe || !title) {
+      panel?.remove();
+      button?.disposeLayout?.();
+      button?.remove();
+      return;
+    }
+    const en = A.i18n?.getLanguage?.() === "en";
+    const tr = (it, english) => en ? english : it;
+    const key = JSON.stringify([card.id, unit?.instanceId, inspectedCardSide]);
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "duelComponentsToggle";
+      button.type = "button";
+      button.setAttribute("aria-controls", "duelComponentsPanel");
+      button.setAttribute("aria-expanded", "false");
+      button.style.cssText = "display:inline-block;width:auto;min-height:28px;padding:3px 8px;margin-inline:6px;border:1px solid #bd995e;border-radius:8px;color:#ffe4a8;background:#102231;font:600 12px system-ui;pointer-events:auto";
+      title.closest("footer").append(button);
+      if (!$("#duelComponentsStyle")) {
+        const style = document.createElement("style");
+        style.id = "duelComponentsStyle";
+        style.textContent = `
+          .duel-card-info-main:has(#duelComponentsToggle) #inspectCardTitle { display:inline!important }
+          .duel-footer-actions:has(#duelComponentsToggle) .duel-action-hint { display:none!important }
+          .duel-footer-actions #duelComponentsToggle { grid-column:2;grid-row:1;max-width:100%;margin:0!important;padding:2px!important;font-size:11px!important;white-space:normal }
+          #duelComponentsPanel[hidden] {display:none!important}
+        `;
+        document.head.append(style);
+      }
+      panel = document.createElement("section");
+      panel.id = "duelComponentsPanel";
+      panel.hidden = true;
+      panel.style.cssText = "position:fixed;z-index:100001;left:50%;transform:translateX(-50%);width:min(640px,95vw);max-height:46dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px;box-sizing:border-box;border:1px solid #bd995e;border-radius:12px;background:#081926;color:#f5f2e8;font:14px/1.45 system-ui;text-align:left";
+      title.closest("footer").append(panel);
+      if (panel.showPopover) {
+        panel.popover = "auto";
+        panel.style.margin = "0";
+        panel.style.top = "auto";
+        panel.ontoggle = event => {
+          if (event.newState === "closed" && !panel.matches(":popover-open")) {
+            panel.hidden = true;
+            button.setAttribute("aria-expanded", "false");
+          }
+        };
+      }
+      const close = document.createElement("button");
+      close.type = "button";
+      close.style.cssText = "position:sticky;top:0;float:right;color:white;background:#193348;min-height:36px;padding:6px 12px";
+      const content = document.createElement("div");
+      panel.append(close, content);
+      function toggle(open) {
+        if (!open && panel.hidePopover) panel.hidePopover();
+        panel.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        if (open) {
+          const top = button.closest("footer").getBoundingClientRect().top;
+          panel.style.bottom = Math.max(0, innerHeight - top + 4) + "px";
+          panel.style.maxHeight = Math.max(0, Math.min(innerHeight * .46, top - 8)) + "px";
+          panel.showPopover?.();
+          close.focus({preventScroll:true});
+        } else button.focus({preventScroll:true});
+      }
+      const media = matchMedia("(max-width:820px)");
+      const layout = () => {
+        if (!button.isConnected) return;
+        if (!panel.hidden) toggle(false);
+        if (media.matches) title.closest("footer").querySelector(".duel-footer-actions").append(button);
+        else title.after(button);
+        button.style.minHeight = media.matches ? "38px" : "28px";
+        button.textContent = media.matches ? button.dataset.short : button.dataset.long;
+      };
+      media.addEventListener("change", layout);
+      button.disposeLayout = () => media.removeEventListener("change", layout);
+      button.onclick = () => toggle(panel.hidden);
+      close.onclick = () => toggle(false);
+      panel.onkeydown = event => {
+        if (event.key === "Escape") {
+          event.stopPropagation();
+          toggle(false);
+        }
+      };
+    }
+    const footer = title.closest("footer");
+    const compact = matchMedia("(max-width:820px)").matches;
+    const host = compact ? footer.querySelector(".duel-footer-actions") : title.parentElement;
+    if (button.parentElement !== host) {
+      if (compact) host.append(button);
+      else title.after(button);
+    }
+    if (button.dataset.key !== key) {
+      panel.hidePopover?.();
+      button.dataset.key = key;
+      panel.hidden = true;
+      button.setAttribute("aria-expanded","false");
+      panel.scrollTop = 0;
+    }
+    const state = unit?.sigianRuntimeComponents;
+    const sigils = state?.appliedSigils || [];
+    const constraints = state?.imposedConstraints || [];
+    const inactive = !!unit && A.sigianEffectsInactive?.(unit);
+    const count = sigils.length + constraints.length;
+    button.style.minHeight = compact ? "38px" : "28px";
+    const caption = tr("Sigilli e Vincoli","Sigils & Constraints");
+    const suffix = (count ? " +" + count : "") + (inactive ? tr(" · sospesi"," · suspended") : "");
+    button.dataset.short = tr("Dettagli","Details") + suffix;
+    button.dataset.long = caption + suffix;
+    button.textContent = compact ? button.dataset.short : button.dataset.long;
+    panel.setAttribute("aria-label", caption);
+    panel.firstChild.textContent = tr("Chiudi","Close");
+    const content = panel.lastChild;
+    content.replaceChildren();
+    function line(text, heading = false) {
+      const row = document.createElement(heading ? "strong" : "div");
+      row.style.cssText = heading ? "display:block;margin:8px 0;color:#ffda90" : "margin:5px 0";
+      row.textContent = text;
+      content.append(row);
+      return row;
+    }
+    const special = {
+      "initiative-v1":tr("Iniziativa","Initiative"),
+      "collective-initiative-v1":tr("Iniziativa collettiva","Collective Initiative"),
+      "move-first-free-lane-v1":tr("Movimento","Movement"),
+      "damaged-power-v1":tr("Risonanza da danno","Resonance on damage")
+    };
+    function label(s) {
+      const name = special[s.sigilId] || sigianCanonicalSigilName(s);
+      return !name || name === s.sigilId || name.startsWith("sigian.") ? tr("Sigillo","Sigil") : name;
+    }
+    line(cardName(card),true);
+    if (compact) {
+      const row = line("");
+      const parts = A.duelRecipeParts(recipe, en ? "en" : "it");
+      if (!parts.length) row.textContent = cardDescription(card, inspectedCardSide);
+      parts.forEach((part, i) => {
+        if (i) row.append(" ");
+        appendDuelText(row, part.tokens);
+      });
+    }
+    if (inactive) line(tr("Effetti sospesi. La ricetta resta invariata.","Effects suspended. The original recipe is unchanged."));
+    line(tr("Ricetta originale","Original recipe"), true);
+    for (const part of A.duelRecipeParts(recipe,en ? "en" : "it")) {
+      const name = part.constraint ? tr("Vincolo · Tributo","Constraint · Tribute") : label(part.component);
+      const grade = part.component.grade;
+      const row = line(name + (grade ? tr(" · Grado "," · Grade ") + grade : "") + " — ");
+      appendDuelText(row, part.tokens);
+    }
+    if (count) line(tr("Modifiche in campo","Changes in play"),true);
+    for (const entry of sigils) {
+      const active = !inactive && entry.execution === "active" && A.validateSigianRuntimeExecutable?.(entry);
+      const component = {...entry.component,sigilId:entry.definitionId};
+      const row = line(label(component) + " · " + (active ? tr("attivo","active") : tr("non attivo","inactive")));
+      const parts = A.duelRecipeParts({...recipe,sigils:[component],constraint:null}, en ? "en" : "it");
+      if (parts.length) appendDuelText(row, [{text:" — "},...parts[0].tokens]);
+    }
+    for (const entry of constraints) {
+      const description = entry.component?.definitionId ? A.describeSigianConstraint?.(entry.component) : "";
+      line(tr("Vincolo imposto","Imposed constraint") + (description && !/[-_]v\d|constraint-|undefined/i.test(description) && !en ? " — " + description : ""));
+    }
+  }
+
+  function appendDuelText(root, tokens) {
+    for (const token of tokens) {
+      root.append(document.createTextNode(token.text));
+      if (!token.school) continue;
+      const src = A.sigianEssentialEmblemsV3?.[token.school];
+      if (!src) continue;
+      const img = document.createElement("img");
+      img.alt = "";
+      img.style.cssText = "display:inline-block;width:1em;height:1em;vertical-align:middle;margin-inline:3px";
+      img.onerror = () => img.remove();
+      img.src = src;
+      root.append(img);
+    }
+  }
+
+  function clearDuelComponents() {
+    $("#duelComponentsPanel")?.remove();
+    $("#duelComponentsToggle")?.disposeLayout?.();
+    $("#duelComponentsToggle")?.remove();
+  }
+
   function renderInspectPanel() {
     const card = getInspectedCard();
     const target = $("#inspectPreview");
     if (!target) return;
     if (!card) {
       target.innerHTML = `<p>${escapeHtml(t("ui.noCard"))}</p>`;
+      clearDuelComponents();
       $("#inspectCardTitle").textContent = t("ui.noCard");
       $("#inspectCardAbility").textContent = t("ui.selectCardForDetails");
       $("#inspectCardDetails").innerHTML = "";
@@ -8485,7 +8675,20 @@
       target.appendChild(status);
     }
     $("#inspectCardTitle").textContent = cardName(card);
-    $("#inspectCardAbility").innerHTML = cardDescriptionHtml(card, inspectedCardSide);
+    const ability = $("#inspectCardAbility");
+    ability.innerHTML = cardDescriptionHtml(card, inspectedCardSide);
+    const nativeRecipe = firstFiveDevelopment?.recipes[card.id];
+    if (nativeRecipe && A.sigianEssentialEmblemsV3) {
+      const parts = A.duelRecipeParts(nativeRecipe, A.i18n?.getLanguage?.() || "it");
+      if (parts.length) {
+        ability.replaceChildren();
+        parts.forEach((part, i) => {
+          if (i) ability.append(" ");
+          appendDuelText(ability, part.tokens);
+        });
+      }
+    }
+    renderDuelComponents(card, inspectedUnit);
     const combatDetails = card.type === "spell" ? "" : `
       <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b>${escapeHtml(printedAttack)}</b></span>
       <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayHealth)}</b></span>`;

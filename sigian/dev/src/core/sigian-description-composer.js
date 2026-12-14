@@ -158,6 +158,134 @@
     ]);
   }
 
+  // Only for the effective SIGIAN20 development recipes. Never display editorial notes.
+  function composeDuelDescription(recipe, language, parts) {
+    const en = language === "en";
+    const say = (it, english) => en ? english : it;
+    const names = en
+      ? { fire:"Transformation", water:"Flow", air:"Movement", nature:"Steadfastness", death:"Passage" }
+      : { fire:"Trasformazione", water:"Flusso", air:"Movimento", nature:"Fermezza", death:"Passaggio" };
+    const resonance = school => en ? names[school] + " Resonance" :
+      "Risonanza " + ({ fire:"della ", nature:"della ", death:"del ", air:"del ", water:"del " })[school] + names[school];
+    const markers = new Map();
+    function record(text, component, constraint = false) {
+      if (!parts) return;
+      const tokens = [];
+      let rest = text;
+      for (;;) {
+        let start = rest.length, match;
+        for (const [school, value] of markers) {
+          const index = rest.indexOf(value);
+          if (index >= 0 && index < start) {
+            start = index;
+            match = {school, text:value};
+          }
+        }
+        if (!match) { tokens.push({text:rest}); break; }
+        if (start) tokens.push({text:rest.slice(0,start)});
+        tokens.push(match);
+        rest = rest.slice(start + match.text.length);
+      }
+      parts.push({component, constraint, tokens});
+    }
+    for (const key of Object.keys(names)) markers.set(key, resonance(key));
+    const missing = say("Descrizione non disponibile.", "Description unavailable.");
+    const clauses = [];
+    for (const sigil of recipe.sigils || []) {
+      const { sigilId, intensity:x, config:c = {} } = sigil;
+      const r = resonance(c.school || recipe.school);
+      let text;
+      switch (sigilId) {
+        case "wave": {
+          // P01 and U08 share scope=field but target different sides.
+          const all = recipe.id === "sigian-experimental:first-five-dev:u08";
+          text = say(`Infligge contemporaneamente ${x} danni a tutte le creature${all ? "" : " nemiche"}.`,
+            `Deals ${x} damage simultaneously to all ${all ? "" : "enemy "}creatures.`);
+          break;
+        }
+        case "subtraction":
+          text = say(`Dopo gli effetti delle morti, riduce di ${x} ogni Risonanza nemica.`,
+            `After death effects resolve, reduces each enemy Resonance by ${x}.`);
+          break;
+        case "restoration":
+          text = c.when === "onBeforeAttack"
+            ? say(`Prima di attaccare, cura di ${x} il tuo Incantatore e tutte le creature alleate.`, `Before attacking, heals your Caster and all allied creatures for ${x}.`)
+            : say(`Cura di ${x} il tuo Incantatore e tutte le creature alleate. La Vita dell’Incantatore può superare il valore iniziale.`, `Heals your Caster and all allied creatures for ${x}. Your Caster can exceed their starting Health.`);
+          break;
+        case "damage":
+          text = say(`Infligge all’Incantatore nemico danni pari alla tua ${r} più ${x}.`, `Deals damage to the enemy Caster equal to your ${r} plus ${x}.`);
+          break;
+        case "absorption":
+          text = say("Il tuo Incantatore recupera la Vita effettivamente sottratta.", "Your Caster recovers the Health actually drained.");
+          break;
+        case "combat-fury":
+        case "arcane-amplification": {
+          const pct = Math.round(100 * (c.numerator / c.denominator - 1));
+          const attack = sigilId === "combat-fury";
+          text = say(`Aumenta del ${pct}% ${attack ? "l’Attacco di tutte le creature alleate, inclusa questa" : "i danni delle tue Magie"} (arrotondamento per eccesso, non cumulabile).`,
+            `Increases ${attack ? "the Attack of all allied creatures, including this one" : "your spell damage"} by ${pct}% (rounded up, does not stack).`);
+          break;
+        }
+        case "channeling":
+        case "erosion": {
+          const up = sigilId === "channeling";
+          text = say(`Finché è in campo, ${up ? "aumenta" : "riduce"} di ${x} la crescita della tua ${r}.`,
+            `While in play, ${up ? "increases" : "reduces"} your ${r} growth by ${x}.`);
+          break;
+        }
+        case "protection":
+          text = say("Dimezza i danni subiti dal tuo Incantatore (arrotondati per eccesso, non cumulabile).", "Halves damage to your Caster (rounded up, does not stack).");
+          break;
+        case "move-first-free-lane-v1":
+          text = say("Prima di attaccare, se ha una creatura nemica di fronte, si sposta automaticamente nella prima corsia completamente libera, se disponibile.", "Before attacking, if facing an enemy creature, automatically moves to the first completely empty lane, if available.");
+          break;
+        case "arcane-attack":
+          text = say(`Il suo Attacco è pari alla tua ${r} attuale.`, `Its Attack equals your current ${r}.`);
+          break;
+        case "initiative-v1":
+          text = say("Può attaccare già nel turno in cui viene evocata.", "Can attack on the turn it is summoned.");
+          break;
+        case "collective-initiative-v1":
+          text = say("Finché questa creatura è in campo, tutte le creature alleate, inclusa sé stessa, possono attaccare già nel turno in cui vengono evocate.", "While this creature is in play, all allied creatures, including itself, can attack on the turn they are summoned.");
+          break;
+        case "heal":
+          text = say(`Prima di attaccare, cura di ${x} il tuo Incantatore.`, `Before attacking, heals your Caster for ${x}.`);
+          break;
+        case "regeneration":
+          text = say(`Prima di attaccare, questa creatura recupera ${x} Vita.`, `Before attacking, this creature recovers ${x} Health.`);
+          break;
+        case "damaged-power-v1":
+          text = say(`Ogni volta che questa creatura subisce danno effettivo, anche letale, ottieni 1 punto di ${r}.`, `Whenever this creature takes damage, even lethal damage, gain 1 ${r}.`);
+          break;
+        case "infusion": {
+          const target = resonance(c.schools[0]);
+          text = c.when === "onDeploy"
+            ? say(`Ottieni ${x} punti di ${target}.`, `Gain ${x} ${target}.`)
+            : say(`Quando una creatura alleata o nemica muore, ottieni ${x} punto di ${target}. Nessun bonus se anche questa creatura muore nello stesso momento.`, `When an allied or enemy creature dies, gain ${x} ${target}. No bonus if this creature dies at the same time.`);
+          break;
+        }
+        default: return missing;
+      }
+      record(text, sigil);
+      clauses.push(text);
+    }
+    const cost = recipe.constraint;
+    if (cost) {
+      if (cost.definitionId !== "v2-constraint-tribute-school") return missing;
+      const target = resonance(cost.school);
+      clauses.push(say(`Poi perdi ${cost.intensity} punto di ${target}. Se è a zero, perdi invece un punto da un’altra tua Risonanza positiva scelta a caso.`,
+        `Then lose ${cost.intensity} ${target}. If it is zero, lose a point from another randomly chosen positive Resonance instead.`));
+    }
+    if (cost) record(clauses.at(-1), cost, true);
+    return clauses.join(" ") || missing;
+  }
+  A.duelRecipeParts = (recipe, language) => {
+    const parts = [];
+    const text = composeDuelDescription(recipe, language, parts);
+    return parts.map(part => part.tokens.map(t => t.text).join("")).join(" ") === text ? parts : [];
+  };
+  A.composeSigianDuelDescription = composeDuelDescription;
+
   function composeCardDescription(card) {
     const canonical = A.getSigianBaseCanonicalComponents?.(card?.id) || [];
     if (canonical.length) return compose(canonical.map(describeCanonicalComponent));
