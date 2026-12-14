@@ -101,6 +101,7 @@
     "total-assault":"v2-total-assault",
     "death-curse-v1":"death-curse-v1",
     "initiative-v1":"initiative-v1",
+    "move-first-free-lane-v1":"move-first-free-lane-v1",
     "collective-initiative-v1":"collective-initiative-v1",
     "absorption-source-half":"v2-vampirism",
     "absorption-hero-full":"v2-life-drain",
@@ -123,6 +124,7 @@
     if (!collectible) return null;
     const templateId = String(collectible.templateId || "");
     if (COLLECTIBLE_CANONICAL_MAP[templateId]) return COLLECTIBLE_CANONICAL_MAP[templateId];
+    if (templateId.startsWith("heal-power-offset-hero-")) return "v2-heal-power-hero";
     if (/^infusion-[^-]+$/.test(templateId)) return "v2-infusion-school";
     if (/^subtraction-[^-]+$/.test(templateId)) return "v2-subtraction-school";
     if (/^channeling-[^-]+$/.test(templateId)) return "v2-channeling-school";
@@ -624,7 +626,7 @@
   A.SIGIAN_AFFINITY_SCHOOL_ORDER = SCHOOL_ORDER;
   A.SIGIAN_INVENTORY_QUANTITY_STORAGE_KEY = INVENTORY_QUANTITY_STORAGE_KEY;
   A.getSigianSeedComponentQuantity = function getSigianSeedComponentQuantity(kind, inventoryId, fallback = 3) {
-    if (kind === "sigil" && /^(?:(?:collective-)?initiative|death-curse)-v1:neutral:special$/.test(inventoryId)) return 0;
+    if (kind === "sigil" && /^(?:(?:collective-)?initiative|death-curse|move-first-free-lane)-v1:neutral:special$/.test(inventoryId)) return 0;
     const storageKind = kind === "constraint" ? "constraint" : "component";
     return ownedQuantity(storageKind, inventoryId, fallback);
   };

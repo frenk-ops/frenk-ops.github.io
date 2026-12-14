@@ -176,6 +176,16 @@
       && !recipe.sigils[0].modifiers.some(modifier => modifier.id.startsWith("constraint-"));
   };
 
+  A.supportsSigianPersonalFriendlyFire = function (recipe) {
+    const [wave, subtraction] = recipe?.sigils || [];
+    return recipe?.type === "spell" && recipe.constraint?.definitionId === "v2-constraint-friendly-fire"
+      && recipe.sigils.length === 2
+      && wave?.sigilId === "wave" && wave.config.scope === "field" && wave.config.when === "onDeploy"
+      && !wave.modifiers.length
+      && subtraction?.sigilId === "subtraction" && subtraction.config.scope === "all-powers"
+      && subtraction.config.when === "onDeploy" && subtraction.config.side !== "self" && !subtraction.modifiers.length;
+  };
+
   function compileExperimentalManifest(input) {
     if (!plainJson(input) || !exactKeys(input, ["schemaVersion", "id", "version", "runtimeVersion", "scope", "localPolicy", "definitions"])
       || ![1, 2].includes(input.schemaVersion) || input.runtimeVersion !== input.schemaVersion || input.scope !== "local-only"
@@ -196,7 +206,7 @@
         || !["spell", "creature"].includes(recipe.type) || recipe.schemaVersion !== A.SIGIAN_RECIPE_SCHEMA_VERSION
         || typeof recipe.id !== "string" || !recipe.id.startsWith(`${experimentalPrefix}${manifest.id}:`)
         || !/^[a-z0-9-]+$/.test(recipe.id.slice(`${experimentalPrefix}${manifest.id}:`.length))
-        || byId[recipe.id] || (recipe.constraint !== null && !(executable && supportsSigianTributeSpell(recipe)))
+        || byId[recipe.id] || (recipe.constraint !== null && !(executable && (supportsSigianTributeSpell(recipe) || A.supportsSigianPersonalFriendlyFire(recipe))))
         || (recipe.type === "creature" && (!Number.isSafeInteger(recipe.stats?.attack) || recipe.stats.attack < 0
           || !Number.isSafeInteger(recipe.stats?.health) || recipe.stats.health < 1))) experimentalError("invalid-definition");
       if (executable && (!exactKeys(entry.localCost, ["amount", "approvalRef"])
@@ -206,7 +216,7 @@
       const validation = A.validateFormulaRecipe(recipe, { allowReservedSigils: true, allowExperimentalLocal: true });
       if (!validation.valid || canonicalJson(validation.recipe) !== canonicalJson(recipe)) experimentalError("invalid-recipe");
       // Compiler cost/level stay structural. Only the explicit v2 policy authorizes payment.
-      const formula = A.compileFormulaRecipe(recipe, { set: "sigian-experimental-local", validation: { allowReservedSigils: true, allowExperimentalLocal: true } });
+      const formula = A.compileFormulaRecipe(recipe, { set: "sigian-experimental-local", allowPersonalFriendlyFire:executable, validation: { allowReservedSigils: true, allowExperimentalLocal: true } });
       const selfDeath = formula.sigils.filter(sigil => sigil.trigger === "onSelfDeath");
       if (selfDeath.some(s => s.effect === A.SIGIAN_EFFECTS.RESURRECT) && selfDeath.some(s => s.effect !== A.SIGIAN_EFFECTS.RESURRECT)) experimentalError("unresolved-mixed-self-death-precedence");
       byId[recipe.id] = { version: entry.version, formula, ...(executable ? { localCost: entry.localCost } : {}) };
@@ -1022,7 +1032,7 @@
     for (const component of recipe?.sigils || []) if (component.sigilId === "wave") {
       // Compiler technicalSigil identity is a checked contract, not card-ID inference.
       const ids = [
-        ...((component.modifiers || []).some(modifier => modifier.id.startsWith("constraint-friendly-fire")) ? [`${component.slotId}:friendly-creatures`] : []),
+        ...(((component.modifiers || []).some(modifier => modifier.id.startsWith("constraint-friendly-fire")) || A.supportsSigianPersonalFriendlyFire(recipe)) ? [`${component.slotId}:friendly-creatures`] : []),
         `${component.slotId}:enemy-creatures`, ...(component.config.scope === "front" ? [`${component.slotId}:enemy-hero`] : [])];
       const compiled = formula.sigils.filter(sigil => ids.includes(sigil.id));
       if (compiled.length !== ids.length || compiled.some((sigil, i) => sigil.id !== ids[i] || sigil.effect !== A.SIGIAN_EFFECTS.DAMAGE)) experimentalError("incompatible-wave-resolution-plan");
@@ -1060,9 +1070,13 @@
   function executeTrigger(engine, actingSide, formula, trigger, context = {}, events = []) {
     if (effectsInactive(context.source)) return events;
     if (A.isSigianGrimorio65Engine(engine)) return executeResolutionTrigger(engine, actingSide, formula, trigger, context, events);
-    formula.sigils
-      .filter(sigil => sigil.trigger === trigger)
-      .forEach(sigil => executeSigil(engine, actingSide, formula, sigil, context, events));
+    const personalFriendlyFire = trigger === "onPlay" && A.supportsSigianPersonalFriendlyFire(context.source?.formulaRecipe);
+    for (const sigil of formula.sigils.filter(item => item.trigger === trigger)) {
+      if (personalFriendlyFire && sigil.effect === A.SIGIAN_EFFECTS.POWER_ALL) {
+        A.astralCleanupDeaths(engine, events, actingSide);
+      }
+      executeSigil(engine, actingSide, formula, sigil, context, events);
+    }
     // Native trigger order is unchanged; additional declarations follow ordinal order.
     runtimeSigilsFor(context.source).filter(sigil => sigil.trigger === trigger)
       .forEach(sigil => executeSigil(engine, actingSide, formula, sigil, context, events));
@@ -1182,9 +1196,10 @@
     }
     const allowPersonalTribute = supportsSigianTributeSpell(persisted?.composition);
     const allowPersonalFriendlyWave = A.supportsSigianFriendlyWaveSpell(persisted?.composition);
+    const allowPersonalFriendlyFire = A.supportsSigianPersonalFriendlyFire(persisted?.composition);
     const allowPersonalDamageThreshold = A.supportsSigianPersonalDamageThreshold(persisted?.composition);
     const allowPersonalErosion = A.supportsSigianPersonalErosion(persisted?.composition);
-    if (persisted?.composition?.constraint && !allowPersonalTribute && !allowPersonalFriendlyWave
+    if (persisted?.composition?.constraint && !allowPersonalTribute && !allowPersonalFriendlyWave && !allowPersonalFriendlyFire
       && !allowPersonalDamageThreshold && !allowPersonalErosion) blockers.push("global-constraint-runtime-pending");
     if (typeof A.compileFormulaRecipe !== "function" || typeof A.materializeLegacyCardFromFormula !== "function") {
       blockers.push("formula-runtime-compiler-unavailable");
@@ -1201,6 +1216,7 @@
           set:"sigian-inventory",
           allowPersonalTribute,
           allowPersonalFriendlyWave,
+          allowPersonalFriendlyFire,
           allowPersonalDamageThreshold,
           allowPersonalErosion
         });

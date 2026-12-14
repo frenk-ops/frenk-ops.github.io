@@ -813,8 +813,8 @@
     },
     "schemaVersion": 1
   },
-  "modelId": "bdedf6fdd99d59351668f9e8a3cd7e0d178ea1c30a8ce1b314ad7f545ce0d053",
-  "sourceFingerprint": "5010f8b74a5c3e0b35bb83a187c21019c341cf21477bd98079657b31ed5ec894",
+  "modelId": "50412cecb9fb281c84003a15b9bb6a683600edc78b400df0029ccfda372f05c5",
+  "sourceFingerprint": "abeb891b886fc28b32a39396ee0eaa53a3430afcabf289d1db976f38d34237b3",
   "sourceManifest": [
     {
       "path": "src/core/constants.js",
@@ -842,7 +842,7 @@
     },
     {
       "path": "src/core/sigian-registry.js",
-      "sha256": "98c98d3d7beb403844f99c73d4d7aa50c616de171bb9e4b648b14804fbc9f20f"
+      "sha256": "aa18b09e3a76691f104981bdf1baee417c67bcfa18dbbe3d790fb0be89a0723d"
     },
     {
       "path": "src/core/sigian-content-catalog.js",
@@ -854,7 +854,7 @@
     },
     {
       "path": "src/core/sigian-collectible-catalog.js",
-      "sha256": "5df3fec9dd368c5cb30c2100de8d613242b7e8e6d2bade6a87b6660e451f8f63"
+      "sha256": "0344cbea162ba9cff8dc2b782dcccf15ad243768afe77aa7f2d0e9193040ab5e"
     },
     {
       "path": "src/core/sigian-recipe.js",
@@ -870,7 +870,7 @@
     },
     {
       "path": "src/core/sigian-compiler.js",
-      "sha256": "87ce81a658463abc0cbc56865cb41066e6d4ef80c22f089ca9cdc75efaf30403"
+      "sha256": "7f3d8eac893ae850be4899350d3e2d0e2de379f434cecc46d2398c69303f9f15"
     },
     {
       "path": "src/data/astral-ai-card-metadata.js",
@@ -914,7 +914,7 @@
     },
     {
       "path": "src/core/sigian-inventory.js",
-      "sha256": "16c7aff2434fd6df80e3a4b73f0020e8d9101fce8ef8dd2683391e4685d9ee4f"
+      "sha256": "e78066344ef8ce5bdee4d2c20cd832049fc07d8154dcf95b662a3b4b6530a64d"
     },
     {
       "path": "src/core/sigian-component-instances.js",
@@ -942,7 +942,7 @@
     },
     {
       "path": "src/core/sigian-runtime.js",
-      "sha256": "f71f9120d59d40fc2c68648c13ec9522045941e7fc12af70f592dd2800167014"
+      "sha256": "fd7d8f190a2da651fff04f8462d2ee56abee118a3a1f83e5db6f5f8e0b7014c2"
     },
     {
       "path": "src/core/game-engine.js",
@@ -998,7 +998,7 @@
     },
     {
       "path": "tools/sigian-model-environment.cjs",
-      "sha256": "6f96ca6d1b40b88bf522957a7c5af47aa3ee553f414c90b829f435639cee4c2d"
+      "sha256": "cd3f72dbb529561f8d2eea6e3131ab3e2e796d9113ebcec370c144b849aa3447"
     },
     {
       "path": "tools/generate_sigian_forge_model.cjs",

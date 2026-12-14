@@ -675,6 +675,9 @@
             id: "constraint-friendly-fire-power-threshold",
             params: { school: recipe.constraint.school, op: "lt", value: recipe.constraint.threshold }
           }] }
+          : options.allowPersonalFriendlyFire === true && recipeSigil.sigilId === "wave"
+            && A.supportsSigianPersonalFriendlyFire?.(recipe)
+            ? { ...recipeSigil, modifiers:[...recipeSigil.modifiers, { id:"constraint-friendly-fire", params:{} }] }
           : personalDamageThreshold
             ? { ...recipeSigil, modifiers: [...recipeSigil.modifiers, {
               id: "activation-power-threshold",

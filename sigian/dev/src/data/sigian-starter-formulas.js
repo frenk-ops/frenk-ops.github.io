@@ -446,7 +446,76 @@
     "slot": "U08",
     "name": "Pioggia del Disfacimento",
     "school": "water",
-    "type": "spell"
+    "type": "spell",
+    "recipe": {
+      "schemaVersion": 3,
+      "id": "sigian-starter-u08",
+      "school": "water",
+      "type": "spell",
+      "stats": {},
+      "presentation": {
+        "name": "Pioggia del Disfacimento",
+        "text": "",
+        "keyword": "",
+        "art": "",
+        "imageKey": null
+      },
+      "sigils": [
+        {
+          "slotId": "forge-1-wave-field-g4",
+          "collectibleId": "wave-field-g4",
+          "sigilId": "wave",
+          "grade": 4,
+          "intensity": 15,
+          "affinity": {
+            "mode": "mono",
+            "schools": [
+              "water"
+            ]
+          },
+          "config": {
+            "when": "onDeploy",
+            "scope": "field"
+          },
+          "modifiers": []
+        },
+        {
+          "slotId": "forge-2-subtraction-all-g1",
+          "collectibleId": "subtraction-all-g1",
+          "sigilId": "subtraction",
+          "grade": 1,
+          "intensity": 1,
+          "affinity": {
+            "mode": "mono",
+            "schools": [
+              "water"
+            ]
+          },
+          "config": {
+            "when": "onDeploy",
+            "scope": "all-powers",
+            "school": "fire"
+          },
+          "modifiers": []
+        }
+      ],
+      "constraint": {
+        "definitionId": "v2-constraint-friendly-fire",
+        "grade": null,
+        "school": null,
+        "intensity": null,
+        "threshold": null,
+        "damage": null,
+        "percent": null,
+        "multiplier": null,
+        "affinity": {
+          "mode": "universal",
+          "schools": []
+        },
+        "detail": "Il danno ad area compatibile colpisce anche le creature alleate; non il proprio Incantatore."
+      },
+      "metadata": {}
+    }
   },
   {
     "slot": "U09",
@@ -458,7 +527,90 @@
     "slot": "U10",
     "name": "Marea Vivente",
     "school": "water",
-    "type": "creature"
+    "type": "creature",
+    "recipe": {
+      "schemaVersion": 3,
+      "id": "sigian-starter-u10",
+      "school": "water",
+      "type": "creature",
+      "stats": {
+        "attack": 0,
+        "health": 20
+      },
+      "presentation": {
+        "name": "Marea Vivente",
+        "text": "",
+        "keyword": "",
+        "art": "",
+        "imageKey": null
+      },
+      "sigils": [
+        {
+          "slotId": "forge-1-arcane-attack-water-g1",
+          "collectibleId": "arcane-attack-water-g1",
+          "sigilId": "arcane-attack",
+          "grade": 1,
+          "intensity": null,
+          "affinity": {
+            "mode": "dual",
+            "schools": [
+              "fire",
+              "water"
+            ]
+          },
+          "config": {
+            "school": "water"
+          },
+          "modifiers": []
+        },
+        {
+          "slotId": "forge-2-channeling-water-g1",
+          "collectibleId": "channeling-water-g1",
+          "sigilId": "channeling",
+          "grade": 1,
+          "intensity": 1,
+          "affinity": {
+            "mode": "triple",
+            "schools": [
+              "water",
+              "air",
+              "nature"
+            ]
+          },
+          "config": {
+            "when": "whileAlive",
+            "scope": "power",
+            "school": "water"
+          },
+          "modifiers": []
+        },
+        {
+          "slotId": "forge-3-heal-power-offset-hero-water-g3",
+          "collectibleId": "heal-power-offset-hero-water-g3",
+          "sigilId": "heal",
+          "grade": 3,
+          "intensity": 8,
+          "affinity": {
+            "mode": "universal",
+            "schools": []
+          },
+          "config": {
+            "when": "onDeploy",
+            "target": "self-hero"
+          },
+          "modifiers": [
+            {
+              "id": "scale-power",
+              "params": {
+                "school": "water"
+              }
+            }
+          ]
+        }
+      ],
+      "constraint": null,
+      "metadata": {}
+    }
   },
   {
     "slot": "U11",

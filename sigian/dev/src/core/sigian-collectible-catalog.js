@@ -254,6 +254,20 @@
     hiddenModifierFamilies:["scaling"]
   });
 
+  activeSchools().forEach(school => addGraded({
+    id:`heal-power-offset-hero-${school.id}`,
+    name:`Cura Potere ${school.name}`,
+    baseSigilId:"heal",
+    family:"healing-power",
+    grades:[1,2,3,4,5],
+    intensityBands:{ ...AREA_BANDS, 1:[0,1,2,3], 4:[11,12,13,14,15], 5:[16,17,18,19,20] },
+    presetConfig:{ when:"onDeploy", target:"self-hero" },
+    schoolReference:school.id,
+    fixedModifiers:[{ id:"scale-power", params:{ school:school.id } }],
+    hiddenConfigKeys:["when","target"],
+    hiddenModifierFamilies:["scaling"]
+  }));
+
   addGraded({
     id:"restoration-field",
     name:"Restaurazione Creature",
@@ -458,7 +472,7 @@
     atomic:true
   });
 
-  for (const [id, name] of [["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"], ["death-curse-v1","Maledizione"]]) {
+  for (const [id, name] of [["move-first-free-lane-v1","Movimento"], ["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"], ["death-curse-v1","Maledizione"]]) {
     add({ id, name, baseSigilId:id, family:"combat", atomic:true,
       calibrationPending:true, presetConfig:{ capabilityVersion:1 } });
   }
