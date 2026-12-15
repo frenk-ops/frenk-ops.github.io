@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sigian">
   <title>SIGIAN — VERSIONE DEV / PLAYTEST</title>
-  <link rel="stylesheet" href="styles.css?v=hybrid20-740f00b9f8df-ui-c792f3ce-type-b1-m1-331ef6bd-composition-fan1-fix2-fix3">
+  <link rel="stylesheet" href="styles.css?v=hybrid20-740f00b9f8df-ui-c792f3ce-type-b1-m1-331ef6bd-composition-fan1-fix2-fix3-b34-20261215">
   <link rel="stylesheet" href="forge-ui-lab.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-designer.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-magic.css?v=hybrid20-740f00b9f8df">
@@ -236,7 +236,7 @@
           </div>
         </section>
 
-        <section id="battlePanel" class="battle hidden ui-showcase-battle classic-duel-screen">
+        <section id="battlePanel" class="battle hidden ui-showcase-battle classic-duel-screen b34-arena">
           <div class="classic-duel-frame">
             <header class="classic-versus-header">
               <div class="classic-player-head player-head">
@@ -264,8 +264,15 @@
                 </div>
               </aside>
 
-              <section class="classic-hand-zone classic-hand-player">
+              <section class="classic-hand-zone classic-hand-player b34-hand-zone" data-hand-side="player">
+                <nav class="duel-footer-actions b34-toolbar" aria-label="Azioni partita">
+                  <button id="endTurnBtn" type="button" class="classic-footer-button classic-pass-button b34-utility" data-i18n="ui.passTurn">PASSA</button>
+                  <div class="b34-hand-heading" aria-live="polite"><strong id="b34SchoolHeading"></strong><small id="b34HandOwner">La tua mano</small></div>
+                  <details class="combat-log-panel classic-combat-log"><summary class="b34-utility" aria-label="Registro battaglia" data-i18n-aria-label="log.title" title="Registro battaglia"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg><span class="b34-sr-only" data-i18n="log.title">Registro battaglia</span></summary><div id="combatLog" class="combat-log"></div></details>
+                  <button id="duelMenuBtn" type="button" class="classic-footer-button b34-utility" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="ui.menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                </nav>
                 <div id="playerHand" class="hand hand-showcase classic-hand-grid"></div>
+                <div id="enemyRevealedCards" class="revealed-cards classic-enemy-book" hidden></div>
               </section>
 
               <section class="classic-battlefield">
@@ -279,9 +286,7 @@
                 </div>
               </section>
 
-              <section class="classic-hand-zone classic-hand-enemy">
-                <div id="enemyRevealedCards" class="revealed-cards classic-enemy-book"></div>
-              </section>
+
 
               <div id="enemyRevealedModal" class="enemy-revealed-modal hidden" aria-hidden="true">
                 <div class="enemy-revealed-modal-card" role="dialog" aria-modal="true" aria-label="Carte rivelate dell'avversario" data-i18n-aria-label="cards.revealedEnemy">
@@ -297,6 +302,19 @@
                 <div id="enemySchoolMenu" class="school-status-grid classic-power-stack enemy-grid"></div>
                 <div id="enemySchoolSummary" class="active-school-label school-fire" aria-live="polite"></div>
               </aside>
+            <footer class="classic-info-bar duel-info-footer" aria-label="Informazioni carta">
+              <button id="b34InfoToggle" class="b34-info-toggle b34-utility" type="button" aria-expanded="false" aria-controls="b34QuickInfo"><span aria-hidden="true">⌃</span><span class="b34-sr-only">Dettagli carta</span></button>
+              <section id="b34QuickInfo" class="classic-card-info duel-card-info" aria-live="polite" aria-atomic="true">
+                <div id="b34QuickArt" class="b34-quick-art"></div>
+                <div class="duel-card-info-main">
+                  <strong id="inspectCardTitle" class="duel-card-name">Nessuna carta selezionata</strong>
+                  <p id="inspectCardAbility" class="classic-card-ability duel-card-description">Seleziona una carta per visualizzarne i dettagli</p>
+                </div>
+                <div id="inspectCardDetails" class="classic-card-details"></div>
+                <div id="b34QuickComponents" class="b34-quick-components"></div>
+              </section>
+
+            </footer>
             </div>
 
             <div id="remoteDisconnectOverlay" class="remote-disconnect-overlay hidden" aria-live="polite">
@@ -348,20 +366,7 @@
               <select id="languageSelect"><option value="it">Italiano</option><option value="en">English</option></select>
             </div>
 
-            <footer class="classic-info-bar duel-info-footer" aria-label="Informazioni carta">
-              <section class="classic-card-info duel-card-info" aria-live="polite" aria-atomic="true">
-                <div class="duel-card-info-main">
-                  <strong id="inspectCardTitle" class="duel-card-name">Nessuna carta selezionata</strong>
-                  <p id="inspectCardAbility" class="classic-card-ability duel-card-description">Seleziona una carta per visualizzarne i dettagli</p>
-                </div>
-                <div id="inspectCardDetails" class="classic-card-details"></div>
-              </section>
-              <nav class="duel-footer-actions" aria-label="Azioni partita">
-                <button id="duelMenuBtn" type="button" class="classic-footer-button" aria-expanded="false" data-i18n="ui.menu">MENU</button>
-                <span class="duel-action-hint" data-i18n="ui.dragToPlay">Trascina per giocare</span>
-                <button id="endTurnBtn" type="button" class="classic-footer-button classic-pass-button" data-i18n="ui.passTurn">PASSA</button>
-              </nav>
-            </footer>
+
 
             <div id="mobileCardInspect" class="mobile-card-inspect hidden" aria-hidden="true">
               <div class="mobile-card-inspect-card sigian-full-mode" role="presentation">
@@ -370,7 +375,7 @@
             </div>
             <div id="mobileDragGhost" class="mobile-drag-ghost hidden" aria-hidden="true"></div>
 
-            <details class="combat-log-panel classic-combat-log"><summary data-i18n="log.title">Registro battaglia</summary><div id="combatLog" class="combat-log"></div></details>
+
             <details id="duelQuickChat" class="duel-quick-chat hidden">
               <summary aria-label="Frasi rapide" data-i18n-aria-label="online.quickChat">💬</summary>
               <div class="duel-quick-chat-panel">
@@ -1107,10 +1112,10 @@
   <script src="src/ui/forge-ui-lab.js?v=hybrid20-740f00b9f8df"></script>
   <script src="src/data/sigian-chronicles.js?v=hybrid20-740f00b9f8df"></script>\n  <script src="src/ui/archive-browser.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/hybrid20-payload.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="preview/hybrid20-readability.js?v=hybrid20-740f00b9f8df-composition-fan1"></script>
+  <script src="preview/hybrid20-readability.js?v=hybrid20-740f00b9f8df-composition-fan1-b34-20261215"></script>
   <script src="preview/art-presentation.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/formula-artwork.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/dev-matchups.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/ui/app.js?v=hybrid20-740f00b9f8df-ui-c792f3ce-m1-331ef6bd-composition-fan1-fix2"></script>
+  <script src="src/ui/app.js?v=hybrid20-740f00b9f8df-ui-c792f3ce-m1-331ef6bd-composition-fan1-fix2-b34-20261215"></script>
 </body>
 </html>

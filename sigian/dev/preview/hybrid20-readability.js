@@ -11,7 +11,7 @@
     height:calc(100dvh - var(--hybrid-battle-top,42px) - env(safe-area-inset-bottom))!important;
     max-height:calc(100dvh - var(--hybrid-battle-top,42px) - env(safe-area-inset-bottom))!important;
   }
-  body.hybrid20-readable #battlePanel .classic-duel-body {
+  body.hybrid20-readable #battlePanel:not(.b34-arena) .classic-duel-body {
     overflow-y:auto!important;
     touch-action:pan-y;
   }

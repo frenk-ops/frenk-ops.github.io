@@ -86,6 +86,9 @@
   let firstFiveDevelopment = null;
   let activeSchool = "fire";
   let enemySchool = "fire";
+  let b34HandSide = "player";
+  let b34HandEngine = null;
+  let b34QuickArtKey = "";
   let enemyRevealedModalOpen = false;
   const ANIMATION_SPEEDS = Object.freeze([0.55, 0.8, 1.2, 1.5, 2]);
   const normalizeAnimationSpeed = value => {
@@ -4597,8 +4600,9 @@
     };
     cell.addEventListener("mouseenter", inspectUnit);
     cell.addEventListener("focus", inspectUnit);
+    b34BindFullHover(cell, () => engine?.state?.[side]?.board?.[slot], side);
     cell.addEventListener("pointerdown", event => {
-      if (firstFiveDevelopment?.readability) return;
+      if (busy || engine?.state?.phase === A.PHASES.PLAYER_TARGET || pendingSwapChoices() !== null) return;
       const currentUnit = engine?.state?.[side]?.board?.[slot];
       if (currentUnit) startMobileHoldPreview(event, currentUnit, side);
     });
@@ -4816,6 +4820,12 @@
   }
 
   function renderSchoolButtons() {
+    if (b34HandEngine !== engine) {
+      b34HandEngine = engine;
+      b34HandSide = "player";
+      b34QuickArtKey = "";
+      $("#b34QuickArt")?.replaceChildren();
+    }
     const playerRoot = $("#schoolFilters");
     const enemyRoot = $("#enemySchoolMenu");
     const updateSide = (root, side) => {
@@ -4828,32 +4838,35 @@
           button.dataset.schoolId = item.id;
           bindTapAction(button, () => {
             const selectedSchool = button.dataset.schoolId;
-            if (side === "player") {
-              if (activeSchool === selectedSchool) return;
-              activeSchool = selectedSchool;
-              playSchoolSelectionSound();
-              renderSchoolButtons();
-              renderHand();
-              inspectFirstVisiblePlayerCard();
-              renderInspectPanel();
-              return;
-            }
-            const changed = enemySchool !== selectedSchool;
-            enemySchool = selectedSchool;
-            if (changed) playSchoolSelectionSound();
+            const changed = b34HandSide !== side || (side === "player" ? activeSchool : enemySchool) !== selectedSchool;
+            if (!changed) return;
+            b34HandSide = side;
+            if (side === "player") activeSchool = selectedSchool;
+            else enemySchool = selectedSchool;
+            playSchoolSelectionSound();
+            closeEnemyRevealedModal();
+            clearMobileHandGesture();
+            clearMobileHoldPreview();
             renderSchoolButtons();
+            renderHand();
             renderEnemyRevealed();
-            if (isMobileEnemyBookLayout()) toggleEnemyRevealedModal(true);
-            else closeEnemyRevealedModal();
+            if (side === "player") inspectFirstVisiblePlayerCard();
+            else {
+              inspectedCardId = b34VisibleEnemyCards()[0]?.id || null;
+              inspectedCardSide = "enemy";
+              inspectedCardInstanceId = null;
+            }
+            renderInspectPanel();
           });
           root.appendChild(button);
         }
         const fighter = engine.state[side];
         const selected = side === "player" ? activeSchool : enemySchool;
         const powerValue = fighter.power[item.id];
-        button.className = `school-status school-${item.id} ${selected === item.id ? "active" : ""}`;
+        const isActive = side === b34HandSide && selected === item.id;
+        button.className = `school-status school-${item.id} ${isActive ? "active" : ""}`;
         button.setAttribute("aria-label", `${schoolName(item.id)}: ${powerValue}`);
-        if (side === "player") button.setAttribute("aria-pressed", String(selected === item.id));
+        button.setAttribute("aria-pressed", String(isActive));
         button.title = side === "enemy"
           ? `${schoolName(item.id)} · ${powerValue} · ${t("cards.revealed")}`
           : `${schoolName(item.id)} · ${powerValue}`;
@@ -4862,6 +4875,16 @@
     };
     updateSide(playerRoot, "player");
     updateSide(enemyRoot, "enemy");
+    const handSchool = b34HandSide === "player" ? activeSchool : enemySchool;
+    const en = A.i18n?.getLanguage?.() === "en";
+    const heading = $("#b34SchoolHeading");
+    const schoolIdentity = ({fire:"pyrax",water:"umiria",air:"vailis",nature:"gaeron",earth:"gaeron",death:"nekiria"})[handSchool];
+    heading.textContent = schoolIdentity ? t("chronicles.school." + schoolIdentity + ".title") : schoolName(handSchool);
+    heading.className = "school-" + handSchool;
+    const schoolButton = (b34HandSide === "player" ? playerRoot : enemyRoot)?.querySelector(".active");
+    if (schoolButton) { const style = getComputedStyle(schoolButton); heading.style.color = style.getPropertyValue('--power-color').trim() || style.color; }
+    $("#b34HandOwner").textContent = b34HandSide === "player" ? (en ? "Your hand" : "La tua mano") : (en ? "Opponent's revealed cards" : "Carte rivelate dell’avversario");
+    $(".b34-hand-zone").dataset.handSide = b34HandSide;
     const selectedLabel = $("#activeSchoolLabel");
     if (selectedLabel) {
       selectedLabel.textContent = schoolName(activeSchool);
@@ -5066,7 +5089,14 @@
   }
 
   function getInspectedCard() {
-    const cards = firstFiveDevelopment && engine ? [...engine.state.player.hand, ...engine.state.enemy.hand] : allAstralCards();
+    if (!inspectedCardId) return null;
+    const boardUnit = getInspectedBoardUnit();
+    if (boardUnit) return [...(engine?.state?.[inspectedCardSide]?.hand || []), ...allAstralCards()].find(card => card.id === inspectedCardId) || boardUnit;
+    if (engine && inspectedCardSide === "enemy") {
+      if (!new Set(engine.state.enemy.revealedCards || []).has(inspectedCardId)) return null;
+      return [...engine.state.enemy.hand, ...allAstralCards()].find(card => card.id === inspectedCardId) || null;
+    }
+    const cards = firstFiveDevelopment && engine ? engine.state.player.hand : allAstralCards();
     return cards.find(card => card.id === inspectedCardId) || null;
   }
 
@@ -8698,13 +8728,74 @@
     $("#duelComponentsToggle")?.remove();
   }
 
+  function b34RenderQuickArt(card) {
+    const host = $("#b34QuickArt");
+    if (!host) return;
+    const visible = !$("#battlePanel")?.classList.contains("hidden") && (!isMobileDuelLayout() || $(".duel-info-footer")?.classList.contains("b34-expanded"));
+    const key = card && visible ? JSON.stringify([card.id,card.imageKey,cardArtStyle,inspectedCardSide]) : "";
+    if (key === b34QuickArtKey && (key ? host.childNodes.length : !host.childNodes.length)) return;
+    b34QuickArtKey = key;
+    host.replaceChildren();
+    if (key) host.appendChild(buildArtBlock(card, "hand"));
+  }
+
+  function b34RenderQuickComponents(card, unit) {
+    clearDuelComponents();
+    const host = $("#b34QuickComponents");
+    if (!host) return;
+    host.replaceChildren();
+    const model = sigianCardUiModel(card);
+    const en = A.i18n?.getLanguage?.() === "en";
+    function add(item,kind,additional=false,state="") {
+      if (!item) return;
+      const row = document.createElement("div");
+      row.className = "b34-component-line";
+      row.dataset.kind = kind;
+      if (state === "inactive") row.dataset.inactive = "true";
+      if (typeof item.iconMarkup === "function") {
+        const icon = document.createElement("span");
+        icon.className = "b34-component-icon";
+        icon.setAttribute("aria-hidden","true");
+        icon.innerHTML = item.iconMarkup("sigian-sigil-icon");
+        row.append(icon);
+      }
+      const text = document.createElement("span");
+      const name = item.name && !item.name.startsWith("sigian.") && item.name !== item.definitionId ? item.name : (kind === "constraint" ? (en ? "Constraint" : "Vincolo") : (en ? "Sigil" : "Sigillo"));
+      const detail = item.detail && item.detail !== name && !/[-_]v\d|undefined/i.test(item.detail) ? item.detail : "";
+      const status = state === "inactive" ? (en ? " · Not active" : " · Non attivo") : state === "active" ? (en ? " · Active" : " · Attivo") : "";
+      text.textContent = (additional ? (en ? "Added · " : "Aggiunto · ") : "") + name + status + (detail ? " — " + detail : "");
+      row.append(text);host.append(row);
+    }
+    const inactive = !!unit && A.sigianEffectsInactive?.(unit);
+    for (const sigil of model?.sigils || []) add(sigil,"sigil",false,inactive?"inactive":"");
+    add(model?.constraint,"constraint");
+    const runtime = unit && (A.getSigianRuntimeComponents?.(unit) || unit.sigianRuntimeComponents);
+    for (const entry of runtime?.appliedSigils || []) {
+      const active = !inactive && entry.execution === "active" && A.validateSigianRuntimeExecutable?.(entry);
+      add(compactRuntimeUiModel(entry,"sigil"),"sigil",true,active?"active":"inactive");
+    }
+    for (const entry of runtime?.imposedConstraints || []) {
+      add(compactRuntimeUiModel(entry,"constraint"),"constraint",true,entry.execution === "pending"?"inactive":"");
+    }
+  }
+
+  $("#b34InfoToggle")?.addEventListener("click", () => {
+    const footer = $(".duel-info-footer");
+    const expanded = footer.classList.toggle("b34-expanded");
+    $("#b34InfoToggle").setAttribute("aria-expanded",String(expanded));
+    $("#b34InfoToggle").firstElementChild.textContent = expanded ? "⌄" : "⌃";
+    if (engine) renderInspectPanel();
+  });
+
   function renderInspectPanel() {
     const card = getInspectedCard();
+    b34RenderQuickArt(card);
     const target = $("#inspectPreview");
     if (!target) return;
     if (!card) {
       target.innerHTML = `<p>${escapeHtml(t("ui.noCard"))}</p>`;
       clearDuelComponents();
+      $("#b34QuickComponents")?.replaceChildren();
       $("#inspectCardTitle").textContent = t("ui.noCard");
       $("#inspectCardAbility").textContent = t("ui.selectCardForDetails");
       $("#inspectCardDetails").innerHTML = "";
@@ -8715,7 +8806,7 @@
     const displayedCard = inspectedUnit || card;
     const hybridDetails = Boolean(firstFiveDevelopment?.readability);
     const printedAttack = hybridDetails ? hybridPrintedAttack(card) : printedCardAttack(card);
-    const displayHealth = hybridDetails ? card.health ?? card.hp : displayedCard.currentHealth ?? displayedCard.health;
+    const displayHealth = card.health ?? card.hp ?? displayedCard.health ?? 0;
     // The classic compatibility preview is hidden; the footer text remains live.
     if (!target.closest(".classic-hidden-ui-support")) {
       renderPreviewInto(target, hybridDetails ? card : displayedCard, !hybridDetails && inspectedUnit ? inspectedCardSide : null);
@@ -8742,7 +8833,7 @@
         });
       }
     }
-    renderDuelComponents(card, inspectedUnit);
+    b34RenderQuickComponents(card, inspectedUnit);
     const combatDetails = card.type === "spell" ? "" : `
       <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b>${escapeHtml(printedAttack)}</b></span>
       <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayHealth)}</b></span>`;
@@ -8949,6 +9040,56 @@
     inspect?.setAttribute("aria-hidden", "true");
   }
 
+  function b34InstallViewSwitch(host, full) {
+    if (!host || !full) return;
+    host.querySelector(".b34-view-switch")?.remove();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "b34-view-switch";
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 36 42" width="30" height="35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12Q18-3 33 12Q18 27 3 12Z"/><circle cx="18" cy="12" r="4.5"/><path d="M5 29H30l-5-5m5 5-5 5M31 38H6l5-5m-5 5 5 4"/></svg>';
+    const en = A.i18n?.getLanguage?.() === "en";
+    const update = view => {
+      full.dataset.b34View = view;
+      const composition = view === "composition";
+      button.setAttribute("aria-pressed",String(composition));
+      button.setAttribute("aria-label",composition ? (en ? "Show Effect" : "Mostra Effetto") : (en ? "Show Composition" : "Mostra Composizione"));
+      button.title = button.getAttribute("aria-label");
+    };
+    update("effect");
+    button.addEventListener("click",event=>{
+      event.stopPropagation();
+      update(full.dataset.b34View === "effect" ? "composition" : "effect");
+    });
+    host.prepend(button);
+  }
+
+  let b34HoverTimer = null;
+  function b34CancelHover() { clearTimeout(b34HoverTimer); b34HoverTimer = null; }
+  function b34CanInspectFull() {
+    return !!engine && !busy && engine.state?.phase !== A.PHASES.PLAYER_TARGET
+      && !document.body.classList.contains("duel-paused") && pendingSwapChoices() === null;
+  }
+  function b34BindFullHover(node, card, side) {
+    node.addEventListener("pointerenter", event => {
+      b34CancelHover();
+      if (event.pointerType !== "mouse" || isMobileDuelLayout() || !b34CanInspectFull()) return;
+      const expectedEngine = engine;
+      b34HoverTimer = setTimeout(()=>{
+        if (engine !== expectedEngine || !node.isConnected || !node.matches(":hover") || !b34CanInspectFull()) return;
+        const resolved = typeof card === 'function' ? card() : card;
+        if (resolved) openDuelCardZoom(resolved,side);
+      },700);
+    });
+    ["pointerleave","pointerdown","pointercancel","blur"].forEach(type=>node.addEventListener(type,b34CancelHover));
+    node.addEventListener("keydown",event=>{
+      if (event.key !== "F2") return;
+      event.preventDefault();
+      b34CancelHover();
+      const resolved = typeof card === "function" ? card() : card;
+      if (resolved && !isMobileDuelLayout() && b34CanInspectFull()) openDuelCardZoom(resolved,side);
+    });
+  }
+
   function showMobileCardInspect(card, side = "player") {
     const inspect = $("#mobileCardInspect");
     const sigianRoot = $("#mobileCardInspectContent");
@@ -8961,6 +9102,7 @@
     });
     if (!fullCard) throw new Error(`Formula Sigian UI mancante per ${card.id || "carta-senza-id"}.`);
     sigianRoot.replaceChildren(fullCard);
+    b34InstallViewSwitch(sigianRoot.parentElement, fullCard);
     let close = inspect.querySelector(".mobile-card-inspect-close");
     if (!close) {
       close = document.createElement("button");
@@ -8974,6 +9116,7 @@
       });
       inspect.appendChild(close);
     }
+    delete inspect.dataset.b34BackdropPress;
     inspect.classList.remove("hidden");
     inspect.setAttribute("aria-hidden", "false");
   }
@@ -9057,10 +9200,10 @@
     document.addEventListener("pointercancel", gesture.cancel, true);
   }
 
-  function clearMobileHandGesture() {
+  function clearMobileHandGesture(keepOpen = false) {
     const gesture = mobileHandGesture;
     if (!gesture) {
-      hideMobileCardInspect();
+      if (!keepOpen) hideMobileCardInspect();
       return;
     }
     clearTimeout(gesture.holdTimer);
@@ -9071,7 +9214,7 @@
     $$("#playerBoard .mobile-drop-hover").forEach(node => node.classList.remove("mobile-drop-hover"));
     $("#battlePanel")?.classList.remove("mobile-drag-creature", "mobile-drag-spell");
     $("#mobileDragGhost")?.classList.add("hidden");
-    hideMobileCardInspect();
+    if (!keepOpen) hideMobileCardInspect();
     mobileHandGesture = null;
   }
 
@@ -9114,7 +9257,7 @@
       captureTarget: null,
       move: null,
       end: null,
-      cancel: clearMobileHandGesture
+      cancel: () => clearMobileHandGesture()
     };
     captureMobilePointer(event, gesture);
     gesture.holdTimer = setTimeout(() => {
@@ -9135,8 +9278,8 @@
         return;
       }
 
-      // Hold is only a temporary inspection state. Once the finger travels
-      // past the drag threshold, the same pointer seamlessly becomes a drag.
+      // Once FULL has opened, this pointer belongs exclusively to inspection.
+      if (gesture.previewing) return;
       if (!gesture.dragging) beginMobileHandDrag(gesture, card, moveEvent.clientX, moveEvent.clientY);
 
       const ghost = $("#mobileDragGhost");
@@ -9159,7 +9302,7 @@
 
       // iOS can occasionally coalesce the last pointermove after a long hold.
       // Promote the release itself to a drag when it crossed the threshold.
-      if (!gesture.dragging && gesture.canDrag && releaseDistance >= MOBILE_DRAG_START_DISTANCE) {
+      if (!gesture.previewing && !gesture.dragging && gesture.canDrag && releaseDistance >= MOBILE_DRAG_START_DISTANCE) {
         beginMobileHandDrag(gesture, card, x, y);
       }
 
@@ -9173,10 +9316,10 @@
       const insideBattlefield = battlefield && x >= battlefield.left && x <= battlefield.right
         && y >= battlefield.top && y <= battlefield.bottom;
 
-      clearMobileHandGesture();
+      clearMobileHandGesture(wasPreviewing && !wasDragging);
       if (!engine || !isMobileDuelLayout()) return;
 
-      // Hold without movement is inspection only. Hold + movement is drag.
+      // A completed hold remains inspectable until explicitly dismissed.
       if (wasPreviewing && !wasDragging) return;
       if (!wasDragging) {
         inspectedCardId = card.id;
@@ -9224,8 +9367,16 @@
 
   function renderHand() {
     const root = $("#playerHand");
+    root.hidden = b34HandSide !== "player";
+    if (root.hidden) {
+      if (root.childNodes.length) root.replaceChildren();
+      renderedHandSignature = "";
+      return;
+    }
     const template = $("#smallCardTemplate");
     const cards = visiblePlayerHandCards();
+    root.style.setProperty('--b34-count',Math.max(1,cards.length));
+    root.style.setProperty('--b34-steps',Math.max(1,cards.length-1));
     const signature = JSON.stringify({
       school: activeSchool,
       phase: engine.state.phase,
@@ -9270,6 +9421,7 @@
       const inspectHandCard = () => { inspectedCardId = card.id; inspectedCardSide = "player"; inspectedCardInstanceId = null; renderInspectPanel(); };
       clone.addEventListener("mouseenter", inspectHandCard);
       clone.addEventListener("focus", inspectHandCard);
+      b34BindFullHover(clone,card,"player");
       clone.addEventListener("pointerdown", event => startMobileHandGesture(event, card, playable));
       clone.addEventListener("contextmenu", event => { if (isMobileDuelLayout()) event.preventDefault(); });
       clone.addEventListener("dragstart", event => event.preventDefault());
@@ -9294,26 +9446,48 @@
       : "";
   }
 
+  function b34VisibleEnemyCards() {
+    if (!engine) return [];
+    const hand = engine.state.enemy.hand.filter(card => card.school === enemySchool);
+    const revealedIds = new Set(engine.state.enemy.revealedCards || []);
+    const allCards = allAstralCards();
+    return [...revealedIds].map(id => hand.find(card => card.id === id) || allCards.find(card => card.id === id))
+      .filter(card => card?.school === enemySchool);
+  }
+
+  let b34EnemySignature = "";
+  let b34EnemyEngine = null;
   function renderEnemyRevealed() {
     if (!engine) return;
     const root = $("#enemyRevealedCards");
     const modalRoot = $("#enemyRevealedModalContent");
     const summary = $("#enemySchoolSummary");
     const modalSummary = $("#enemyRevealedModalSummary");
-    const hand = engine.state.enemy.hand.filter(card => card.school === enemySchool);
-    const revealedIds = new Set(engine.state.enemy.revealedCards || []);
-    const allCards = allAstralCards();
-    const revealed = [...revealedIds]
-      .map(id => hand.find(card => card.id === id) || allCards.find(card => card.id === id))
-      .filter(card => card?.school === enemySchool);
+    if (modalRoot?.childNodes.length) modalRoot.replaceChildren();
+    root.hidden = b34HandSide !== "enemy";
+    if (root.hidden) {
+      if (root.childNodes.length) root.replaceChildren();
+      b34EnemySignature = "";
+      return;
+    }
+    const revealed = b34VisibleEnemyCards();
+    const signature = JSON.stringify([enemySchool,cardArtStyle,A.i18n?.getLanguage?.(),revealed.map(card=>[card.id,duelCardCost("enemy",card)])]);
+    if (b34EnemyEngine === engine && b34EnemySignature === signature) return;
+    b34EnemyEngine = engine;
+    b34EnemySignature = signature;
     if (summary) {
       summary.textContent = schoolName(enemySchool);
       summary.className = `active-school-label school-${enemySchool}`;
     }
     if (modalSummary) modalSummary.textContent = `${schoolName(enemySchool)} · ${t("cards.revealed")}: ${revealed.length}`;
 
-    const createChip = card => {
+    const createChip = (card, index) => {
       const chip = document.createElement("button");
+      const position = revealed.length > 1 ? index / (revealed.length - 1) * 2 - 1 : 0;
+      chip.style.setProperty("--fan-angle", `${position*8}deg`);
+      chip.style.setProperty("--fan-drop", `${Math.abs(position)*2}px`);
+      chip.style.setProperty("--fan-z", index + 1);
+      chip.dataset.cardId = card.id;
       chip.className = `revealed-chip school-${card.school} type-${card.type}`;
       chip.type = "button";
       const art = document.createElement("div");
@@ -9338,7 +9512,8 @@
       };
       chip.addEventListener("mouseenter", inspect);
       chip.addEventListener("focus", inspect);
-      chip.addEventListener("pointerdown", event => startMobileHoldPreview(event, card, "enemy"));
+      b34BindFullHover(chip,card,"enemy");
+      chip.addEventListener("pointerdown", event => { inspect(); startMobileHoldPreview(event, card, "enemy"); });
       chip.addEventListener("click", () => {
         inspect();
         if (!isMobileDuelLayout()) openDuelCardZoom(card, "enemy");
@@ -9346,32 +9521,18 @@
       return chip;
     };
 
-    const buildFragment = includeHidden => {
-      const fragment = document.createDocumentFragment();
-      revealed.forEach(card => fragment.appendChild(createChip(card)));
-      if (!revealed.length) {
-        const empty = document.createElement("span");
-        empty.className = "revealed-empty";
-        empty.textContent = "—";
-        fragment.appendChild(empty);
-      }
-      if (includeHidden) {
-        for (let i = revealed.length; i < hand.length; i += 1) {
-          const hidden = document.createElement("span");
-          hidden.className = "hidden-card-chip";
-          hidden.setAttribute("aria-label", t("cards.hiddenEnemy"));
-          fragment.appendChild(hidden);
-        }
-      }
-      return fragment;
-    };
-
-    if (modalRoot) modalRoot.replaceChildren(buildFragment(false));
-    if (isMobileEnemyBookLayout()) {
-      if (root) root.replaceChildren();
-      return;
+    const fragment = document.createDocumentFragment();
+    revealed.forEach((card,index) => fragment.appendChild(createChip(card,index)));
+    if (!revealed.length) {
+      const empty = document.createElement("span");
+      empty.className = "revealed-empty";
+      empty.textContent = A.i18n?.getLanguage?.() === "en" ? "No revealed Formula" : "Nessuna Formula rivelata";
+      fragment.appendChild(empty);
     }
-    if (root) root.replaceChildren(buildFragment(false));
+    root.style.setProperty('--b34-count',Math.max(1,revealed.length));
+    root.style.setProperty('--b34-steps',Math.max(1,revealed.length-1));
+    root.dataset.cardCount = String(revealed.length);
+    root.replaceChildren(fragment);
   }
 
   function renderGame() {
@@ -9434,7 +9595,7 @@
   });
   window.addEventListener("resize", () => {
     renderEnemyRevealed();
-    if (engine) renderBoard("enemy");
+    if (engine) { renderBoard("enemy"); b34RenderQuickArt(getInspectedCard()); }
   });
   $("#battlePanel")?.addEventListener("contextmenu", event => {
     if (event.target.closest(".game-card, .art-media, .unit, .mobile-card-inspect, .mobile-drag-ghost")) event.preventDefault();
@@ -10138,7 +10299,9 @@
     const overlay = $("#duelCardZoom");
     const content = $("#duelCardZoomContent");
     if (!overlay || !content || !card) return;
+    b34CancelHover();
     renderPreviewInto(content, card, side);
+    b34InstallViewSwitch(content.parentElement, content.querySelector(".sigian-full-card"));
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
   }
@@ -10150,13 +10313,26 @@
     overlay.setAttribute("aria-hidden", "true");
   }
 
+  // A touch hold can synthesize a click on the newly opened backdrop at release.
+  // Close only after a new press that actually started on the backdrop.
+  $("#mobileCardInspect")?.addEventListener("pointerdown",event=>{
+    event.currentTarget.dataset.b34BackdropPress = String(event.target === event.currentTarget);
+  });
+  $("#mobileCardInspect")?.addEventListener("pointercancel",event=>{
+    delete event.currentTarget.dataset.b34BackdropPress;
+  });
+  $("#mobileCardInspect")?.addEventListener("click",event=>{
+    const pressed = event.currentTarget.dataset.b34BackdropPress === "true";
+    delete event.currentTarget.dataset.b34BackdropPress;
+    if (pressed && event.target === event.currentTarget) hideMobileCardInspect();
+  });
   $("#closeDuelCardZoom")?.addEventListener("click", closeDuelCardZoom);
   $("#duelCardZoom")?.addEventListener("click", event => {
-    if (event.target.closest?.(".sigian-full-card, #closeDuelCardZoom")) return;
+    if (event.target.closest?.(".sigian-full-card, .b34-view-switch, #closeDuelCardZoom")) return;
     closeDuelCardZoom();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeDuelCardZoom();
+    if (event.key === "Escape") { b34CancelHover(); closeDuelCardZoom(); hideMobileCardInspect(); }
   });
 
   function tournamentCombatantInfoData(side) {

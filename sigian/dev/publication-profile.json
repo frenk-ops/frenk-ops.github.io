@@ -17,7 +17,7 @@
   },
   "seed": "sigian-hybrid-20-v1",
   "files": 233,
-  "bytes": 61879049,
+  "bytes": 61914310,
   "integrity": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/audio/bgm.ogg": "f0b97a9eea0a183a383e205eab915167d0b52b92f5ba16f3ec83a94b3db4bafd",
@@ -161,13 +161,13 @@
     "forge-lab-designer.css": "705ce48386777d078477001f8925065b556d293992656fc447657adbade95461",
     "forge-lab-magic.css": "13af822d92f1867984c9e6567a95defaddb6bb21fb57c46b2b91cbb93421b6b9",
     "forge-ui-lab.css": "6fd52bc3838a2ead8237908fbd388e8f126a0b53dcfdff98e874fd8b281ddcc2",
-    "index.html": "3e5d0baa82040c8637c8f4ccaeb17d3b6a774112b2f1d500d4cbc205a53c4a89",
+    "index.html": "f46f1e9a09af611319cddfaa4f852246ba80640c4e4e84d33a8272404dc8cab6",
     "preview/art-presentation.js": "f6cee422e60c9a4f2816ff01aeb39575ee2c5c80acaaee25eea7016b6b75eb1f",
     "preview/dev-matchups.js": "1b4c6e193b27dab74af3cb168cd90c7cc869b0db45c4b37cac7e4225e56361cd",
     "preview/formula-artwork.js": "944f70054ec91ac90b3b087dc10bf3387a5e1836f56cc5881c01114f999e1ed2",
     "preview/hybrid20-controller.js": "b856c0bb58f8c5c9d83fdda593445f73f811eeb3a6e62055880554253ebc4b50",
     "preview/hybrid20-payload.js": "945331b4c57a38a73ef76439901ba9b7bb4a8358c70181cf3056e71ae53af90b",
-    "preview/hybrid20-readability.js": "e4ed8321220d07edc246b743ba658590c0e0eb660f8154b990a223aaa295cf51",
+    "preview/hybrid20-readability.js": "3cbf4db42a8a367e90796b26ad9e4ee31e17ba3cbfb5f49330b1b6c12e207a4a",
     "preview/storage-bootstrap.js": "e8fd4470586b345b8593a34ea855914b27bd3bb5cd963ea0752e784a44da3efc",
     "src/core/academy-progression.js": "99b502eeca9a7e4ca9078af518433b274fdf3c298065d5b51e5cc1ecc6e981e7",
     "src/core/account-progression.js": "70d37f03b6d5330980209fa0cdae5fe8f8200f842bc7ae53805dd118c6399a66",
@@ -241,7 +241,7 @@
     "src/i18n/index.js": "6ae2b78af5605bb532e9bf0d0fcbe619691ec1fd1053ee3a289d33c1a4e0a20e",
     "src/i18n/it.js": "9d590bc80266e958fd3a6842a0f9377d52533c1a11e210f2538a816a3b16b42c",
     "src/i18n/ui-labels.js": "8cac679d73a9d4e478cc652ad2961015b339a106a3614bdea2660ac0d97e0165",
-    "src/ui/app.js": "616d2bdc58de5feab2fcbce7c552e10b6316f1e3495120dfe1acdda821185ceb",
+    "src/ui/app.js": "576f8280afef056adc9345c9207d4ac9970d680d4f830b18a6da2d6616b1902a",
     "src/ui/archive-browser.js": "4e3ec20bad33e6f4ccf2100f503461b90a38dbc54a54e362a767c416b294e13c",
     "src/ui/forge-lab-approved-design.js": "c96fa3c5ed6709bcc050300f01a9777ee259a7bb0d9033baf059cefc5a41fd9c",
     "src/ui/forge-lab-designer.js": "03ed85c2856ee1aeda15a3a44d3e939723e82e9c9318e86c20cc4e79c73522ad",
@@ -251,9 +251,10 @@
     "src/ui/navigation.js": "fcc950f927fa1737f267a718c3e56de93181117c5a9df783f3ff1cd2ccc3d17c",
     "src/ui/pause-menu.js": "f3b2284478fb2c6387516c6853b18cf89a94524302d08de9c0bff0e6950910fb",
     "src/ui/tournament-view.js": "edd1f55d2f4a668081a5f30e32d5123fc7aca1dd971fa21c3a0f5372e685a61e",
-    "styles.css": "df278a462a0fb36e3993a662e1be529cdc2e81c622efee7b66bcab04411ed621"
+    "styles.css": "681c45da2dcfa4b9fd67a94fde552fda286ac83c80fc1d46a37ec87f392644cc"
   },
   "artworkSourceCommit": "af17998f552b240059c16e07c20e36e6b8876737",
   "duelUiPatchCommit": "bb826f7d320d73a017079d1122a131dd9f3fb8d1",
-  "formulaUiPatchCommit": "c792f3ce65f334a79d424980c0ed9291f46734d8"
+  "formulaUiPatchCommit": "c792f3ce65f334a79d424980c0ed9291f46734d8",
+  "duelB34PatchCommit": "420716828c53f5fa39314eb3a1be1146f277c3cf"
 }
