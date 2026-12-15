@@ -9242,8 +9242,10 @@
     const revealed = [...revealedIds]
       .map(id => hand.find(card => card.id === id) || allCards.find(card => card.id === id))
       .filter(card => card?.school === enemySchool);
-    const summaryText = `${schoolName(enemySchool)} · ${revealed.length}`;
-    if (summary) summary.textContent = summaryText;
+    if (summary) {
+      summary.textContent = schoolName(enemySchool);
+      summary.className = `active-school-label school-${enemySchool}`;
+    }
     if (modalSummary) modalSummary.textContent = `${schoolName(enemySchool)} · ${t("cards.revealed")}: ${revealed.length}`;
 
     const createChip = card => {
