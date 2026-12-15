@@ -4091,12 +4091,19 @@
 
   function showTurnBanner(text, tone = "player", duration = 950) {
     const banner = $("#turnBanner");
+    const notice = $("#b34TurnNotice");
     if (!banner) return;
     clearTimeout(turnBannerTimer);
-    banner.textContent = text;
-    banner.className = `turn-banner show tone-${tone}`;
+    banner.className = "turn-banner";
+    if (notice) { notice.className = "b34-turn-notice"; notice.textContent = ""; }
+    const compact = notice && isMobileDuelLayout();
+    const host = compact ? notice : banner;
+    const base = compact ? "b34-turn-notice" : "turn-banner";
+    host.textContent = text;
+    host.className = `${base} show tone-${tone}`;
     turnBannerTimer = setTimeout(() => {
-      banner.className = "turn-banner";
+      host.className = base;
+      if (compact) host.textContent = "";
     }, fxDuration(duration) || 40);
   }
 
@@ -4598,10 +4605,11 @@
       if (event?.type === "click" || !isMobileDuelLayout())
         firstFiveDevelopment?.readability?.inspect(hybridReadabilityInfo(currentUnit, side));
     };
-    cell.addEventListener("mouseenter", inspectUnit);
     cell.addEventListener("focus", inspectUnit);
     b34BindFullHover(cell, () => engine?.state?.[side]?.board?.[slot], side);
     cell.addEventListener("pointerdown", event => {
+      // Preserve direct touch inspection even when no synthesized mouseenter/click follows.
+      if (isMobileDuelLayout() && event.button === 0 && pendingSwapChoices() === null) inspectUnit(event);
       if (busy || engine?.state?.phase === A.PHASES.PLAYER_TARGET || pendingSwapChoices() !== null) return;
       const currentUnit = engine?.state?.[side]?.board?.[slot];
       if (currentUnit) startMobileHoldPreview(event, currentUnit, side);
@@ -4609,9 +4617,7 @@
     cell.addEventListener("click", event => {
       if (pendingSwapChoices() !== null) { onSwapTarget(side, slot); return; }
       inspectUnit(event);
-      const currentUnit = engine?.state?.[side]?.board?.[slot];
-      if (firstFiveDevelopment?.readability) return;
-      if (currentUnit && !isMobileDuelLayout()) openDuelCardZoom(currentUnit, side);
+      // Board clicks inspect; explicit F2 or a held pointer opens FULL.
     });
     return cell;
   }
@@ -4743,7 +4749,11 @@
     cell.style.setProperty("--slot-index", slot);
     const pendingCard = side === "player" ? engine.getCard("player", engine.state.pendingCardId) : null;
     const isValidTarget = side === "player" && engine.state.phase === A.PHASES.PLAYER_TARGET && pendingCard?.type === "creature";
-    cell.textContent = isValidTarget ? "Evoca qui" : String(slot + 1);
+    const en = A.i18n?.getLanguage?.() === "en";
+    cell.dataset.b34SlotLabel = en ? "Empty lane" : "Corsia libera";
+    cell.dataset.b34DropLabel = en ? "Summon here" : "Evoca qui";
+    cell.textContent = isValidTarget ? cell.dataset.b34DropLabel : String(slot + 1);
+    cell.setAttribute("aria-label", (isValidTarget ? cell.dataset.b34DropLabel : cell.dataset.b34SlotLabel)+" "+(slot+1));
     cell.classList.toggle("valid-target", isValidTarget);
   }
 
@@ -4879,7 +4889,12 @@
     const en = A.i18n?.getLanguage?.() === "en";
     const heading = $("#b34SchoolHeading");
     const schoolIdentity = ({fire:"pyrax",water:"umiria",air:"vailis",nature:"gaeron",earth:"gaeron",death:"nekiria"})[handSchool];
-    heading.textContent = schoolIdentity ? t("chronicles.school." + schoolIdentity + ".title") : schoolName(handSchool);
+    const schoolTitleKey = "chronicles.school." + schoolIdentity + ".title";
+    const schoolTitle = schoolIdentity && t(schoolTitleKey);
+    const schoolProperName = ({pyrax:"Pyrax",umiria:"Umiria",vailis:"Vailis",gaeron:"Gaeron",nekiria:"Nekiria"})[schoolIdentity];
+    heading.textContent = schoolIdentity
+      ? (schoolTitle && schoolTitle.toLowerCase() !== schoolTitleKey.toLowerCase() ? schoolTitle : schoolProperName)
+      : schoolName(handSchool);
     heading.className = "school-" + handSchool;
     const schoolButton = (b34HandSide === "player" ? playerRoot : enemyRoot)?.querySelector(".active");
     if (schoolButton) { const style = getComputedStyle(schoolButton); heading.style.color = style.getPropertyValue('--power-color').trim() || style.color; }
@@ -4963,6 +4978,53 @@
     unique.slice(0, 14).forEach(card => { preloadCardArt(card); });
   }
 
+  // UI-DUEL-B34-4: editorial crop anchors are keyed by actual ART identity,
+  // not Formula name/id. Each art variant has its own record. No new asset requests.
+  const B34_ART_FOCUS = Object.freeze({
+    "ART-000001": { anchor:[45,32] },
+    "ART-000002": { anchor:[44,24] },
+    "ART-000003": { anchor:[38,27] },
+    "ART-000004": { anchor:[63,34] },
+    "ART-000005": { anchor:[58,35] },
+    "ART-000006": { anchor:[52,42] },
+    "ART-000007": { anchor:[40,31], surface:{quickInfo:[32,30],board:[38,22]} },
+    "ART-000008": { anchor:[83,20], surface:{hand:[88,22],quickInfo:[93,22],board:[85,14],enemyBook:[88,22],mobileDrag:[88,22]} },
+    "ART-000009": { anchor:[72,27], surface:{quickInfo:[80,30],board:[70,24]} },
+    "ART-000010": { anchor:[58,31] },
+    "ART-000011": { anchor:[52,24] },
+    "ART-000012": { anchor:[50,29] },
+    "ART-000013": { anchor:[79,42] },
+    "ART-000014": { anchor:[32,57] },
+    "ART-000015": { anchor:[49,30] },
+    "ART-000016": { anchor:[48,25] },
+    "ART-000017": { anchor:[53,25] },
+    "ART-000018": { anchor:[48,26] },
+    "ART-000019": { anchor:[52,24] },
+    "ART-000020": { anchor:[55,38] },
+    "ART-000021": { anchor:[58,47] },
+    "ART-000022": { anchor:[77,48] },
+    "ART-000023": { anchor:[35,28] },
+    "ART-000024": { anchor:[46,26] },
+    "ART-000025": { anchor:[59,35] },
+    "ART-000026": { anchor:[38,33] },
+    "ART-000027": { anchor:[67,34] },
+    "ART-000028": { anchor:[55,29] },
+    "ART-000029": { anchor:[54,31] },
+    "ART-000030": { anchor:[49,30] },
+    "ART-000031": { anchor:[53,29] },
+    "ART-000032": { anchor:[76,31] }
+  });
+  function b34ArtFocus(artworkId, surface) {
+    const entry = Object.prototype.hasOwnProperty.call(B34_ART_FOCUS, artworkId) ? B34_ART_FOCUS[artworkId] : null;
+    if (!entry) return null;
+    const context = surface === "enemyBook" ? "enemyBook" : surface === "mobileDrag" ? "mobileDrag" : surface;
+    const full = context === "sigianFull" || context === "cast";
+    const anchor = entry.surface?.[context] || (full
+      ? [50,Math.round((entry.anchor[1]+50)/2)] : entry.anchor);
+    return anchor.map(value => Math.min(100,Math.max(0,Number(value)))).join("% ")+"%";
+  }
+  A.resolveSigianArtFocus = b34ArtFocus;
+
   function buildArtBlock(card, variant = "hand") {
     const wrapper = document.createElement("div");
     wrapper.className = `art-media art-variant-${variant}`;
@@ -5003,6 +5065,10 @@
         const loaded = await A.loadSigianFormulaArtwork(src);
         if (!loaded) return false;
         if (!wrapper.isConnected) return true;
+        // A placeholder is not the selected illustration and must not inherit its crop.
+        const focus = state === "development-artwork-loaded" ? b34ArtFocus(art.id, variant) : null;
+        if (focus) img.style.setProperty("object-position",focus,"important");
+        else img.style.removeProperty("object-position");
         img.src = loaded;
         wrapper.classList.add("has-image");
         wrapper.classList.remove("art-error", "art-placeholder", "first-five-dev-art");
@@ -5091,10 +5157,13 @@
   function getInspectedCard() {
     if (!inspectedCardId) return null;
     const boardUnit = getInspectedBoardUnit();
-    if (boardUnit) return [...(engine?.state?.[inspectedCardSide]?.hand || []), ...allAstralCards()].find(card => card.id === inspectedCardId) || boardUnit;
+    const publicDefinitions = [...(firstFiveDevelopment?.cards || []), ...allAstralCards()];
+    if (boardUnit) return [...(engine?.state?.[inspectedCardSide]?.hand || []), ...publicDefinitions].find(card => card.id === inspectedCardId) || boardUnit;
+    // Once a field instance disappears, do not silently substitute another instance.
+    if (inspectedCardInstanceId) return null;
     if (engine && inspectedCardSide === "enemy") {
       if (!new Set(engine.state.enemy.revealedCards || []).has(inspectedCardId)) return null;
-      return [...engine.state.enemy.hand, ...allAstralCards()].find(card => card.id === inspectedCardId) || null;
+      return [...engine.state.enemy.hand, ...publicDefinitions].find(card => card.id === inspectedCardId) || null;
     }
     const cards = firstFiveDevelopment && engine ? engine.state.player.hand : allAstralCards();
     return cards.find(card => card.id === inspectedCardId) || null;
@@ -5402,15 +5471,24 @@
 
   function cardDescription(card, side = inspectedCardSide) {
     const devRecipe = firstFiveDevelopment?.recipes[card?.id];
-    if (devRecipe) return A.composeSigianDuelDescription(devRecipe, A.i18n?.getLanguage?.() || "it");
+    if (devRecipe) return b34ReadableLegacyText(A.composeSigianDuelDescription(devRecipe, A.i18n?.getLanguage?.() || "it"));
     const composed = A.composeSigianCardDescription?.(card) || "";
     const raw = composed || cardText(card) || visibleCardKeyword(card) || t("ui.selectCardForDetails");
-    const dynamic = integrateCurrentValue(raw, currentCardPreview(card, side));
+    const dynamic = integrateCurrentValue(b34ReadableLegacyText(raw), currentCardPreview(card, side));
     const separated = dynamic.startsWith("+")
       ? dynamic.replace(/\s+([+-]\d+\b)/g, ". $1")
       : dynamic.replace(/\s+(-\d+\b)/g, ". $1");
     const base = /[.!?]$/.test(separated) ? separated : `${separated}.`;
     return base;
+  }
+
+  // Presentation only: preserve the historical floor operation, never change the engine.
+  function b34ReadableLegacyText(value) {
+    const en = A.i18n?.getLanguage?.() === "en";
+    return String(value || "").replace(/floor\(\s*([^()]+?)\s*\/\s*(\d+)\s*\)\s*\+\s*(\d+)/gi,
+      (_, power, divisor, bonus) => en
+        ? "(" + power.trim() + " ÷ " + divisor + ", rounded down) + " + bonus
+        : "(" + power.trim() + " ÷ " + divisor + ", arrotondato per difetto) + " + bonus);
   }
 
   function cardDescriptionHtml(card, side = inspectedCardSide) {
@@ -5805,6 +5883,14 @@
   }
 
   function sigianCanonicalSigilName(sigil) {
+    const en = A.i18n?.getLanguage?.() === "en";
+    const special = {
+      "initiative-v1": en ? "Initiative" : "Iniziativa",
+      "collective-initiative-v1": en ? "Collective Initiative" : "Iniziativa collettiva",
+      "move-first-free-lane-v1": en ? "Movement" : "Movimento",
+      "damaged-power-v1": en ? "Resonance on damage" : "Risonanza da danno"
+    };
+    if (special[sigil.sigilId]) return special[sigil.sigilId];
     const key = ({
       damage:"damage", wave:"wave", backlash:"backlash", retaliation:"retaliation",
       heal:"heal", restoration:"restoration", regeneration:"regeneration",
@@ -8728,6 +8814,45 @@
     $("#duelComponentsToggle")?.remove();
   }
 
+  // One delegated hover resolver reads current state, not detached/old hand closures.
+  // Never run while a pointer owns a drag/hold, and never expose hidden enemy cards.
+  function b34HoverCardRef(target) {
+    if (!engine || !target?.closest) return null;
+    const unit = target.closest("#playerBoard .unit,#enemyBoard .unit");
+    if (unit) {
+      const side = unit.closest("#playerBoard") ? "player" : "enemy";
+      const slot = Number(unit.dataset.slot);
+      const live = Number.isInteger(slot) ? engine.state[side]?.board?.[slot] : null;
+      return live && String(live.instanceId || "") === unit.dataset.instanceId
+        ? {id:live.id,side,instanceId:live.instanceId} : null;
+    }
+    const mini = target.closest("#playerHand .game-card");
+    if (mini && !mini.closest("#playerHand")?.hidden && b34HandSide === "player") {
+      const card = engine.state.player.hand.find(card=>card.id === mini.dataset.cardId && card.school === activeSchool);
+      return card ? {id:card.id,side:"player",instanceId:null} : null;
+    }
+    const revealed = target.closest("#enemyRevealedCards .revealed-chip");
+    if (revealed && !revealed.closest("#enemyRevealedCards")?.hidden && b34HandSide === "enemy") {
+      const card = b34VisibleEnemyCards().find(card=>card.id === revealed.dataset.cardId);
+      return card ? {id:card.id,side:"enemy",instanceId:null} : null;
+    }
+    return null;
+  }
+  function b34DesktopHover(event) {
+    if (event.pointerType !== "mouse" || event.buttons || isMobileDuelLayout() ||
+        mobileHandGesture || mobileHoldGesture || $("#duelCardZoom")?.classList.contains("open") ||
+        document.body.classList.contains("duel-paused")) return;
+    const ref = b34HoverCardRef(event.target);
+    if (!ref) return; // retain last consulted card when the pointer leaves.
+    if (inspectedCardId === ref.id && inspectedCardSide === ref.side &&
+        inspectedCardInstanceId === ref.instanceId && getInspectedCard()) return;
+    inspectedCardId = ref.id;
+    inspectedCardSide = ref.side;
+    inspectedCardInstanceId = ref.instanceId;
+    renderInspectPanel();
+  }
+  $("#battlePanel")?.addEventListener("pointermove",b34DesktopHover,{passive:true});
+
   function b34RenderQuickArt(card) {
     const host = $("#b34QuickArt");
     if (!host) return;
@@ -8736,7 +8861,7 @@
     if (key === b34QuickArtKey && (key ? host.childNodes.length : !host.childNodes.length)) return;
     b34QuickArtKey = key;
     host.replaceChildren();
-    if (key) host.appendChild(buildArtBlock(card, "hand"));
+    if (key) host.appendChild(buildArtBlock(card, "quickInfo"));
   }
 
   function b34RenderQuickComponents(card, unit) {
@@ -8746,6 +8871,16 @@
     host.replaceChildren();
     const model = sigianCardUiModel(card);
     const en = A.i18n?.getLanguage?.() === "en";
+    if (!unit && engine && inspectedCardSide === "player" && engine.state.player.hand.some(c=>c.id===card.id)) {
+      const cost = duelCardCost("player",card);
+      const visual = b34HandVisualState(engine.state,card,cost,engine.getPlayability("player",card));
+      if (visual.dim && visual.reason) {
+        const reason = document.createElement("div");
+        reason.className = "b34-playability-status";
+        reason.textContent = visual.reason;
+        host.append(reason);
+      }
+    }
     function add(item,kind,additional=false,state="") {
       if (!item) return;
       const row = document.createElement("div");
@@ -8760,8 +8895,13 @@
         row.append(icon);
       }
       const text = document.createElement("span");
-      const name = item.name && !item.name.startsWith("sigian.") && item.name !== item.definitionId ? item.name : (kind === "constraint" ? (en ? "Constraint" : "Vincolo") : (en ? "Sigil" : "Sigillo"));
-      const detail = item.detail && item.detail !== name && !/[-_]v\d|undefined/i.test(item.detail) ? item.detail : "";
+      const rawName = item.name || "";
+      const technicalName = /^(sigian\.|[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*[-_]v\d+$)/i.test(rawName);
+      const knownName = kind === "sigil" && item.sigilId ? sigianCanonicalSigilName(item) : "";
+      const fallbackName = kind === "constraint" ? (en ? "Constraint" : "Vincolo") : (en ? "Sigil" : "Sigillo");
+      const name = rawName && !technicalName && rawName !== item.definitionId ? rawName
+        : knownName && knownName !== item.sigilId && !knownName.startsWith("sigian.") ? knownName : fallbackName;
+      const detail = item.detail && item.detail !== name && !/[-_]v\d|undefined/i.test(item.detail) ? b34ReadableLegacyText(item.detail) : "";
       const status = state === "inactive" ? (en ? " · Not active" : " · Non attivo") : state === "active" ? (en ? " · Active" : " · Attivo") : "";
       text.textContent = (additional ? (en ? "Added · " : "Aggiunto · ") : "") + name + status + (detail ? " — " + detail : "");
       row.append(text);host.append(row);
@@ -8789,6 +8929,12 @@
 
   function renderInspectPanel() {
     const card = getInspectedCard();
+    const textPanel = $("#b34QuickInfo .duel-card-info-main");
+    const key = [inspectedCardSide, inspectedCardInstanceId, card?.id].join(":");
+    if (textPanel && textPanel.dataset.b34TextKey !== key) {
+      textPanel.dataset.b34TextKey = key;
+      textPanel.scrollTop = 0;
+    }
     b34RenderQuickArt(card);
     const target = $("#inspectPreview");
     if (!target) return;
@@ -8826,11 +8972,13 @@
     if (nativeRecipe && A.sigianEssentialEmblemsV3) {
       const parts = A.duelRecipeParts(nativeRecipe, A.i18n?.getLanguage?.() || "it");
       if (parts.length) {
-        ability.replaceChildren();
+        // Keep the readable description unless token rendering actually produces text.
+        const tokenDescription = document.createDocumentFragment();
         parts.forEach((part, i) => {
-          if (i) ability.append(" ");
-          appendDuelText(ability, part.tokens);
+          if (i) tokenDescription.append(" ");
+          appendDuelText(tokenDescription, part.tokens || []);
         });
+        if (tokenDescription.textContent.trim()) ability.replaceChildren(tokenDescription);
       }
     }
     b34RenderQuickComponents(card, inspectedUnit);
@@ -9054,6 +9202,10 @@
       button.setAttribute("aria-pressed",String(composition));
       button.setAttribute("aria-label",composition ? (en ? "Show Effect" : "Mostra Effetto") : (en ? "Show Composition" : "Mostra Composizione"));
       button.title = button.getAttribute("aria-label");
+      if (host.closest("#duelCardZoom")?.dataset.b34Held === "true") {
+        button.dataset.b34HeldHint = en ? "Space / wheel" : "Spazio / rotellina";
+        button.title += " · " + button.dataset.b34HeldHint;
+      }
     };
     update("effect");
     button.addEventListener("click",event=>{
@@ -9063,32 +9215,63 @@
     host.prepend(button);
   }
 
-  let b34HoverTimer = null;
-  function b34CancelHover() { clearTimeout(b34HoverTimer); b34HoverTimer = null; }
+  const B34_DESKTOP_HOLD_DELAY = 350;
+  let b34KeyboardHeld = false;
+  let b34SuppressPointerClick = false;
+  let b34WheelAt = -Infinity;
   function b34CanInspectFull() {
-    return !!engine && !busy && engine.state?.phase !== A.PHASES.PLAYER_TARGET
+    return !!engine && !busy && !$("#battlePanel")?.classList.contains("hidden")
+      && engine.state?.phase !== A.PHASES.PLAYER_TARGET
       && !document.body.classList.contains("duel-paused") && pendingSwapChoices() === null;
   }
   function b34BindFullHover(node, card, side) {
-    node.addEventListener("pointerenter", event => {
-      b34CancelHover();
-      if (event.pointerType !== "mouse" || isMobileDuelLayout() || !b34CanInspectFull()) return;
-      const expectedEngine = engine;
-      b34HoverTimer = setTimeout(()=>{
-        if (engine !== expectedEngine || !node.isConnected || !node.matches(":hover") || !b34CanInspectFull()) return;
-        const resolved = typeof card === 'function' ? card() : card;
-        if (resolved) openDuelCardZoom(resolved,side);
-      },700);
-    });
-    ["pointerleave","pointerdown","pointercancel","blur"].forEach(type=>node.addEventListener(type,b34CancelHover));
+    // Despite the legacy helper name, hover is now strictly quick-info only.
     node.addEventListener("keydown",event=>{
-      if (event.key !== "F2") return;
+      if (event.key !== "F2" || isMobileDuelLayout()) return;
       event.preventDefault();
-      b34CancelHover();
+      if (event.repeat || !b34CanInspectFull()) return;
       const resolved = typeof card === "function" ? card() : card;
-      if (resolved && !isMobileDuelLayout() && b34CanInspectFull()) openDuelCardZoom(resolved,side);
+      if (!resolved) return;
+      b34KeyboardHeld = true;
+      openDuelCardZoom(resolved,side,true);
     });
   }
+  function b34CancelDesktopGestures() {
+    if (mobileHandGesture?.desktop) clearMobileHandGesture();
+    if (mobileHoldGesture?.desktop) clearMobileHoldPreview();
+    if (b34KeyboardHeld) { b34KeyboardHeld = false; closeDuelCardZoom(); }
+  }
+  function b34HeldViewSwitch() {
+    const overlay = $("#duelCardZoom");
+    return overlay?.classList.contains("open") && overlay.dataset.b34Held === "true"
+      ? overlay.querySelector(".b34-view-switch") : null;
+  }
+  document.addEventListener("pointerdown", () => { b34SuppressPointerClick = false; },true);
+  document.addEventListener("click", event => {
+    if (b34SuppressPointerClick && event.detail > 0) {
+      b34SuppressPointerClick = false;
+      event.preventDefault();event.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener("keyup",event=>{
+    if (event.key === "F2" && b34KeyboardHeld) { b34KeyboardHeld = false; closeDuelCardZoom(); }
+  },true);
+  document.addEventListener("keydown",event=>{
+    if (event.code !== "Space" || !b34HeldViewSwitch()) return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if (!event.repeat) b34HeldViewSwitch()?.click();
+  },true);
+  document.addEventListener("wheel",event=>{
+    const button = b34HeldViewSwitch();
+    if (!button || !event.deltaY) return;
+    const scroller = event.target.closest?.(".sigian-full-sigil-area");
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 1) return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now - b34WheelAt > 250) { b34WheelAt = now;button.click(); }
+  },{capture:true,passive:false});
+  window.addEventListener("blur",b34CancelDesktopGestures);
+  window.addEventListener("resize",b34CancelDesktopGestures);
 
   function showMobileCardInspect(card, side = "player") {
     const inspect = $("#mobileCardInspect");
@@ -9152,6 +9335,7 @@
     document.removeEventListener("pointercancel", gesture.cancel, true);
     releaseMobilePointerCapture(gesture);
     mobileHoldGesture = null;
+    if (gesture.desktop && gesture.previewing) closeDuelCardZoom();
     if (!keepOpen) hideMobileCardInspect();
   }
 
@@ -9160,13 +9344,17 @@
   }
 
   function startMobileHoldPreview(event, card, side = "player") {
-    if (!isMobileDuelLayout() || event.button !== 0 || !card) return;
+    const desktop = !isMobileDuelLayout() && event.pointerType === "mouse";
+    if ((!isMobileDuelLayout() && !desktop) || event.button !== 0 || !card) return;
+    if (desktop && !b34CanInspectFull()) return;
     if (event.pointerType === "touch" && event.isPrimary === false) return;
     if (mobileHoldGesture) clearMobileHoldPreview();
     if (mobileHandGesture) return;
     event.preventDefault();
     const gesture = {
       pointerId: event.pointerId,
+      desktop,
+      expectedEngine:engine,
       startX: event.clientX,
       startY: event.clientY,
       previewing: false,
@@ -9180,9 +9368,11 @@
     captureMobilePointer(event, gesture);
     gesture.holdTimer = setTimeout(() => {
       if (mobileHoldGesture !== gesture || gesture.moved) return;
+      if (desktop && (engine !== gesture.expectedEngine || !b34CanInspectFull())) return;
       gesture.previewing = true;
-      showMobileCardInspect(card, side);
-    }, MOBILE_HOLD_PREVIEW_DELAY);
+      if (desktop) openDuelCardZoom(card,side,true);
+      else showMobileCardInspect(card, side);
+    }, desktop ? B34_DESKTOP_HOLD_DELAY : MOBILE_HOLD_PREVIEW_DELAY);
     gesture.move = moveEvent => {
       if (moveEvent.pointerId !== gesture.pointerId) return;
       const distance = Math.hypot(moveEvent.clientX - gesture.startX, moveEvent.clientY - gesture.startY);
@@ -9192,7 +9382,8 @@
     };
     gesture.end = endEvent => {
       if (endEvent.pointerId !== gesture.pointerId) return;
-      finishMobileHoldPreview(Boolean(gesture.previewing));
+      if (desktop && gesture.previewing) b34SuppressPointerClick = true;
+      finishMobileHoldPreview(!desktop && Boolean(gesture.previewing));
     };
     mobileHoldGesture = gesture;
     document.addEventListener("pointermove", gesture.move, { passive: false, capture: true });
@@ -9216,10 +9407,13 @@
     $("#mobileDragGhost")?.classList.add("hidden");
     if (!keepOpen) hideMobileCardInspect();
     mobileHandGesture = null;
+    if (gesture.desktop && gesture.previewing) closeDuelCardZoom();
   }
 
   function beginMobileHandDrag(gesture, card, x, y) {
     if (!gesture?.canDrag || gesture.dragging) return false;
+    if (gesture.desktop && (engine !== gesture.expectedEngine || busy || document.body.classList.contains("duel-paused")
+      || !engine?.getPlayability("player", card).ok)) return false;
     gesture.previewing = false;
     gesture.dragging = true;
     clearTimeout(gesture.holdTimer);
@@ -9236,7 +9430,9 @@
   }
 
   function startMobileHandGesture(event, card, playable) {
-    if (!isMobileDuelLayout() || event.button !== 0) return;
+    const desktop = !isMobileDuelLayout() && event.pointerType === "mouse" && !$("#battlePanel")?.classList.contains("hidden");
+    if ((!isMobileDuelLayout() && !desktop) || event.button !== 0) return;
+    if (desktop && (!engine || busy || document.body.classList.contains("duel-paused"))) return;
     if (event.pointerType === "touch" && event.isPrimary === false) return;
     // A fresh primary pointer always supersedes any stale gesture left by a
     // rerender/page lifecycle transition. This prevents the next card from
@@ -9248,6 +9444,8 @@
     const gesture = {
       pointerId: event.pointerId,
       cardId: card.id,
+      desktop,
+      expectedEngine:engine,
       startX: event.clientX,
       startY: event.clientY,
       dragging: false,
@@ -9261,10 +9459,12 @@
     };
     captureMobilePointer(event, gesture);
     gesture.holdTimer = setTimeout(() => {
-      if (mobileHandGesture !== gesture || gesture.dragging) return;
+      if (mobileHandGesture !== gesture || gesture.dragging || gesture.moved) return;
+      if (desktop && (engine !== gesture.expectedEngine || !b34CanInspectFull())) return;
       gesture.previewing = true;
-      showMobileCardInspect(card, "player");
-    }, MOBILE_HOLD_PREVIEW_DELAY);
+      if (desktop) openDuelCardZoom(card,"player",true);
+      else showMobileCardInspect(card, "player");
+    }, desktop ? B34_DESKTOP_HOLD_DELAY : MOBILE_HOLD_PREVIEW_DELAY);
 
     gesture.move = moveEvent => {
       if (moveEvent.pointerId !== gesture.pointerId) return;
@@ -9280,7 +9480,7 @@
 
       // Once FULL has opened, this pointer belongs exclusively to inspection.
       if (gesture.previewing) return;
-      if (!gesture.dragging) beginMobileHandDrag(gesture, card, moveEvent.clientX, moveEvent.clientY);
+      if (!gesture.dragging && !beginMobileHandDrag(gesture, card, moveEvent.clientX, moveEvent.clientY)) return;
 
       const ghost = $("#mobileDragGhost");
       if (ghost) {
@@ -9316,10 +9516,11 @@
       const insideBattlefield = battlefield && x >= battlefield.left && x <= battlefield.right
         && y >= battlefield.top && y <= battlefield.bottom;
 
-      clearMobileHandGesture(wasPreviewing && !wasDragging);
-      if (!engine || !isMobileDuelLayout()) return;
+      if (desktop && (wasPreviewing || wasDragging || releaseDistance >= MOBILE_DRAG_START_DISTANCE)) b34SuppressPointerClick = true;
+      clearMobileHandGesture(!desktop && wasPreviewing && !wasDragging);
+      if (!engine || (gesture.desktop ? engine !== gesture.expectedEngine || isMobileDuelLayout() : !isMobileDuelLayout())) return;
 
-      // A completed hold remains inspectable until explicitly dismissed.
+      // A completed hold remains inspectable until explicitly dismissed on mobile.
       if (wasPreviewing && !wasDragging) return;
       if (!wasDragging) {
         inspectedCardId = card.id;
@@ -9328,7 +9529,7 @@
         renderInspectPanel();
         return;
       }
-      if (busy || !canDrag) return;
+      if (busy || !canDrag || (gesture.desktop && (!engine.getPlayability("player", card).ok || document.body.classList.contains("duel-paused")))) return;
       if (card.type === "creature") {
         if (!slotCell) return;
         const slot = Number(slotCell.dataset.slot);
@@ -9365,6 +9566,27 @@
     inspectedCardInstanceId = null;
   }
 
+  // Visual availability deliberately ignores temporary turn locks. It cannot grant a cast.
+  // The actual pointer/keyboard dispatch still uses engine.getPlayability.
+  function b34HandVisualState(state, card, cost, playability) {
+    const own = state.player;
+    const en = A.i18n?.getLanguage?.() === "en";
+    if (state.gameOver) return {dim:false,reason:""};
+    if (Number(own.power[card.school] || 0) < Number(cost)) {
+      return {dim:true,reason:en ? "Insufficient resonance" : "Risonanza insufficiente"};
+    }
+    const selectable = [A.PHASES.PLAYER_SELECT,A.PHASES.PLAYER_TARGET].includes(state.phase);
+    if (!selectable || own.flags?.cardPlayedThisTurn) {
+      // Board-full is an objective presentation hint, not a future playability prediction.
+      if (card.type === "creature" && !own.board.some(unit=>unit===null)) {
+        return {dim:true,reason:en ? "Battlefield full" : "Campo pieno"};
+      }
+      return {dim:false,reason:""};
+    }
+    if (!playability.ok) return {dim:true,reason:playability.reason || (en?"Cannot play":"Non giocabile")};
+    return {dim:false,reason:""};
+  }
+
   function renderHand() {
     const root = $("#playerHand");
     root.hidden = b34HandSide !== "player";
@@ -9382,7 +9604,11 @@
       phase: engine.state.phase,
       pending: engine.state.pendingCardId,
       art: cardArtStyle,
-      cards: cards.map(card => [card.id, duelCardCost("player", card), engine.getPlayability("player", card).ok])
+      cards: cards.map(card => {
+        const cost = duelCardCost("player",card), playability = engine.getPlayability("player",card);
+        const visual = b34HandVisualState(engine.state,card,cost,playability);
+        return [card.id,cost,playability.ok,visual.dim,visual.reason];
+      })
     });
     if (engine === renderedHandEngine && signature === renderedHandSignature) return;
     clearMobileHandGesture();
@@ -9405,9 +9631,14 @@
       clone.style.setProperty("--fan-drop", `${(Math.abs(position) * 2).toFixed(1)}px`);
       clone.style.setProperty("--fan-z", cardIndex + 1);
       clone.classList.add(`school-${card.school}`, `type-${card.type}`);
+      const visual = b34HandVisualState(engine.state,card,cost,playability);
       clone.classList.toggle("selected", selected);
-      clone.classList.toggle("unplayable", !playable && !selected);
-      if (!playable && playability.reason) clone.title = playability.reason;
+      clone.classList.toggle("unplayable", visual.dim && !selected);
+      if (visual.reason && !selected) {
+        clone.dataset.unplayableLabel = visual.reason;
+        clone.title = visual.reason;
+      }
+      clone.setAttribute("aria-label",cardName(card)+(visual.reason && !selected ? " — "+visual.reason : ""));
       clone.querySelector(".cost").textContent = cost;
       clone.querySelector(".school").innerHTML = `${schoolIconMarkup(card.school, "school-icon-svg card-school-svg")} ${escapeHtml(schoolName(card.school))}`;
       const artNode = clone.querySelector(".art");
@@ -9419,19 +9650,15 @@
       clone.querySelector(".stats").textContent = card.type === "spell" ? `${firstFiveDevelopment ? "DEV C"+cost : "Lv "+card.level}` : `Lv ${card.level} · ⚔ ${card.attack} · ♥ ${card.health}`;
       decorateSigianHandCard(clone, card);
       const inspectHandCard = () => { inspectedCardId = card.id; inspectedCardSide = "player"; inspectedCardInstanceId = null; renderInspectPanel(); };
-      clone.addEventListener("mouseenter", inspectHandCard);
       clone.addEventListener("focus", inspectHandCard);
       b34BindFullHover(clone,card,"player");
       clone.addEventListener("pointerdown", event => startMobileHandGesture(event, card, playable));
       clone.addEventListener("contextmenu", event => { if (isMobileDuelLayout()) event.preventDefault(); });
       clone.addEventListener("dragstart", event => event.preventDefault());
       clone.addEventListener("click", event => {
-        if (isMobileDuelLayout() && event.detail > 0) { event.preventDefault(); return; }
-        if (!playable) {
-          inspectHandCard();
-          openDuelCardZoom(card, "player");
-          return;
-        }
+        if (event.detail > 0) { event.preventDefault(); if (!isMobileDuelLayout()) inspectHandCard(); return; }
+        // Keep deliberate keyboard activation accessible; pointer play is drag-only.
+        if (!playable) { inspectHandCard(); return; }
         onPlayerCard(card.id);
       });
       fragment.appendChild(clone);
@@ -9450,7 +9677,7 @@
     if (!engine) return [];
     const hand = engine.state.enemy.hand.filter(card => card.school === enemySchool);
     const revealedIds = new Set(engine.state.enemy.revealedCards || []);
-    const allCards = allAstralCards();
+    const allCards = [...(firstFiveDevelopment?.cards || []), ...allAstralCards()];
     return [...revealedIds].map(id => hand.find(card => card.id === id) || allCards.find(card => card.id === id))
       .filter(card => card?.school === enemySchool);
   }
@@ -9510,14 +9737,10 @@
         inspectedCardInstanceId = null;
         renderInspectPanel();
       };
-      chip.addEventListener("mouseenter", inspect);
       chip.addEventListener("focus", inspect);
       b34BindFullHover(chip,card,"enemy");
       chip.addEventListener("pointerdown", event => { inspect(); startMobileHoldPreview(event, card, "enemy"); });
-      chip.addEventListener("click", () => {
-        inspect();
-        if (!isMobileDuelLayout()) openDuelCardZoom(card, "enemy");
-      });
+      chip.addEventListener("click", () => { inspect(); });
       return chip;
     };
 
@@ -10294,12 +10517,13 @@
     target.replaceChildren(sigianCard);
   }
 
-  function openDuelCardZoom(card, side = null) {
+  function openDuelCardZoom(card, side = null, held = false) {
     if (isMobileDuelLayout()) return;
     const overlay = $("#duelCardZoom");
     const content = $("#duelCardZoomContent");
     if (!overlay || !content || !card) return;
-    b34CancelHover();
+    overlay.dataset.b34Held = String(held);
+    b34WheelAt = -Infinity;
     renderPreviewInto(content, card, side);
     b34InstallViewSwitch(content.parentElement, content.querySelector(".sigian-full-card"));
     overlay.classList.add("open");
@@ -10311,6 +10535,7 @@
     if (!overlay) return;
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
+    delete overlay.dataset.b34Held;
   }
 
   // A touch hold can synthesize a click on the newly opened backdrop at release.
@@ -10332,7 +10557,7 @@
     closeDuelCardZoom();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") { b34CancelHover(); closeDuelCardZoom(); hideMobileCardInspect(); }
+    if (event.key === "Escape") { b34CancelDesktopGestures(); closeDuelCardZoom(); hideMobileCardInspect(); }
   });
 
   function tournamentCombatantInfoData(side) {
@@ -12192,12 +12417,14 @@
     resumeRemoteSynchronization();
   });
   window.addEventListener("pagehide", () => {
+    b34CancelDesktopGestures();
     clearMobileHandGesture();
     clearMobileHoldPreview();
     persistLocalDuelState();
   });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
+      b34CancelDesktopGestures();
       clearMobileHandGesture();
       clearMobileHoldPreview();
       persistLocalDuelState();
