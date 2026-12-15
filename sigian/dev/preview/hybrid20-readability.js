@@ -15,17 +15,7 @@
     overflow-y:auto!important;
     touch-action:pan-y;
   }
-  @media(max-width:820px) {
-    body.hybrid20-readable #playerHand.hand-showcase.classic-hand-grid[data-card-count] {
-      --hand-overlap:0px;
-      --mobile-card-size:clamp(54px, 17vw, 94px);
-      gap:3px!important;
-      justify-content:safe center!important;
-      overflow-x:auto!important;
-      touch-action:pan-x;
-    }
-    body.hybrid20-readable #playerHand .game-card { transform:none!important;touch-action:pan-x }
-  }
+  /* The responsive hand fan is owned by styles.css. */
   body.hybrid20-readable .hybrid-unit-label{position:absolute!important;inset:0 0 25px!important;z-index:12;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:7px;background:linear-gradient(145deg,#102e40f5,#091622eb);color:#f7fcff;text-align:center;pointer-events:none;border-left:4px solid var(--hybrid-school,#76d5dd);box-sizing:border-box}
   body.hybrid20-readable .unit>.summoning-sickness-badge,body.hybrid20-readable .unit>.control-state-badge,body.hybrid20-readable .unit>.multi-target-badge{z-index:24!important}
   body.hybrid20-readable .hybrid-unit-label[data-origin="ASTRAL"]{background:linear-gradient(145deg,#41341cf2,#17180feb);color:#fff5d6}
@@ -34,7 +24,7 @@
   body.hybrid20-readable .hybrid-origin{border:1px solid currentColor;border-radius:3px;padding:1px 3px;font:700 9px/1.15 system-ui;letter-spacing:.04em}
   body.hybrid20-readable .hybrid-id{font:600 10px/1.15 ui-monospace,monospace;overflow-wrap:anywhere}
   body.hybrid20-readable .hybrid-school{font:600 10px/1.15 system-ui;color:inherit}
-  body.hybrid20-readable #playerHand .game-card .name{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.12!important;bottom:2px!important;padding:4px;font-size:11px!important;top:auto!important;height:auto!important;max-height:none!important;z-index:30!important}
+  /* The shared compact name band is owned by styles.css. */
   /* UI-DUEL-02: the school emblem is a fallback even when its image loads. */
   body.hybrid20-readable .unit:has(> .hybrid-unit-label) .unit-art > small { display:none!important }
   body.hybrid20-readable .unit:has(.unit-art .art-media.has-image:is([data-art-state="development-artwork-loaded"],:not([data-art-state],.first-five-dev-art,.art-error,.art-placeholder))) > .hybrid-unit-label {

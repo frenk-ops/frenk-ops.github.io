@@ -4716,7 +4716,7 @@
     }
     health.title = t("ui.life");
     health.innerHTML = '<span aria-hidden="true">♥</span>' + currentHealth;
-    syncSigianCombatPresentation(cell, unit);
+    syncSigianCombatPresentation(cell, unit, hasSummoningSickness);
     firstFiveDevelopment?.readability?.decorate(cell, hybridReadabilityInfo(unit, side));
   }
 
@@ -6466,44 +6466,96 @@
   });
 
 
+  // UI-DUEL-M1 composition D/B2, one renderer for both sides.
+  function compactComponentSlot(host, index, component, kind, runtime = false) {
+    let slot = host.children[index];
+    if (!slot) {
+      slot = document.createElement("span");
+      slot.className = "sigian-compact-component";
+      slot.appendChild(document.createElement("span"));
+      slot.firstElementChild.className = "sigian-compact-icon";
+      host.appendChild(slot);
+    }
+    const label = component ? String(component.name || component.definitionId || "?") : "";
+    const markup = component ? component.iconMarkup("sigian-sigil-icon") : "";
+    const key = JSON.stringify([label, markup, component?.grade, component?.pending, kind]);
+    if (slot.dataset.componentKey === key) return;
+    slot.dataset.componentKey = key;
+    slot.classList.toggle("is-constraint", kind === "constraint");
+    slot.classList.toggle("is-empty", !component);
+    slot.classList.toggle("is-pending", Boolean(component?.pending));
+    slot.classList.toggle("is-runtime", runtime);
+    slot.title = component ? label + (component.pending ? " — non attivo" : "") : (kind === "sigil" ? "Slot Sigillo aggiuntivo libero" : "Slot Vincolo aggiuntivo libero");
+    slot.setAttribute("aria-label", slot.title);
+    slot.firstElementChild.innerHTML = markup;
+  }
+  function compactComponentRail(node, className) {
+    let rail = node.querySelector("." + className);
+    if (!rail) {
+      rail = document.createElement("span");
+      rail.className = "sigian-compact-rail " + className;
+      node.appendChild(rail);
+    }
+    return rail;
+  }
+  function syncCompactNative(node, model) {
+    const rail = compactComponentRail(node, "sigian-compact-native");
+    const items = (model?.sigils || []).map(component => ({ component, kind:"sigil" }));
+    if (model?.constraint) items.push({ component:model.constraint, kind:"constraint" });
+    items.forEach((item, index) => compactComponentSlot(rail, index, item.component, item.kind));
+    while (rail.children.length > items.length) rail.lastElementChild.remove();
+    rail.hidden = !items.length;
+  }
   function decorateSigianHandCard(cardNode, card) {
     if (!cardNode) return;
     const model = sigianCardUiModel(card);
-    const enabled = Boolean(model);
-    cardNode.classList.toggle("sigian-card-hand", enabled);
+    cardNode.classList.toggle("sigian-card-hand", Boolean(model));
     cardNode.querySelector(".sigian-hand-sigil")?.remove();
-    if (!enabled) return;
+    if (!model) { cardNode.querySelector(".sigian-compact-native")?.remove(); return; }
     const schoolNode = cardNode.querySelector(".school");
     if (schoolNode) {
       schoolNode.innerHTML = schoolIconMarkup(card.school, "school-icon-svg card-school-svg");
       schoolNode.setAttribute("aria-label", schoolName(card.school));
       schoolNode.title = schoolName(card.school);
     }
-    const badge = document.createElement("span");
-    badge.className = "sigian-hand-sigil";
-    badge.title = model.primary.name;
-    badge.innerHTML = model.primary.iconMarkup("sigian-sigil-icon");
-    cardNode.appendChild(badge);
+    syncCompactNative(cardNode, model);
   }
-
-  function syncSigianCombatPresentation(cell, unit) {
+  function compactRuntimeUiModel(entry, kind) {
+    const component = sigianV2ComponentUiModel({ ...entry.component, definitionId:entry.definitionId, school:entry.school, kind });
+    return { ...component, pending:entry.execution === "pending" };
+  }
+  function syncSigianCombatPresentation(cell, unit, hasSummoningSickness = false) {
     if (!cell) return;
     const model = unit?.type === "creature" ? sigianCardUiModel(unit) : null;
-    const enabled = Boolean(model);
-    cell.classList.toggle("sigian-card-combat", enabled);
-    let badge = cell.querySelector(".sigian-combat-sigil");
-    if (!enabled) {
-      badge?.remove();
-      return;
+    cell.classList.toggle("sigian-card-combat", Boolean(model));
+    cell.querySelector(".sigian-combat-sigil")?.remove();
+    if (!model) { cell.querySelectorAll(".sigian-compact-rail").forEach(rail => rail.remove()); return; }
+    syncCompactNative(cell, model);
+    const state = A.getSigianRuntimeComponents?.(unit) || { appliedSigils:[], imposedConstraints:[] };
+    const sigils = (state.appliedSigils || []).map(entry => compactRuntimeUiModel(entry, "sigil"));
+    const constraints = (state.imposedConstraints || []).map(entry => compactRuntimeUiModel(entry, "constraint"));
+    // Transitional visual projection, NOT a new engine constraint.
+    const realSickness = (state.imposedConstraints || []).some(entry => entry.definitionId === "summoning-sickness-v1");
+    if (hasSummoningSickness && !realSickness && constraints.length < 2) {
+      constraints.unshift({ name:"Debolezza da evocazione (stato attuale del motore)", iconMarkup:() => '<span class="sigian-compact-zz">Zz</span>' });
+      cell.querySelector(".summoning-sickness-badge")?.remove();
+    } else if (realSickness) cell.querySelector(".summoning-sickness-badge")?.remove();
+    for (const [kind, items, cap, className] of [
+      ["sigil", sigils, 3, "sigian-compact-added-sigils"],
+      ["constraint", constraints, 2, "sigian-compact-added-constraints"]
+    ]) {
+      const rail = compactComponentRail(cell, className);
+      rail.querySelector(".sigian-compact-overflow")?.remove();
+      for (let index = 0; index < cap; index++) compactComponentSlot(rail, index, items[index] || null, kind, true);
+      // Old engine may still admit a third runtime constraint. Do not lose information.
+      if (items.length > cap) {
+        const overflow = document.createElement("span");
+        overflow.className = "sigian-compact-overflow";
+        overflow.textContent = "+" + (items.length - cap);
+        overflow.title = items.slice(cap).map(item => item.name).join("; ");
+        rail.appendChild(overflow);
+      }
     }
-    if (!badge) {
-      badge = document.createElement("span");
-      badge.className = "sigian-combat-sigil";
-      cell.appendChild(badge);
-    }
-    badge.setAttribute("aria-label", model.primary.name);
-    badge.title = model.primary.name;
-    badge.innerHTML = model.primary.iconMarkup("sigian-sigil-icon");
   }
 
   function decorateSigianSpellCast(cast, card) {
@@ -9264,6 +9316,8 @@
       chip.appendChild(art);
       chip.appendChild(label);
       chip.appendChild(name);
+      const model = sigianCardUiModel(card);
+      if (model) syncCompactNative(chip, model);
       const inspect = () => {
         inspectedCardId = card.id;
         inspectedCardSide = "enemy";
