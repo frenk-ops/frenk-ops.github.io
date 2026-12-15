@@ -17,7 +17,7 @@
   },
   "seed": "sigian-hybrid-20-v1",
   "files": 233,
-  "bytes": 61875509,
+  "bytes": 61877802,
   "integrity": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/audio/bgm.ogg": "f0b97a9eea0a183a383e205eab915167d0b52b92f5ba16f3ec83a94b3db4bafd",
@@ -161,7 +161,7 @@
     "forge-lab-designer.css": "705ce48386777d078477001f8925065b556d293992656fc447657adbade95461",
     "forge-lab-magic.css": "13af822d92f1867984c9e6567a95defaddb6bb21fb57c46b2b91cbb93421b6b9",
     "forge-ui-lab.css": "6fd52bc3838a2ead8237908fbd388e8f126a0b53dcfdff98e874fd8b281ddcc2",
-    "index.html": "a37f01ee328379844af8265be2fb63c686e2c338de65f588aaf461ce2798e750",
+    "index.html": "2ccbdfa78243ca06864f121b0dac94a9c2a5f6602dd014f27bd8769ec20aee72",
     "preview/art-presentation.js": "f6cee422e60c9a4f2816ff01aeb39575ee2c5c80acaaee25eea7016b6b75eb1f",
     "preview/dev-matchups.js": "1b4c6e193b27dab74af3cb168cd90c7cc869b0db45c4b37cac7e4225e56361cd",
     "preview/formula-artwork.js": "944f70054ec91ac90b3b087dc10bf3387a5e1836f56cc5881c01114f999e1ed2",
@@ -241,7 +241,7 @@
     "src/i18n/index.js": "6ae2b78af5605bb532e9bf0d0fcbe619691ec1fd1053ee3a289d33c1a4e0a20e",
     "src/i18n/it.js": "9d590bc80266e958fd3a6842a0f9377d52533c1a11e210f2538a816a3b16b42c",
     "src/i18n/ui-labels.js": "8cac679d73a9d4e478cc652ad2961015b339a106a3614bdea2660ac0d97e0165",
-    "src/ui/app.js": "c74e60399c64ed52b57b573ce5377439e087c92c465dc131f22407167ccd6201",
+    "src/ui/app.js": "616d2bdc58de5feab2fcbce7c552e10b6316f1e3495120dfe1acdda821185ceb",
     "src/ui/archive-browser.js": "4e3ec20bad33e6f4ccf2100f503461b90a38dbc54a54e362a767c416b294e13c",
     "src/ui/forge-lab-approved-design.js": "c96fa3c5ed6709bcc050300f01a9777ee259a7bb0d9033baf059cefc5a41fd9c",
     "src/ui/forge-lab-designer.js": "03ed85c2856ee1aeda15a3a44d3e939723e82e9c9318e86c20cc4e79c73522ad",
@@ -251,7 +251,7 @@
     "src/ui/navigation.js": "fcc950f927fa1737f267a718c3e56de93181117c5a9df783f3ff1cd2ccc3d17c",
     "src/ui/pause-menu.js": "f3b2284478fb2c6387516c6853b18cf89a94524302d08de9c0bff0e6950910fb",
     "src/ui/tournament-view.js": "edd1f55d2f4a668081a5f30e32d5123fc7aca1dd971fa21c3a0f5372e685a61e",
-    "styles.css": "ef7884cb307bf8a62c70b6a4c7bb3a1a5ae7eb69759ef0297a4227191ad4520b"
+    "styles.css": "8bec56b4e192a6f6dd5efee8ece9d7851344e69fb8abb80f709b848f5663ab45"
   },
   "artworkSourceCommit": "af17998f552b240059c16e07c20e36e6b8876737",
   "duelUiPatchCommit": "bb826f7d320d73a017079d1122a131dd9f3fb8d1",

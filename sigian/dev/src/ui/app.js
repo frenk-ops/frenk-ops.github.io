@@ -4834,6 +4834,8 @@
               playSchoolSelectionSound();
               renderSchoolButtons();
               renderHand();
+              inspectFirstVisiblePlayerCard();
+              renderInspectPanel();
               return;
             }
             const changed = enemySchool !== selectedSchool;
@@ -9205,15 +9207,25 @@
     document.addEventListener("pointercancel", gesture.cancel, true);
   }
 
-  function renderHand() {
-    const root = $("#playerHand");
-    const template = $("#smallCardTemplate");
-    const cards = engine.state.player.hand
+  function visiblePlayerHandCards() {
+    return engine.state.player.hand
       .map((card, originalIndex) => ({ card, originalIndex }))
       .filter(item => item.card.school === activeSchool)
       .sort((a, b) => duelCardCost("player", a.card) - duelCardCost("player", b.card)
         || a.originalIndex - b.originalIndex)
       .map(item => item.card);
+  }
+
+  function inspectFirstVisiblePlayerCard() {
+    inspectedCardId = visiblePlayerHandCards()[0]?.id || null;
+    inspectedCardSide = "player";
+    inspectedCardInstanceId = null;
+  }
+
+  function renderHand() {
+    const root = $("#playerHand");
+    const template = $("#smallCardTemplate");
+    const cards = visiblePlayerHandCards();
     const signature = JSON.stringify({
       school: activeSchool,
       phase: engine.state.phase,
@@ -11946,8 +11958,7 @@
         context.initial = duelCommandSession.initialSnapshot;
         currentDuelLaunch = null; currentPlayerName = "Sviluppo · giocatore"; currentOpponentName = "Sviluppo · IA";
         activeSchool = "fire"; enemySchool = engine.state.enemy.talent;
-        inspectedCardId = engine.state.player.hand[0]?.id || null;
-        inspectedCardSide = "player"; inspectedCardInstanceId = null;
+        inspectFirstVisiblePlayerCard();
         $("#setupPanel").classList.add("hidden"); $("#battlePanel").classList.remove("hidden");
         $("#seedBadge").textContent = `DEV ONLY · ${context.label || "first-five-dev v2"} · ${engine.state.seed}`;
         busy = false; clearFxLayer(); switchView("game"); renderGame();
