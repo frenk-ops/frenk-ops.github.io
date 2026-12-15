@@ -25982,24 +25982,46 @@ body :is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-reveal
 }
 @media (prefers-reduced-motion:reduce) { .sigian-compact-icon { transition:none; } }
 
-/* M1 composition refinement: centered native rail, no cost collision.
-   Dense compact cards reserve a shallow top row; cost and type remain a left stack. */
-body :is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):has(.sigian-compact-native > :nth-child(2)) :is(.cost,.enemy-card-cost) {
-  top:calc(var(--compact-component-size) + 6px) !important;
+/* UI-DUEL-M1 fix3: cost is visual component zero, fixed left anchor.
+   Native component centers share the cost centerline, independent of count.
+   Applies to compact hand/revealed cards only; combat remains unchanged. */
+body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) {
+  --compact-cost-size:32px;
+  --compact-cost-inset:4px;
+  --compact-cost-gap:4px;
 }
-.sigian-preview-hand-host .game-card:has(.sigian-compact-native > :nth-child(2)) .cost {
-  top:calc(var(--compact-component-size) + 6px);
+body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) :is(.cost,.enemy-card-cost) {
+  inset:var(--compact-cost-inset) auto auto var(--compact-cost-inset) !important;
+  width:var(--compact-cost-size) !important;
+  height:var(--compact-cost-size) !important;
+  min-width:var(--compact-cost-size) !important;
+  min-height:var(--compact-cost-size) !important;
+  max-width:var(--compact-cost-size) !important;
+  max-height:var(--compact-cost-size) !important;
+}
+body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) .sigian-compact-native {
+  top:var(--compact-cost-inset);
+  left:calc(var(--compact-cost-inset) + var(--compact-cost-size) + var(--compact-cost-gap));
+  right:var(--compact-cost-inset);
+  height:var(--compact-cost-size);
+  justify-content:flex-start;
+  align-items:center;
+  gap:2px;
+}
+.sigian-preview-hand-host .game-card .sigian-compact-native {
+  top:5px; left:37px; right:32px; height:28px; justify-content:flex-start; align-items:center;
 }
 body #playerHand.hand-showcase .game-card.unplayable:is(.type-spell,.type-creature) .sigian-compact-native {
   filter:grayscale(.8) brightness(.62);
 }
 @media (max-width:820px) {
-  body :is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip) {
+  body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) {
+    --compact-cost-size:22px;
+    --compact-cost-gap:3px;
     --compact-component-size:clamp(11px,3vw,15px);
   }
-  body :is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):has(.sigian-compact-native > :first-child) :is(.cost,.enemy-card-cost) {
-    top:calc(var(--compact-component-size) + 6px) !important;
-    width:24% !important; min-width:19px !important; min-height:19px !important;
+  body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) :is(.cost,.enemy-card-cost) {
     font-size:clamp(.65rem,2.4vw,.85rem) !important;
   }
+  body :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) .sigian-compact-native { gap:1px; }
 }
