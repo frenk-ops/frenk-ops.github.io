@@ -25713,3 +25713,38 @@ body :is(#playerHand .game-card, .classic-enemy-book .revealed-chip, .enemy-reve
   outline:2px solid white !important;
   outline-offset:1px !important;
 }
+
+/* UI-DUEL-03 B · the type mark stays attached to the cost, outside the numeral. */
+:is(#playerHand.hand-showcase .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) :is(.cost,.enemy-card-cost) {
+  box-sizing:border-box;
+  overflow:visible !important;
+  min-width:28px;
+  min-height:28px;
+  border-radius:50%;
+  z-index:10;
+  pointer-events:none;
+}
+:is(#playerHand.hand-showcase .game-card, .classic-enemy-book .revealed-chip, .enemy-revealed-modal-content .revealed-chip):is(.type-creature,.type-spell) :is(.cost,.enemy-card-cost)::after {
+  content:"";
+  position:absolute;
+  top:calc(100% - 2px);
+  left:50%;
+  transform:translateX(-50%);
+  width:96%;
+  aspect-ratio:32/28;
+  background:var(--duel-type-mark) center/contain no-repeat;
+  pointer-events:none;
+}
+:is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip).type-creature {
+  --duel-type-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath fill='%23091a2d' stroke='%23ffd77e' stroke-width='1.5' d='M4 1Q16 6 28 1V16L16 27 4 16Z'/%3E%3Cpath fill='%23ffd77e' transform='translate(6 3.5) scale(.625)' d='M3 16Q2 4 14 3L16 10 18 3Q30 4 29 16L26 29 20 31 20 21 26 17V14L18 17 17 26H15L14 17 6 14V17L12 21V31L6 29Z'/%3E%3C/svg%3E");
+}
+:is(#playerHand .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip).type-spell {
+  --duel-type-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath fill='%23091a2d' stroke='%2380ecff' stroke-width='1.5' d='M9 1Q16 4 23 1L31 11 16 27 1 11Z'/%3E%3Cpath fill='%2380ecff' transform='translate(6 3) scale(.6)' d='M18 0Q19 7 26 8 19 9 18 16 17 9 10 8 17 7 18 0ZM1 22 9 15Q12 13 16 16L20 18Q22 21 18 21L12 20 18 23 23 21 29 15Q32 14 31 18L25 26Q22 29 12 28L8 32Z'/%3E%3C/svg%3E");
+}
+#playerHand.hand-showcase .game-card.unplayable:is(.type-spell,.type-creature) {
+  opacity:1 !important;
+  filter:none !important;
+}
+#playerHand.hand-showcase .game-card.unplayable:is(.type-spell,.type-creature) :is(.art,.name,.sigian-hand-sigil) {
+  filter:grayscale(.8) brightness(.62);
+}
