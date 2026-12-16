@@ -4875,12 +4875,14 @@
         const powerValue = fighter.power[item.id];
         const isActive = side === b34HandSide && selected === item.id;
         button.className = `school-status school-${item.id} ${isActive ? "active" : ""}`;
-        button.setAttribute("aria-label", `${schoolName(item.id)}: ${powerValue}`);
+        button.setAttribute("aria-label", `${b35SchoolName(item.id)}: ${powerValue}`);
         button.setAttribute("aria-pressed", String(isActive));
         button.title = side === "enemy"
-          ? `${schoolName(item.id)} · ${powerValue} · ${t("cards.revealed")}`
-          : `${schoolName(item.id)} · ${powerValue}`;
-        button.innerHTML = `<span class="school-power-icon" aria-hidden="true">${schoolIconMarkup(item.id, "school-icon-svg school-power-svg")}</span><strong>${powerValue}</strong><small>${formatGain(fighter.powerGain[item.id])}</small>`;
+          ? `${b35SchoolName(item.id)} · ${powerValue} · ${t("cards.revealed")}`
+          : `${b35SchoolName(item.id)} · ${powerValue}`;
+        const emblem = A.sigianEssentialEmblemsV3?.[item.id];
+        const icon = emblem ? `<img class="school-icon-svg school-power-svg b35-emblem" alt="" src="${escapeHtml(emblem)}">` : schoolIconMarkup(item.id, "school-icon-svg school-power-svg");
+        button.innerHTML = `<span class="school-power-icon" aria-hidden="true">${icon}</span><strong>${powerValue}</strong><small>${formatGain(fighter.powerGain[item.id])}</small>`;
       });
     };
     updateSide(playerRoot, "player");
@@ -8864,23 +8866,84 @@
     if (key) host.appendChild(buildArtBlock(card, "quickInfo"));
   }
 
+  // B35: presentation only; leave FULL, game rules and M2 gestures untouched.
+  function b35SchoolName(id) {
+    return ({fire:"Pyrax",water:"Umiria",air:"Vailis",nature:"Gaeron",earth:"Gaeron",death:"Nekiria"})[id] || schoolName(id);
+  }
+
+  function b35QuickViewSync() {
+    const host = $("#b34QuickInfo");
+    const button = $("#b35QuickView");
+    if (!host || !button) return;
+    const composition = host.dataset.b35View === "composition";
+    const en = A.i18n?.getLanguage?.() === "en";
+    button.setAttribute("aria-pressed",String(composition));
+    const label = composition ? (en ? "Show effect" : "Mostra effetto") : (en ? "Show composition" : "Mostra composizione");
+    button.setAttribute("aria-label",label);
+    button.title = label;
+  }
+
+  $("#b35QuickView")?.addEventListener("click", () => {
+    const host = $("#b34QuickInfo");
+    host.dataset.b35View = host.dataset.b35View === "composition" ? "effect" : "composition";
+    const scroll = host.querySelector(".duel-card-info-main");
+    if (scroll) scroll.scrollTop = 0;
+    b35QuickViewSync();
+  });
+
+  function b35RenderQuickStatus(card, unit) {
+    const host = $("#b35QuickStatus");
+    if (!host) return;
+    const text = host.querySelector(".b35-status-text");
+    const ratio = host.querySelector(".b35-status-cost");
+    host.hidden = true;
+    host.dataset.state = "";
+    text.textContent = "";
+    ratio.textContent = "";
+    if (!card || unit || !engine || inspectedCardSide !== "player" || !engine.state.player.hand.some(c=>c.id===card.id)) return;
+    const state = engine.state;
+    const own = state.player;
+    const en = A.i18n?.getLanguage?.() === "en";
+    if (state.gameOver) return;
+    const cost = Number(duelCardCost("player",card));
+    const available = Number(own.power[card.school]);
+    const playability = engine.getPlayability("player",card);
+    const selectable = [A.PHASES.PLAYER_SELECT,A.PHASES.PLAYER_TARGET].includes(state.phase);
+    const visual = b34HandVisualState(state,card,cost,playability);
+    let status, kind;
+    if (Number.isFinite(available) && Number.isFinite(cost) && available < cost) {
+      status = en ? "Insufficient resonance" : "Risonanza insufficiente"; kind = "blocked";
+    } else if (visual.dim && visual.reason) {
+      status = visual.reason; kind = "blocked";
+    } else if (!selectable || busy || own.flags?.cardPlayedThisTurn) {
+      status = en ? "Not available in this phase" : "Non disponibile in questa fase"; kind = "waiting";
+    } else if (playability.ok) {
+      status = en ? "Playable Formula" : "Formula lanciabile"; kind = "ready";
+    } else {
+      status = playability.reason || (en ? "Cannot play" : "Non lanciabile"); kind = "blocked";
+    }
+    text.textContent = status;
+    if (Number.isFinite(available) && Number.isFinite(cost)) ratio.textContent = available + " / " + cost;
+    host.dataset.state = kind;
+    host.hidden = false;
+  }
+
   function b34RenderQuickComponents(card, unit) {
     clearDuelComponents();
     const host = $("#b34QuickComponents");
     if (!host) return;
     host.replaceChildren();
-    const model = sigianCardUiModel(card);
+    const nativeRecipe = firstFiveDevelopment?.recipes[card.id];
     const en = A.i18n?.getLanguage?.() === "en";
-    if (!unit && engine && inspectedCardSide === "player" && engine.state.player.hand.some(c=>c.id===card.id)) {
-      const cost = duelCardCost("player",card);
-      const visual = b34HandVisualState(engine.state,card,cost,engine.getPlayability("player",card));
-      if (visual.dim && visual.reason) {
-        const reason = document.createElement("div");
-        reason.className = "b34-playability-status";
-        reason.textContent = visual.reason;
-        host.append(reason);
-      }
-    }
+    // Use the effective DEV recipe and its semantic tokens, never infer from the Formula's School.
+    const parts = nativeRecipe ? (A.duelRecipeParts?.(nativeRecipe,en ? "en" : "it") || []) : [];
+    const model = nativeRecipe ? {
+      sigils:(nativeRecipe.sigils || []).map(sigil => {
+        const part = parts.find(p => !p.constraint && p.component?.slotId === sigil.slotId);
+        return {...sigianCanonicalSigilUiModel(card,sigil), b35Tokens:part?.tokens};
+      }),
+      constraint:nativeRecipe.constraint ? {...sigianRecipeConstraintUiModel(nativeRecipe),b35Tokens:parts.find(p=>p.constraint)?.tokens} : null
+    } : sigianCardUiModel(card);
     function add(item,kind,additional=false,state="") {
       if (!item) return;
       const row = document.createElement("div");
@@ -8903,7 +8966,9 @@
         : knownName && knownName !== item.sigilId && !knownName.startsWith("sigian.") ? knownName : fallbackName;
       const detail = item.detail && item.detail !== name && !/[-_]v\d|undefined/i.test(item.detail) ? b34ReadableLegacyText(item.detail) : "";
       const status = state === "inactive" ? (en ? " · Not active" : " · Non attivo") : state === "active" ? (en ? " · Active" : " · Attivo") : "";
-      text.textContent = (additional ? (en ? "Added · " : "Aggiunto · ") : "") + name + status + (detail ? " — " + detail : "");
+      text.textContent = (additional ? (en ? "Added · " : "Aggiunto · ") : "") + name + status;
+      if (item.b35Tokens?.length) { text.append(" — "); appendDuelText(text,item.b35Tokens); }
+      else if (detail) text.append(" — " + detail);
       row.append(text);host.append(row);
     }
     const inactive = !!unit && A.sigianEffectsInactive?.(unit);
@@ -8936,6 +9001,8 @@
       textPanel.scrollTop = 0;
     }
     b34RenderQuickArt(card);
+    b35QuickViewSync();
+    b35RenderQuickStatus(card,card ? getInspectedBoardUnit() : null);
     const target = $("#inspectPreview");
     if (!target) return;
     if (!card) {
@@ -8983,10 +9050,10 @@
     }
     b34RenderQuickComponents(card, inspectedUnit);
     const combatDetails = card.type === "spell" ? "" : `
-      <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b>${escapeHtml(printedAttack)}</b></span>
+      <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b${/^(Dynamic|Dinamico)$/i.test(String(printedAttack)) ? ' title="' + escapeHtml(A.i18n?.getLanguage?.() === "en" ? "Calculated Attack: see effect" : "Attacco calcolato: vedi effetto") + '"' : ""}>${escapeHtml(/^(Dynamic|Dinamico)$/i.test(String(printedAttack)) ? "X" : printedAttack)}</b></span>
       <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayHealth)}</b></span>`;
     $("#inspectCardDetails").innerHTML = `
-      <span class="detail-school"><small>${t("ui.school")}</small><b>${escapeHtml(schoolName(card.school))}</b></span>
+      <span class="detail-school school-${escapeHtml(card.school)}"><small>${t("ui.school")}</small><b>${escapeHtml(b35SchoolName(card.school))}</b></span>
       <span class="detail-type"><small>${t("ui.type")}</small><b>${card.type === "spell" ? t("ui.spell") : t("ui.creature")}</b></span>
       <span class="detail-cost"><small>${t("ui.cost")}</small><b>${escapeHtml(firstFiveDevelopment ? duelCardCost(inspectedCardSide || "player", card) : card.level)}</b></span>
       ${combatDetails}`;
@@ -9830,6 +9897,13 @@
     $("#enemyHpBattle").textContent = `${state.enemy.hp} ♥`;
     $("#playerHpBattle").textContent = `${state.player.hp} ♥`;
     $("#phaseLabel").textContent = phaseLabel(state.phase);
+    const b35Heading = $("#battlePanel .classic-versus-title");
+    if (b35Heading) {
+      const en = A.i18n?.getLanguage?.() === "en";
+      const own = [A.PHASES.PLAYER_SELECT,A.PHASES.PLAYER_TARGET,A.PHASES.PLAYER_ATTACK].includes(state.phase);
+      const enemy = [A.PHASES.ENEMY_THINK,A.PHASES.ENEMY_PLAY,A.PHASES.ENEMY_ATTACK].includes(state.phase);
+      b35Heading.textContent = own ? (en ? "Your turn" : "Il tuo turno") : enemy ? (en ? "Opponent’s turn" : "Turno avversario") : (en ? "Duel" : "Duello");
+    }
     $("#roundLabel").textContent = t("ui.round", { value: state.round });
     const abilitiesEnabled = (state.player.astralAbilityIds || []).length > 0 || (state.enemy.astralAbilityIds || []).length > 0;
     const playerSpec = abilitiesEnabled && state.playerSpecialization && A.getAstralSpecialization ? A.getAstralSpecialization(state.playerSpecialization) : null;

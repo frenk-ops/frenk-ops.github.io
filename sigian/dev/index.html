@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sigian">
   <title>SIGIAN — VERSIONE DEV / PLAYTEST</title>
-  <link rel="stylesheet" href="styles.css?v=hybrid20-740f00b9f8df-ui-c792f3ce-type-b1-m1-331ef6bd-composition-fan1-fix2-fix3-b34-20261215-interaction-fix1-focus-responsive-m2-portrait1">
+  <link rel="stylesheet" href="styles.css?v=b35-visual-polish-20261216">
   <link rel="stylesheet" href="forge-ui-lab.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-designer.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-magic.css?v=hybrid20-740f00b9f8df">
@@ -281,7 +281,7 @@
                 <div class="classic-field-column classic-field-player">
                   <div id="playerBoard" class="board classic-board-column"></div>
                 </div>
-                <div class="classic-field-divider" aria-hidden="true"><span>♢</span><span>◈</span><span>♢</span></div>
+                <div class="classic-field-divider" aria-hidden="true"></div>
                 <div class="classic-field-column classic-field-enemy">
                   <div id="enemyBoard" class="board classic-board-column"></div>
                 </div>
@@ -308,11 +308,12 @@
               <section id="b34QuickInfo" class="classic-card-info duel-card-info" aria-live="polite" aria-atomic="true">
                 <div id="b34QuickArt" class="b34-quick-art"></div>
                 <div class="duel-card-info-main">
-                  <strong id="inspectCardTitle" class="duel-card-name">Nessuna carta selezionata</strong>
+                  <div class="b35-quick-title"><strong id="inspectCardTitle" class="duel-card-name">Nessuna carta selezionata</strong><button id="b35QuickView" type="button" aria-pressed="false" aria-label="Mostra composizione" title="Mostra composizione"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
                   <div id="inspectCardDetails" class="classic-card-details"></div>
                   <p id="inspectCardAbility" class="classic-card-ability duel-card-description">Seleziona una carta per visualizzarne i dettagli</p>
                   <div id="b34QuickComponents" class="b34-quick-components"></div>
                 </div>
+                <div id="b35QuickStatus" class="b35-quick-status" hidden><span class="b35-status-text"></span><strong class="b35-status-cost"></strong></div>
               </section>
 
             </footer>
@@ -1117,6 +1118,6 @@
   <script src="preview/art-presentation.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/formula-artwork.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/dev-matchups.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/ui/app.js?v=hybrid20-740f00b9f8df-ui-c792f3ce-m1-331ef6bd-composition-fan1-fix2-b34-20261215-interaction-fix1-focus-responsive-m2-portrait1"></script>
+  <script src="src/ui/app.js?v=b35-visual-polish-20261216"></script>
 </body>
 </html>
