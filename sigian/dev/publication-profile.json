@@ -17,7 +17,7 @@
   },
   "seed": "sigian-hybrid-20-v1",
   "files": 233,
-  "bytes": 61981931,
+  "bytes": 61988578,
   "integrity": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "assets/audio/bgm.ogg": "f0b97a9eea0a183a383e205eab915167d0b52b92f5ba16f3ec83a94b3db4bafd",
@@ -161,7 +161,7 @@
     "forge-lab-designer.css": "705ce48386777d078477001f8925065b556d293992656fc447657adbade95461",
     "forge-lab-magic.css": "13af822d92f1867984c9e6567a95defaddb6bb21fb57c46b2b91cbb93421b6b9",
     "forge-ui-lab.css": "6fd52bc3838a2ead8237908fbd388e8f126a0b53dcfdff98e874fd8b281ddcc2",
-    "index.html": "da191eb98bdc4c2ef9bb2d5139eded19294ac718aebf1325f0f266d975ed8fa0",
+    "index.html": "8824f27974b6302cf4291ba4f7629aae678bea49d61659e27c3fe6706382f5f1",
     "preview/art-presentation.js": "f6cee422e60c9a4f2816ff01aeb39575ee2c5c80acaaee25eea7016b6b75eb1f",
     "preview/dev-matchups.js": "1b4c6e193b27dab74af3cb168cd90c7cc869b0db45c4b37cac7e4225e56361cd",
     "preview/formula-artwork.js": "944f70054ec91ac90b3b087dc10bf3387a5e1836f56cc5881c01114f999e1ed2",
@@ -251,7 +251,7 @@
     "src/ui/navigation.js": "fcc950f927fa1737f267a718c3e56de93181117c5a9df783f3ff1cd2ccc3d17c",
     "src/ui/pause-menu.js": "f3b2284478fb2c6387516c6853b18cf89a94524302d08de9c0bff0e6950910fb",
     "src/ui/tournament-view.js": "edd1f55d2f4a668081a5f30e32d5123fc7aca1dd971fa21c3a0f5372e685a61e",
-    "styles.css": "9bef73aada088e495a271b62f41357193b55d4dbbd41156d1a50b59f33d95186"
+    "styles.css": "a86c044e76e3d268db5d3fc3319283b2499fea3d9e0586e6bdd42d167c0cf748"
   },
   "artworkSourceCommit": "af17998f552b240059c16e07c20e36e6b8876737",
   "duelUiPatchCommit": "bb826f7d320d73a017079d1122a131dd9f3fb8d1",
