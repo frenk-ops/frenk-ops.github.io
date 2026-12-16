@@ -4839,6 +4839,14 @@
     }
   }
 
+  // B39: canonical player-facing names; no power/recipe/engine changes.
+  function b39SchoolCaptions(id,en) {
+    const italian = {fire:"della Trasformazione",water:"del Flusso",air:"del Movimento",nature:"della Fermezza",earth:"della Fermezza",death:"del Passaggio"};
+    const english = {fire:"Transformation",water:"Flow",air:"Movement",nature:"Steadfastness",earth:"Steadfastness",death:"Passage"};
+    const name = (en ? english : italian)[id];
+    return name ? (en ? ["School of " + name,name + " Resonance"] : ["Scuola " + name,"Risonanza " + name]) : ["",""];
+  }
+
   function renderSchoolButtons() {
     if (b34HandEngine !== engine) {
       b34HandEngine = engine;
@@ -4911,6 +4919,11 @@
     const schoolButton = (b34HandSide === "player" ? playerRoot : enemyRoot)?.querySelector(".active");
     if (schoolButton) { const style = getComputedStyle(schoolButton); heading.style.color = style.getPropertyValue('--power-color').trim() || style.color; }
     $("#b34HandOwner").textContent = b34HandSide === "player" ? (en ? "Your hand" : "La tua mano") : (en ? "Opponent's revealed cards" : "Carte rivelate dell’avversario");
+    const b39Captions = b39SchoolCaptions(handSchool,en);
+    for (const [id,label] of [["#b39SchoolDescription",b39Captions[0]],["#b39ResonanceName",b39Captions[1]]]) {
+      const el = $(id);
+      if (el && el.textContent !== label) el.textContent = label;
+    }
     $(".b34-hand-zone").dataset.handSide = b34HandSide;
     const selectedLabel = $("#activeSchoolLabel");
     if (selectedLabel) {
