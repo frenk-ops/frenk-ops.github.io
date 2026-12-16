@@ -4916,8 +4916,7 @@
       ? (schoolTitle && schoolTitle.toLowerCase() !== schoolTitleKey.toLowerCase() ? schoolTitle : schoolProperName)
       : schoolName(handSchool);
     heading.className = "school-" + handSchool;
-    const schoolButton = (b34HandSide === "player" ? playerRoot : enemyRoot)?.querySelector(".active");
-    if (schoolButton) { const style = getComputedStyle(schoolButton); heading.style.color = style.getPropertyValue('--power-color').trim() || style.color; }
+    heading.style.removeProperty("color");
     $("#b34HandOwner").textContent = b34HandSide === "player" ? (en ? "Your hand" : "La tua mano") : (en ? "Opponent's revealed cards" : "Carte rivelate dell’avversario");
     const b39Captions = b39SchoolCaptions(handSchool,en);
     for (const [id,label] of [["#b39SchoolDescription",b39Captions[0]],["#b39ResonanceName",b39Captions[1]]]) {
@@ -8826,6 +8825,7 @@
       if (!src) continue;
       const img = document.createElement("img");
       img.alt = "";
+      img.className = "b310-resonance-icon";
       img.style.cssText = "display:inline-block;width:1em;height:1em;vertical-align:middle;margin-inline:3px";
       img.onerror = () => img.remove();
       img.src = src;
@@ -8897,10 +8897,8 @@
 
   function b36ViewSwitchIcon() { return '<svg aria-hidden="true" viewBox="0 0 36 42" width="30" height="35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12Q18-3 33 12Q18 27 3 12Z"/><circle cx="18" cy="12" r="4.5"/><path d="M5 29H30l-5-5m5 5-5 5M31 38H6l5-5m-5 5 5 4"/></svg>'; }
   function b36SchoolEmblem(id) {
-    const compact = A.sigianEssentialEmblemsV3?.[id];
-    if (typeof compact === "string" && compact) return compact;
     const name = ({fire:"pyrax",water:"umiria",air:"vailis",nature:"gaeron",earth:"gaeron",death:"nekiria"})[id];
-    return name ? "assets/school-emblems/ceremonial/" + name + "/medium.webp" : "";
+    return name ? "assets/school-emblems/ui-icon-light/" + name + ".svg" : "";
   }
 
   function b35QuickViewSync() {

@@ -26736,3 +26736,27 @@ body #battlePanel.b34-arena:not(.hidden) .b35-quick-status[data-state="waiting"]
  body #battlePanel.b34-arena:not(.hidden) .duel-info-footer.b34-expanded #b34QuickInfo .b34-component-icon svg {width:72%;height:72%}
  body #battlePanel.b34-arena:not(.hidden) .duel-info-footer.b34-expanded #b34QuickInfo .b34-component-line[data-kind="constraint"] .b34-component-icon {width:calc(var(--b39-glyph)*.74);height:calc(var(--b39-glyph)*.74);flex-basis:calc(var(--b39-glyph)*.74);margin:calc(var(--b39-glyph)*.13)}
 }
+
+/* B3.10 — approved A emblems and shared school palette, duel HUD only.
+   The five readable colors are the approved B37 detail-label values.
+   Preserve the legacy FULL/UI Lab renderer and neutral type/state colors. */
+body #battlePanel.b34-arena:not(.hidden) {--b310-pyrax:#ffab69;--b310-umiria:#7fd9f5;--b310-vailis:#d1bafa;--b310-gaeron:#b9df88;--b310-nekiria:#91dfd7;
+ --school-fire:var(--b310-pyrax);--school-water:var(--b310-umiria);--school-air:var(--b310-vailis);--school-earth:var(--b310-gaeron);--school-nature:var(--b310-gaeron);--school-death:var(--b310-nekiria)}
+body #battlePanel.b34-arena:not(.hidden) .school-fire {--b310-school:var(--b310-pyrax)}
+body #battlePanel.b34-arena:not(.hidden) .school-water {--b310-school:var(--b310-umiria)}
+body #battlePanel.b34-arena:not(.hidden) .school-air {--b310-school:var(--b310-vailis)}
+body #battlePanel.b34-arena:not(.hidden) :is(.school-earth,.school-nature) {--b310-school:var(--b310-gaeron)}
+body #battlePanel.b34-arena:not(.hidden) .school-death {--b310-school:var(--b310-nekiria)}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {--power-color:var(--b310-school,#e0d3b7)!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > strong {color:var(--power-color)!important;text-shadow:0 1px 3px #08121d}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status.active {outline-color:var(--power-color)!important;border-color:var(--power-color)!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon {color:var(--power-color)!important;background:none!important;box-shadow:none!important;border:0!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon .b35-emblem {color:var(--power-color)!important;object-fit:contain!important;background:none!important;border:0!important;box-shadow:none!important;filter:none!important}
+body #battlePanel.b34-arena:not(.hidden) #b34SchoolHeading {color:var(--b310-school,#e0d3b7)!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school {--b37-school:var(--b310-school,#e0d3b7)!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school b {color:var(--b37-school)!important}
+body #battlePanel.b34-arena:not(.hidden) :is(#playerHand,#enemyRevealedCards) :is(.game-card,.revealed-chip):is(.school-fire,.school-water,.school-air,.school-earth,.school-nature,.school-death) {
+ --school-accent:var(--b310-school)!important;--sigian-school:var(--b310-school)!important
+}
+body #battlePanel.b34-arena:not(.hidden) .classic-board-column .unit:is(.school-fire,.school-water,.school-air,.school-earth,.school-nature,.school-death) {--unit-accent:var(--b310-school)!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo .b310-resonance-icon {object-fit:contain!important;filter:none!important}
