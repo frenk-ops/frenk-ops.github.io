@@ -4517,7 +4517,7 @@
       chrome.appendChild(copy);
       cast.appendChild(art);
       cast.appendChild(chrome);
-      decorateSigianSpellCast(cast, card);
+      // Cast splash: no component badge for either formula type.
       layer.appendChild(cast);
       requestAnimationFrame(() => cast.classList.add("active"));
       if (card.type === "creature" && battleCryProfile(card)) {
@@ -4846,8 +4846,9 @@
   function b39SchoolCaptions(id,en) {
     const italian = {fire:"della Trasformazione",water:"del Flusso",air:"del Movimento",nature:"della Fermezza",earth:"della Fermezza",death:"del Passaggio"};
     const english = {fire:"Transformation",water:"Flow",air:"Movement",nature:"Steadfastness",earth:"Steadfastness",death:"Passage"};
+    const tradition = {fire:"pyrax",water:"umiria",air:"vailis",nature:"gairon",earth:"gairon",death:"nekiria"}[id];
     const name = (en ? english : italian)[id];
-    return name ? (en ? ["School of " + name,name + " Resonance"] : ["Scuola " + name,"Risonanza " + name]) : ["",""];
+    return name && tradition ? [t("chronicles.school."+tradition+".subtitle"),en ? name+" Resonance" : "Risonanza "+name] : ["",""];
   }
 
   function renderSchoolButtons() {
@@ -4895,6 +4896,9 @@
         const selected = side === "player" ? activeSchool : enemySchool;
         const powerValue = fighter.power[item.id];
         const isActive = side === b34HandSide && selected === item.id;
+        const renderKey = JSON.stringify([powerValue,fighter.powerGain[item.id],isActive,A.i18n?.getLanguage?.()]);
+        if (button.dataset.b312RenderKey === renderKey && button.firstElementChild) return;
+        button.dataset.b312RenderKey = renderKey;
         button.className = `school-status school-${item.id} ${isActive ? "active" : ""}`;
         button.setAttribute("aria-label", `${b35SchoolName(item.id)}: ${powerValue}`);
         button.setAttribute("aria-pressed", String(isActive));
@@ -5345,8 +5349,10 @@
   function renderPresentationLog() {
     const root = $("#combatLog");
     if (root) {
-      root.innerHTML = presentationLog.map(item => `<div>${escapeHtml(t(item.key, presentationVars(item.vars)))}</div>`).join("");
-      root.scrollTop = root.scrollHeight;
+      const markup = presentationLog.map(item => `<div>${escapeHtml(t(item.key, presentationVars(item.vars)))}</div>`).join("");
+      if (root.innerHTML === markup) return;
+      root.innerHTML = markup;
+      if (root.closest("details")?.open) root.scrollTop = root.scrollHeight;
     }
   }
 
@@ -8919,6 +8925,8 @@
       b311Tooltip.setAttribute("aria-hidden","true");
       document.body.appendChild(b311Tooltip);
     }
+    if (!b311Tooltip.hidden && b311Tooltip.textContent === label && b311Tooltip.dataset.componentKey === target.dataset.componentKey) return;
+    b311Tooltip.dataset.componentKey = target.dataset.componentKey || "";
     b311Tooltip.textContent = label;
     b311Tooltip.hidden = false;
     const r = target.getBoundingClientRect();
@@ -9609,11 +9617,19 @@
     document.removeEventListener("pointercancel", gesture.cancel, true);
     releaseMobilePointerCapture(gesture);
     $$("#playerBoard .mobile-drop-hover").forEach(node => node.classList.remove("mobile-drop-hover"));
-    $("#battlePanel")?.classList.remove("mobile-drag-creature", "mobile-drag-spell");
+    $("#battlePanel")?.classList.remove("mobile-drag-creature", "mobile-drag-spell", "b312-spell-over-field");
     $("#mobileDragGhost")?.classList.add("hidden");
     if (!keepOpen) hideMobileCardInspect();
     mobileHandGesture = null;
     if (gesture.desktop && gesture.previewing) closeDuelCardZoom();
+  }
+
+  function b312PointInBattlefield(x,y) {
+    const r = $(".classic-battlefield")?.getBoundingClientRect();
+    return Boolean(r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+  }
+  function b312UpdateSpellDrop(x,y) {
+    $("#battlePanel")?.classList.toggle("b312-spell-over-field",b312PointInBattlefield(x,y));
   }
 
   function beginMobileHandDrag(gesture, card, x, y) {
@@ -9628,6 +9644,7 @@
     ghost?.replaceChildren(buildArtBlock(card, "mobileDrag"));
     ghost?.classList.remove("hidden");
     $("#battlePanel")?.classList.add(card.type === "spell" ? "mobile-drag-spell" : "mobile-drag-creature");
+    if (card.type === "spell") b312UpdateSpellDrop(x,y);
     if (ghost) {
       ghost.style.left = `${x}px`;
       ghost.style.top = `${y}px`;
@@ -9697,7 +9714,7 @@
       if (card.type === "creature") {
         document.elementFromPoint(moveEvent.clientX, moveEvent.clientY)
           ?.closest("#playerBoard .slot")?.classList.add("mobile-drop-hover");
-      }
+      } else b312UpdateSpellDrop(moveEvent.clientX,moveEvent.clientY);
     };
 
     gesture.end = async endEvent => {
@@ -9718,9 +9735,7 @@
       const slotCell = card.type === "creature"
         ? document.elementFromPoint(x, y)?.closest("#playerBoard .slot")
         : null;
-      const battlefield = $(".classic-battlefield")?.getBoundingClientRect();
-      const insideBattlefield = battlefield && x >= battlefield.left && x <= battlefield.right
-        && y >= battlefield.top && y <= battlefield.bottom;
+      const insideBattlefield = b312PointInBattlefield(x,y);
 
       if (desktop && (wasPreviewing || wasDragging || releaseDistance >= MOBILE_DRAG_START_DISTANCE)) b34SuppressPointerClick = true;
       clearMobileHandGesture(!desktop && wasPreviewing && !wasDragging);
@@ -10666,11 +10681,14 @@
       issueDuelCommand("enemy", A.MULTIPLAYER_COMMANDS.BEGIN_PLAY);
       renderGame();
       const useRecoveredAi = engine.state.rulesetId === A.ASTRAL_ORIGINAL_RULESET?.id;
+      const b312AiStart = performance.now();
       const move = firstFiveDevelopment
         ? firstFiveDevelopment.choose(engine, "enemy")
         : useRecoveredAi
         ? A.chooseRecoveredAstralMove(engine, "enemy", engine.aiDifficulty || "advanced")
         : A.chooseAiMove(engine, "enemy", engine.aiDifficulty || "advanced");
+      const b312AiMs = performance.now() - b312AiStart;
+      if (firstFiveDevelopment && b312AiMs > 50) console.info("[SIGIAN DEV] AI choice ms:",Math.round(b312AiMs));
       const healthBefore = captureHealthState();
       const result = move.type === "pass"
         ? issueDuelCommand("enemy", A.MULTIPLAYER_COMMANDS.PASS)
@@ -12623,7 +12641,7 @@
   window.addEventListener("pageshow", event => {
     clearMobileHandGesture();
     clearMobileHoldPreview();
-    $("#battlePanel")?.classList.remove("mobile-drag-creature", "mobile-drag-spell");
+    $("#battlePanel")?.classList.remove("mobile-drag-creature", "mobile-drag-spell", "b312-spell-over-field");
     $("#mobileDragGhost")?.classList.add("hidden");
     if (event.persisted) {
       closeDuelCardZoom();
