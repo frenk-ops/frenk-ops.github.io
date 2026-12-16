@@ -26572,3 +26572,64 @@ body #battlePanel.b34-arena:not(.hidden) .classic-duel-status:has(#b34TurnNotice
 body #battlePanel.b34-arena:not(.hidden) .classic-duel-status #b34TurnNotice[data-duplicate="true"] {visibility:hidden!important}
 body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school b {display:flex!important;align-items:center;justify-content:center;gap:4px;min-width:0;flex-wrap:wrap}
 body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo .b36-detail-emblem {width:1.2em;height:1.2em;object-fit:contain;flex:none}
+
+/* B37 — original chrome geometry and transparent essential emblems; M2 untouched. */
+body #battlePanel.b34-arena:not(.hidden) .classic-versus-header {box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) clamp(184px,21vw,300px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:clamp(4px,.9vw,14px)!important;align-items:center!important;min-height:0!important;height:100%!important;padding:4px 8px!important;overflow:hidden!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-duel-status {box-sizing:border-box!important;display:grid!important;grid-column:2!important;grid-row:1!important;grid-template-rows:minmax(0,1fr) auto!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;align-content:center!important;align-items:center!important;justify-items:center!important;min-width:0!important;min-height:0!important;max-width:100%!important;overflow:hidden!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-versus-title {grid-area:1/1!important;align-self:center!important;line-height:1.12!important;white-space:normal!important;text-align:center!important;overflow-wrap:normal!important;letter-spacing:.025em!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-duel-status #b34TurnNotice {grid-area:1/1!important;align-self:center!important;min-width:0!important;max-width:100%!important;position:static!important;line-height:1.1!important;display:none!important;visibility:hidden!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-duel-status #b34TurnNotice.show:not([data-duplicate="true"]) {display:block!important;visibility:visible!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-duel-status:has(#b34TurnNotice.show:not([data-duplicate="true"])) .classic-versus-title {visibility:hidden!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-duel-status .classic-round-line {grid-area:2/1!important;align-self:center!important;width:100%!important;min-width:0!important;max-width:100%!important;gap:2px 6px!important;padding:0!important;line-height:1.15!important;justify-content:center!important;flex-wrap:wrap!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-round-line :is(#phaseLabel,#roundLabel) {white-space:normal!important;text-align:center!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon {max-width:36px!important;max-height:36px!important}
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon img {border:0!important;background:none!important;box-shadow:none!important;object-fit:contain!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails > :is(.detail-school,.detail-type) {display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:3px!important;padding:4px 2px!important;text-align:center!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails > :is(.detail-school,.detail-type) small {font-size:clamp(.52rem,.72vw,.69rem)!important;white-space:nowrap!important;line-height:1.1!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails > :is(.detail-school,.detail-type) b {display:block!important;font-size:clamp(.78rem,1.15vw,1.03rem)!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.12!important;max-width:100%!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school {--b37-school:#e0d3b7;border-color:color-mix(in srgb,var(--b37-school) 55%,transparent)!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school b {color:var(--b37-school)!important}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school.school-fire {--b37-school:#ffab69}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school.school-water {--b37-school:#7fd9f5}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school.school-air {--b37-school:#d1bafa}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school:is(.school-earth,.school-nature) {--b37-school:#b9df88}
+body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails .detail-school.school-death {--b37-school:#91dfd7}
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head {position:relative!important;isolation:isolate;grid-row:1!important;display:block!important;box-sizing:border-box!important;width:min(100%,480px,calc((clamp(64px,7vw,100px) - 8px)*4.632))!important;height:auto!important;min-width:0!important;min-height:0!important;aspect-ratio:2089/451!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+  body #battlePanel.b34-arena:not(.hidden) .player-head {grid-column:1!important;justify-self:start!important}
+  body #battlePanel.b34-arena:not(.hidden) .enemy-head {grid-column:3!important;justify-self:end!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head::before {content:"";position:absolute;inset:0!important;background:url("assets/ui/remastered/chrome/header-player.png") center/100% 100% no-repeat!important;z-index:-1;pointer-events:none}
+  body #battlePanel.b34-arena:not(.hidden) .enemy-head::before {transform:scaleX(-1)}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head::after {display:none!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head .classic-portrait {position:absolute!important;display:grid!important;place-items:center!important;left:12.6%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;width:17.2%!important;height:auto!important;aspect-ratio:1!important;margin:0!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:50%!important;outline:0!important;overflow:hidden!important;box-shadow:inset 0 0 14px #000!important}
+  body #battlePanel.b34-arena:not(.hidden) .enemy-head .classic-portrait {left:87.4%!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-portrait::after {display:none!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy {position:absolute!important;inset:17% 5.5% 17% 25%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:center!important;align-items:center!important;justify-content:center!important;gap:3px 8px!important;min-width:0!important;width:auto!important;overflow:hidden!important}
+  body #battlePanel.b34-arena:not(.hidden) .enemy-head .classic-player-copy {inset:17% 25% 17% 5.5%!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy strong {font-size:clamp(.73rem,1.05vw,1.14rem)!important;line-height:1.1!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy span {font-size:clamp(.65rem,.85vw,.91rem)!important;white-space:nowrap!important;line-height:1.1!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy b {min-width:0!important;font-size:clamp(.75rem,1.05vw,1.14rem)!important;padding:2px 4px!important;line-height:1!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status {position:relative!important;inset:auto!important;transform:none!important;place-self:center!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1932/449!important;padding:clamp(5px,.6vw,9px) 15.5%!important;border:0!important;background:url("assets/ui/remastered/chrome/status-medallion.png") center/100% 100% no-repeat!important;box-shadow:none!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-versus-title {font-size:clamp(.66rem,1.02vw,1rem)!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status #b34TurnNotice {font-size:clamp(.56rem,.9vw,.84rem)!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status .classic-round-line {font-size:clamp(.52rem,.7vw,.67rem)!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status .classic-round-line small {font-size:inherit!important}
+}
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
+  body #battlePanel.b34-arena:not(.hidden) .classic-versus-header {grid-template-columns:minmax(0,1fr) clamp(96px,32vw,150px) minmax(0,1fr)!important;gap:3px!important;padding:3px 4px!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head {position:relative!important;grid-row:1!important;display:flex!important;width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;aspect-ratio:auto!important;padding:3px 4px!important;box-sizing:border-box!important;border:1px solid #9a845b!important;border-radius:8px!important;background:linear-gradient(145deg,#172b3b,#0d1b2b)!important;box-shadow:none!important;overflow:hidden!important}
+  body #battlePanel.b34-arena:not(.hidden) .player-head {grid-column:1!important}
+  body #battlePanel.b34-arena:not(.hidden) .enemy-head {grid-column:3!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head::before,body #battlePanel.b34-arena:not(.hidden) .classic-player-head::after {display:none!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-head .classic-portrait {display:none!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy {position:static!important;inset:auto!important;width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:hidden!important;text-align:center!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy strong {display:block!important;width:100%!important;font-size:clamp(.60rem,2.4vw,.85rem)!important;line-height:1.1!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy span {font-size:clamp(.53rem,2vw,.72rem)!important;white-space:nowrap!important;line-height:1!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-player-copy b {min-width:0!important;padding:2px 3px!important;font-size:clamp(.67rem,2.5vw,.9rem)!important;line-height:1!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status {position:relative!important;inset:auto!important;transform:none!important;place-self:center!important;width:100%!important;height:100%!important;max-height:100%!important;aspect-ratio:auto!important;padding:4px 3px!important;border:1px solid #9a845b!important;border-radius:6px!important;background:linear-gradient(145deg,#13263b,#0a1422)!important;box-shadow:inset 0 0 0 1px #77654533!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-versus-title {font-size:clamp(.6rem,2vw,.8rem)!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status #b34TurnNotice {font-size:clamp(.53rem,1.8vw,.74rem)!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status .classic-round-line {font-size:clamp(.46rem,1.5vw,.63rem)!important;gap:2px 3px!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-duel-status .classic-round-line small {font-size:inherit!important}
+  body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon {max-width:25px!important;max-height:25px!important}
+}

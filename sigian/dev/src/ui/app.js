@@ -9073,7 +9073,7 @@
       <span class="detail-combat-stat detail-attack"><small><i aria-hidden="true">⚔</i> ${t("ui.attack")}</small><b${/^(Dynamic|Dinamico)$/i.test(String(printedAttack)) ? ' title="' + escapeHtml(A.i18n?.getLanguage?.() === "en" ? "Calculated Attack: see effect" : "Attacco calcolato: vedi effetto") + '"' : ""}>${escapeHtml(/^(Dynamic|Dinamico)$/i.test(String(printedAttack)) ? "X" : printedAttack)}</b></span>
       <span class="detail-combat-stat detail-health"><small><i aria-hidden="true">♥</i> ${t("ui.life")}</small><b>${escapeHtml(displayHealth)}</b></span>`;
     $("#inspectCardDetails").innerHTML = `
-      <span class="detail-school school-${escapeHtml(card.school)}"><small>${t("ui.school")}</small><b>${b36SchoolEmblem(card.school) ? `<img class="b36-detail-emblem" alt="" src="${escapeHtml(b36SchoolEmblem(card.school))}">` : ""}${escapeHtml(b35SchoolName(card.school))}</b></span>
+      <span class="detail-school school-${escapeHtml(card.school)}"><small>${t("ui.school")}</small><b>${escapeHtml(b35SchoolName(card.school))}</b></span>
       <span class="detail-type"><small>${t("ui.type")}</small><b>${card.type === "spell" ? t("ui.spell") : t("ui.creature")}</b></span>
       <span class="detail-cost"><small>${t("ui.cost")}</small><b>${escapeHtml(firstFiveDevelopment ? duelCardCost(inspectedCardSide || "player", card) : card.level)}</b></span>
       ${combatDetails}`;
