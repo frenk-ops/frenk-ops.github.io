@@ -4499,7 +4499,10 @@
       chrome.className = "cast-splash-chrome";
       const schoolBadge = document.createElement("span");
       schoolBadge.className = "cast-splash-school";
-      schoolBadge.innerHTML = schoolIconMarkup(card.school, "school-icon-svg cast-splash-school-icon");
+      const castEmblem = b36SchoolEmblem(card.school);
+      schoolBadge.innerHTML = castEmblem
+        ? `<img class="cast-splash-school-icon b311-cast-emblem" alt="" src="${escapeHtml(castEmblem)}">`
+        : schoolIconMarkup(card.school, "school-icon-svg cast-splash-school-icon");
       const copy = document.createElement("div");
       copy.className = "cast-splash-copy";
       const label = document.createElement("strong");
@@ -8879,6 +8882,59 @@
   $("#battlePanel")?.addEventListener("pointermove",b34DesktopHover,{passive:true});
   $("#battlePanel")?.addEventListener("pointerover",b34DesktopHover,{passive:true});
 
+  // B3.11: delegated desktop component hover; never intercept gesture events.
+  let b311Tooltip = null;
+  let b311Target = null;
+  function b311HideComponentTooltip() {
+    if (b311Target && b311Target.dataset.b311SavedTitle !== undefined) {
+      b311Target.title = b311Target.dataset.b311SavedTitle;
+      delete b311Target.dataset.b311SavedTitle;
+    }
+    b311Target = null;
+    if (b311Tooltip) b311Tooltip.hidden = true;
+  }
+  function b311ComponentHover(event) {
+    if (event.pointerType !== "mouse" || event.buttons || isMobileDuelLayout() ||
+        mobileHandGesture || mobileHoldGesture || $("#duelCardZoom")?.classList.contains("open") ||
+        document.body.classList.contains("duel-paused")) {
+      b311HideComponentTooltip(); return;
+    }
+    const target = event.target?.closest?.(".sigian-compact-component:not(.is-empty)");
+    if (!target || !target.closest("#playerHand,#enemyRevealedCards,#playerBoard,#enemyBoard") ||
+        !target.closest("#battlePanel.b34-arena:not(.hidden)")) {
+      b311HideComponentTooltip(); return;
+    }
+    const label = target.getAttribute("aria-label");
+    if (!label) { b311HideComponentTooltip(); return; }
+    if (b311Target !== target) {
+      b311HideComponentTooltip();
+      b311Target = target;
+      target.dataset.b311SavedTitle = target.title;
+      target.title = ""; // suppress the duplicate native browser tooltip
+    }
+    if (!b311Tooltip) {
+      b311Tooltip = document.createElement("div");
+      b311Tooltip.id = "b311ComponentTooltip";
+      b311Tooltip.setAttribute("role","tooltip");
+      b311Tooltip.setAttribute("aria-hidden","true");
+      document.body.appendChild(b311Tooltip);
+    }
+    b311Tooltip.textContent = label;
+    b311Tooltip.hidden = false;
+    const r = target.getBoundingClientRect();
+    const w = b311Tooltip.offsetWidth, h = b311Tooltip.offsetHeight;
+    b311Tooltip.style.left = Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+"px";
+    b311Tooltip.style.top = (r.top-h-8 >= 8 ? r.top-h-8 : Math.max(8,Math.min(innerHeight-h-8,r.bottom+8)))+"px";
+  }
+  $("#battlePanel")?.addEventListener("pointermove",b311ComponentHover,{passive:true});
+  $("#battlePanel")?.addEventListener("pointerleave",b311HideComponentTooltip,{passive:true});
+  document.addEventListener("pointerdown",b311HideComponentTooltip,{capture:true,passive:true});
+  document.addEventListener("pointercancel",b311HideComponentTooltip,{capture:true,passive:true});
+  document.addEventListener("scroll",b311HideComponentTooltip,{capture:true,passive:true});
+  window.addEventListener("blur",b311HideComponentTooltip);
+  window.addEventListener("resize",b311HideComponentTooltip);
+
+
   function b34RenderQuickArt(card) {
     const host = $("#b34QuickArt");
     if (!host) return;
@@ -9786,7 +9842,8 @@
       clone.classList.toggle("unplayable", visual.dim && !selected);
       if (visual.reason && !selected) {
         clone.dataset.unplayableLabel = visual.reason;
-        clone.title = visual.reason;
+        // The quick info panel already explains playability; no card-wide hover tooltip.
+        clone.title = "";
       }
       clone.setAttribute("aria-label",cardName(card)+(visual.reason && !selected ? " — "+visual.reason : ""));
       clone.querySelector(".cost").textContent = cost;

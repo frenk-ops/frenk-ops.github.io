@@ -26740,8 +26740,8 @@ body #battlePanel.b34-arena:not(.hidden) .b35-quick-status[data-state="waiting"]
 /* B3.10 — approved A emblems and shared school palette, duel HUD only.
    The five readable colors are the approved B37 detail-label values.
    Preserve the legacy FULL/UI Lab renderer and neutral type/state colors. */
-body #battlePanel.b34-arena:not(.hidden) {--b310-pyrax:#ffab69;--b310-umiria:#7fd9f5;--b310-vailis:#d1bafa;--b310-gaeron:#b9df88;--b310-nekiria:#91dfd7;
- --school-fire:var(--b310-pyrax);--school-water:var(--b310-umiria);--school-air:var(--b310-vailis);--school-earth:var(--b310-gaeron);--school-nature:var(--b310-gaeron);--school-death:var(--b310-nekiria)}
+body:has(#battlePanel.b34-arena:not(.hidden)) {--b310-pyrax:#ffab69;--b310-umiria:#7fd9f5;--b310-vailis:#d1bafa;--b310-gaeron:#b9df88;--b310-nekiria:#91dfd7}
+body #battlePanel.b34-arena:not(.hidden) {--school-fire:var(--b310-pyrax);--school-water:var(--b310-umiria);--school-air:var(--b310-vailis);--school-earth:var(--b310-gaeron);--school-nature:var(--b310-gaeron);--school-death:var(--b310-nekiria)}
 body #battlePanel.b34-arena:not(.hidden) .school-fire {--b310-school:var(--b310-pyrax)}
 body #battlePanel.b34-arena:not(.hidden) .school-water {--b310-school:var(--b310-umiria)}
 body #battlePanel.b34-arena:not(.hidden) .school-air {--b310-school:var(--b310-vailis)}
@@ -26760,3 +26760,17 @@ body #battlePanel.b34-arena:not(.hidden) :is(#playerHand,#enemyRevealedCards) :i
 }
 body #battlePanel.b34-arena:not(.hidden) .classic-board-column .unit:is(.school-fire,.school-water,.school-air,.school-earth,.school-nature,.school-death) {--unit-accent:var(--b310-school)!important}
 body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo .b310-resonance-icon {object-fit:contain!important;filter:none!important}
+
+/* B3.11 — spacing for approved emblems, same palette for cast splash, desktop component hover. */
+body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status > .school-power-icon .b35-emblem {width:86%!important;height:86%!important;max-width:86%!important;max-height:86%!important;margin:auto!important}
+body:has(#battlePanel.b34-arena:not(.hidden)) #duelFxLayer .cast-splash.school-fire {--cast-accent:var(--b310-pyrax)}
+body:has(#battlePanel.b34-arena:not(.hidden)) #duelFxLayer .cast-splash.school-water {--cast-accent:var(--b310-umiria)}
+body:has(#battlePanel.b34-arena:not(.hidden)) #duelFxLayer .cast-splash.school-air {--cast-accent:var(--b310-vailis)}
+body:has(#battlePanel.b34-arena:not(.hidden)) #duelFxLayer .cast-splash:is(.school-earth,.school-nature) {--cast-accent:var(--b310-gaeron)}
+body:has(#battlePanel.b34-arena:not(.hidden)) #duelFxLayer .cast-splash.school-death {--cast-accent:var(--b310-nekiria)}
+#duelFxLayer .cast-splash-school .b311-cast-emblem {object-fit:contain;display:block;max-width:78%;max-height:78%;filter:none;background:none;border:0}
+@media (hover:hover) and (pointer:fine) and (min-width:821px) {
+ body #battlePanel.b34-arena:not(.hidden) :is(#playerHand,#enemyRevealedCards,#playerBoard,#enemyBoard) .sigian-compact-component:not(.is-empty) {pointer-events:auto}
+}
+#b311ComponentTooltip {position:fixed;z-index:10000;max-width:min(280px,calc(100vw - 16px));pointer-events:none;box-sizing:border-box;padding:6px 10px;background:#101d2e;color:#f3e1b5;border:1px solid #bca16c;border-radius:5px;box-shadow:0 4px 16px #0009;font:600 .79rem/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+#b311ComponentTooltip[hidden] {display:none!important}
