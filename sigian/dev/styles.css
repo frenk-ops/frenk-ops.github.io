@@ -26078,7 +26078,7 @@ body #battlePanel.b34-arena:not(.hidden) :is(#playerHand,#enemyRevealedCards)[hi
 body #battlePanel.b34-arena:not(.hidden) :is(#playerHand.hand-showcase .game-card,#enemyRevealedCards .revealed-chip) {position:relative!important;flex:0 0 var(--b34-card-size)!important;width:var(--b34-card-size)!important;min-width:var(--b34-card-size)!important;max-width:var(--b34-card-size)!important;height:var(--b34-card-size)!important;min-height:var(--b34-card-size)!important;max-height:var(--b34-card-size)!important;margin:0!important;transform-origin:50% 95%;transform:translateY(var(--fan-drop,0px)) rotate(var(--fan-angle,0deg))!important;z-index:var(--fan-z,1);transition:transform 140ms ease;box-sizing:border-box}
 body #battlePanel.b34-arena:not(.hidden) :is(#playerHand.hand-showcase .game-card,#enemyRevealedCards .revealed-chip)+:is(.game-card,.revealed-chip) {margin-inline-start:min(var(--b34-overlap),calc((100% - 28px - var(--b34-card-size)*var(--b34-count,4))/var(--b34-steps,3)))!important}
 body #battlePanel.b34-arena:not(.hidden) .revealed-empty {padding:16px;text-align:center;color:#c4cbd3}
-@media(min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) .classic-duel-frame {grid-template-rows:clamp(64px,7vw,100px) minmax(0,1fr) 0 0!important;min-height:0!important;max-height:100%!important;height:100%!important}
   body #battlePanel.b34-arena:not(.hidden) .classic-duel-body {display:grid!important;grid-template-columns:var(--b34-rail) minmax(0,44fr) minmax(0,56fr) var(--b34-rail)!important;grid-template-rows:minmax(0,48fr) minmax(0,52fr)!important;grid-template-areas:"powersL info field powersR" "powersL hand field powersR"!important;gap:10px!important;padding:9px!important;height:100%!important;overflow:hidden!important}
   body #battlePanel.b34-arena:not(.hidden) .classic-power-left {grid-area:powersL}
@@ -26096,7 +26096,7 @@ body #battlePanel.b34-arena:not(.hidden) .revealed-empty {padding:16px;text-alig
   body #battlePanel.b34-arena:not(.hidden) #duelMenuBtn {top:calc(var(--b34-rail-height) + 74px)!important}
   body #battlePanel.b34-arena:not(.hidden) .classic-combat-log > summary {width:100%!important}
 }
-@media(max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   body #battlePanel.b34-arena:not(.hidden) .classic-duel-frame {grid-template-rows:calc(66px + env(safe-area-inset-top)) minmax(0,1fr) 0 0!important;min-height:0!important;max-height:100%!important;height:100%!important}
   body #battlePanel.b34-arena:not(.hidden) .classic-duel-body {grid-template-columns:42px minmax(0,1fr) 42px!important;grid-template-rows:minmax(0,1fr) clamp(130px,26dvh,190px) calc(48px + env(safe-area-inset-bottom))!important;grid-template-areas:"powersL field powersR" "hand hand hand" "info info info"!important;gap:3px 4px!important;padding:4px 4px 0!important;overflow:hidden!important}
   body #battlePanel.b34-arena:not(.hidden) .classic-power-column {height:100%!important;width:42px!important;max-width:42px!important;padding:0 2px 12px!important}
@@ -26131,7 +26131,7 @@ body #battlePanel.b34-arena:not(.hidden) .b34-card-info-main {min-width:0}
   body #battlePanel.b34-arena:not(.hidden) .b34-hand-zone {--b34-card-size:clamp(66px,18dvh,110px)}
   body #battlePanel.b34-arena:not(.hidden) #duelMenuBtn {top:calc(var(--b34-rail-height) + 70px)!important}
 }
-@media(max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   body #battlePanel.b34-arena:not(.hidden) .b34-hand-zone {position:relative!important;z-index:16}
   body #battlePanel.b34-arena:not(.hidden) .classic-combat-log > summary {width:44px!important}
 }
@@ -26147,7 +26147,7 @@ body #battlePanel.b34-arena:not(.hidden) .b34-card-info-main {min-width:0}
 @media(hover:hover) and (pointer:fine) and (min-width:821px) {
   body #battlePanel.b34-arena:not(.hidden) :is(#playerHand.hand-showcase .game-card,#enemyRevealedCards .revealed-chip):hover {transform:translateY(-13px) scale(1.12)!important;z-index:30!important}
 }
-@media(max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   #mobileCardInspect .mobile-card-inspect-card.sigian-full-mode:has(.b34-view-switch) {position:relative;width:min(calc(100vw - 72px),370px)!important;margin-left:52px;overflow:visible!important}
   #mobileCardInspect .mobile-card-inspect-sigian {max-height:82dvh;overflow:auto;touch-action:pan-y}
 }
@@ -26168,13 +26168,13 @@ body #battlePanel.b34-arena:not(.hidden) .duel-card-info-main {text-align:left!i
 body #battlePanel.b34-arena:not(.hidden) #inspectCardTitle {color:#f4e3bf!important;font:700 clamp(.85rem,1.2vw,1.15rem)/1.18 Georgia,serif!important;text-align:left!important;text-shadow:none!important;margin:0!important;min-height:0!important;max-height:none!important}
 body #battlePanel.b34-arena:not(.hidden) #inspectCardAbility {color:#d8e1e9!important;text-align:left!important;font:500 clamp(.74rem,1vw,.94rem)/1.35 system-ui,sans-serif!important;min-height:0!important;margin:0!important;text-shadow:none!important}
 body #battlePanel.b34-arena:not(.hidden) #inspectCardDetails {justify-content:flex-start!important;align-content:start!important}
-@media (min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) .duel-card-info {grid-template-areas:"art title" "art details" "art effect" "art components"!important;grid-template-rows:auto auto auto minmax(0,1fr)!important;align-content:start!important;padding:0 9px 0 0!important;column-gap:10px!important;row-gap:7px!important}
   body #battlePanel.b34-arena:not(.hidden) .duel-card-info-main {display:contents!important}
   body #battlePanel.b34-arena:not(.hidden) #inspectCardTitle {grid-area:title;padding-top:10px!important}
   body #battlePanel.b34-arena:not(.hidden) #inspectCardAbility {grid-area:effect;overflow:auto!important;max-height:calc(16dvh);overscroll-behavior:contain}
 }
-@media (max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   body #battlePanel.b34-arena:not(.hidden) .b34-hand-zone {display:grid!important;grid-template-rows:44px minmax(0,1fr)!important;grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important;align-items:center!important;align-content:stretch!important;row-gap:0!important}
   body #battlePanel.b34-arena:not(.hidden) .b34-toolbar {grid-column:1!important;grid-row:1!important;position:relative!important;inset:auto!important;margin:0!important;padding:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;justify-self:stretch!important;align-self:start!important;grid-template-columns:44px minmax(0,1fr) 44px 44px!important;grid-template-rows:44px!important}
   body #battlePanel.b34-arena:not(.hidden) .b34-toolbar > :is(#endTurnBtn,#duelMenuBtn,.b34-hand-heading,.classic-combat-log) {position:relative!important;inset:auto!important;grid-area:auto!important;grid-row:1!important;justify-self:stretch!important;align-self:center!important;transform:none!important;margin:0!important;width:auto!important;max-width:none!important}
@@ -26193,12 +26193,12 @@ body #battlePanel.b34-arena:not(.hidden) #inspectCardDetails {justify-content:fl
   body #battlePanel.b34-arena:not(.hidden) .duel-info-footer.b34-expanded #inspectCardTitle {grid-area:title;white-space:normal!important;padding-top:8px!important}
   body #battlePanel.b34-arena:not(.hidden) .duel-info-footer.b34-expanded #inspectCardAbility {grid-area:effect;max-height:16dvh!important;overflow:auto!important}
 }
-@media (max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   body #battlePanel.b34-arena:not(.hidden) #mobileCardInspect .mobile-card-inspect-close {top:calc(var(--hybrid-battle-top,0px) + 10px + env(safe-area-inset-top))!important;right:10px!important;z-index:200!important}
 }
 
 /* B34 FIX 1 — invariant FULL geometry; one scrollable text column on desktop. */
-@media (min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo.duel-card-info {
     grid-template-areas:"art main"!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
   }
@@ -26239,7 +26239,7 @@ body #battlePanel.b34-arena:not(.hidden) #inspectCardDetails {justify-content:fl
 :is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-b34-view="composition"] .sigian-full-sigil-area {grid-template-rows:minmax(0,1fr)!important}
 
 /* B34 FIX 2 — use the existing gesture/drop affordance with a mouse as well. */
-@media(min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) #playerHand .game-card {cursor:grab!important;user-select:none;-webkit-user-select:none}
   body #battlePanel.b34-arena:not(.hidden) #playerHand .game-card[data-playable="false"] {cursor:default!important}
   body #battlePanel.b34-arena:not(.hidden) #playerHand .game-card.selected::after {display:none!important;content:none!important}
@@ -26268,10 +26268,10 @@ body #battlePanel.b34-arena:not(.hidden) .classic-battlefield,
 body #battlePanel.b34-arena:not(.hidden) .classic-board-column {box-sizing:border-box!important;min-height:0!important}
 body #battlePanel.b34-arena:not(.hidden) .classic-duel-body {padding-bottom:12px!important;min-height:0!important}
 #b34TurnNotice {display:none}
-@media(min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) .classic-battlefield {max-height:100%!important}
 }
-@media(max-width:820px) {
+@media (max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px) {
   body #battlePanel.b34-arena:not(.hidden) {--b34-hand-height:clamp(112px,23dvh,174px)}
   body #battlePanel.b34-arena:not(.hidden) .classic-duel-body {
     grid-template-rows:minmax(0,1fr) var(--b34-hand-height) 54px!important;
@@ -26343,7 +26343,7 @@ body #battlePanel.b34-arena.mobile-drag-creature:not(.hidden) #playerBoard .slot
 body #battlePanel.b34-arena:not(.hidden) .b34-playability-status {
   color:#efd3a1;font:600 .72rem/1.3 system-ui,sans-serif;padding:4px 6px;margin-bottom:4px;border-left:2px solid #bc9862;
 }
-@media(min-width:821px) {
+@media (min-width:821px) and (not (any-pointer:coarse)), (min-width:1024px) and (min-height:700px) and (orientation:landscape) {
   body #battlePanel.b34-arena:not(.hidden) .classic-board-column .unit.sigian-card-combat {--compact-component-size:clamp(15px,2.1vw,27px)}
   body #battlePanel.b34-arena:not(.hidden) .classic-board-column .unit .sigian-compact-native {top:4px}
 }
@@ -26357,3 +26357,36 @@ body #battlePanel.b34-arena:not(.hidden) .duel-info-footer {
   border-color:#a18a62!important;box-shadow:inset 0 0 0 1px #d5b77a15,inset 0 0 22px #09132260!important;
 }
 body #battlePanel.b34-arena:not(.hidden) .b34-quick-art::after {background:linear-gradient(90deg,transparent,#17283c)!important}
+
+/* Work M2 · orientation protection and direct manipulation on tablets */
+#duelPortraitNotice[open] {
+  margin:auto;max-width:min(85vw,32rem);padding:1.4rem 2rem;
+  background:#101e32;color:#ffdf97;border:1px solid #deb562;
+  border-radius:14px;text-align:center;
+}
+#duelPortraitNotice::backdrop {background:#061020}
+#duelPortraitTitle {font:600 clamp(1rem,3vw,1.4rem)/1.4 Georgia,serif;margin:0}
+#battlePanel.b34-arena :is(.game-card,.unit,.revealed-chip) {
+  touch-action:none; -webkit-touch-callout:none;
+}
+@media (min-width:821px) {
+  #battlePanel.b34-arena #mobileCardInspect:not(.hidden) {
+    display:grid!important;place-items:center;position:fixed;inset:0;z-index:500;
+    background:#050b19ed;pointer-events:auto;
+    padding-top:var(--hybrid-battle-top,0px);
+  }
+  #mobileCardInspect .mobile-card-inspect-card.sigian-full-mode:has(.b34-view-switch) {
+    position:relative;width:var(--b34-fixed-width)!important;overflow:visible!important;
+  }
+  #mobileCardInspect .mobile-card-inspect-close {
+    position:fixed;top:calc(var(--hybrid-battle-top,0px) + 10px + env(safe-area-inset-top))!important;
+    right:14px!important;z-index:501;min-width:44px;min-height:44px;
+  }
+  #mobileCardInspect .b34-view-switch {pointer-events:auto}
+  #mobileDragGhost:not(.hidden) {
+    display:block;position:fixed;z-index:210;width:112px;aspect-ratio:1;
+    overflow:hidden;border:2px solid #e6c46f;border-radius:8px;
+    transform:translate(-50%,-85%);pointer-events:none;
+  }
+  #mobileDragGhost :is(.art-media,.art-image) {width:100%;height:100%;object-fit:cover}
+}

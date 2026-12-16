@@ -161,7 +161,7 @@
     "forge-lab-designer.css": "705ce48386777d078477001f8925065b556d293992656fc447657adbade95461",
     "forge-lab-magic.css": "13af822d92f1867984c9e6567a95defaddb6bb21fb57c46b2b91cbb93421b6b9",
     "forge-ui-lab.css": "6fd52bc3838a2ead8237908fbd388e8f126a0b53dcfdff98e874fd8b281ddcc2",
-    "index.html": "3a9592c78019cf7a24810429b377ef583e0c2b2d0fab410ac4b9913a2ea7158c",
+    "index.html": "983e845feb2b68db4e2d74ab164fec903aa166adb91b6877403f74ab75903154",
     "preview/art-presentation.js": "f6cee422e60c9a4f2816ff01aeb39575ee2c5c80acaaee25eea7016b6b75eb1f",
     "preview/dev-matchups.js": "1b4c6e193b27dab74af3cb168cd90c7cc869b0db45c4b37cac7e4225e56361cd",
     "preview/formula-artwork.js": "944f70054ec91ac90b3b087dc10bf3387a5e1836f56cc5881c01114f999e1ed2",
@@ -241,7 +241,7 @@
     "src/i18n/index.js": "6ae2b78af5605bb532e9bf0d0fcbe619691ec1fd1053ee3a289d33c1a4e0a20e",
     "src/i18n/it.js": "9d590bc80266e958fd3a6842a0f9377d52533c1a11e210f2538a816a3b16b42c",
     "src/i18n/ui-labels.js": "8cac679d73a9d4e478cc652ad2961015b339a106a3614bdea2660ac0d97e0165",
-    "src/ui/app.js": "9ef8cf914e546a80016d2a674f712c6e4fe6a78818479871feef9643bb7461f5",
+    "src/ui/app.js": "f97edd3aaaaca33b2d248025dc4c03d27d1ecc415b522ee9b8eb55a4831b99f8",
     "src/ui/archive-browser.js": "4e3ec20bad33e6f4ccf2100f503461b90a38dbc54a54e362a767c416b294e13c",
     "src/ui/forge-lab-approved-design.js": "c96fa3c5ed6709bcc050300f01a9777ee259a7bb0d9033baf059cefc5a41fd9c",
     "src/ui/forge-lab-designer.js": "03ed85c2856ee1aeda15a3a44d3e939723e82e9c9318e86c20cc4e79c73522ad",
@@ -251,7 +251,7 @@
     "src/ui/navigation.js": "fcc950f927fa1737f267a718c3e56de93181117c5a9df783f3ff1cd2ccc3d17c",
     "src/ui/pause-menu.js": "f3b2284478fb2c6387516c6853b18cf89a94524302d08de9c0bff0e6950910fb",
     "src/ui/tournament-view.js": "edd1f55d2f4a668081a5f30e32d5123fc7aca1dd971fa21c3a0f5372e685a61e",
-    "styles.css": "80c91d94c49bf1a36010f6fec3bbcabfb6bba8d83b5e4a52b4d8936427ebc923"
+    "styles.css": "73aecefae868541561ad17e7b17aade060a5c05c56ed1e318e9c828c78c6d68b"
   },
   "artworkSourceCommit": "af17998f552b240059c16e07c20e36e6b8876737",
   "duelUiPatchCommit": "bb826f7d320d73a017079d1122a131dd9f3fb8d1",

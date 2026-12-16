@@ -4609,7 +4609,7 @@
     b34BindFullHover(cell, () => engine?.state?.[side]?.board?.[slot], side);
     cell.addEventListener("pointerdown", event => {
       // Preserve direct touch inspection even when no synthesized mouseenter/click follows.
-      if (isMobileDuelLayout() && event.button === 0 && pendingSwapChoices() === null) inspectUnit(event);
+      if ((isMobileDuelLayout() || event.pointerType !== "mouse") && event.button === 0 && pendingSwapChoices() === null) inspectUnit(event);
       if (busy || engine?.state?.phase === A.PHASES.PLAYER_TARGET || pendingSwapChoices() !== null) return;
       const currentUnit = engine?.state?.[side]?.board?.[slot];
       if (currentUnit) startMobileHoldPreview(event, currentUnit, side);
@@ -9178,8 +9178,60 @@
   const MOBILE_HOLD_PREVIEW_DELAY = 300;
   const MOBILE_DRAG_START_DISTANCE = 12;
 
+  // M2: layout follows available space, controls follow the current pointer.
+  const compactDuel = matchMedia("(max-width:820px), (any-pointer:coarse) and (orientation:portrait), (any-pointer:coarse) and (max-width:1023px), (any-pointer:coarse) and (max-height:699px)");
+  const landscapeDuel = matchMedia("(orientation:landscape)");
+  const phoneNotice = document.createElement("dialog");
+  phoneNotice.id = "duelPortraitNotice";
+  phoneNotice.setAttribute("aria-labelledby","duelPortraitTitle");
+  const phoneTitle = document.createElement("h2");
+  phoneTitle.id = "duelPortraitTitle";
+  phoneNotice.append(phoneTitle);
+  document.body.append(phoneNotice);
+  phoneNotice.addEventListener("cancel", e => e.preventDefault());
+
+  function phoneLandscape() {
+    if (!landscapeDuel.matches || $("#battlePanel").classList.contains("hidden")) return false;
+    // Explicit phone signals survive zoom and external mice. Use physical
+    // screen dimensions in CSS pixels instead of the split-view width.
+    const shortSide = Math.min(screen.width, screen.height);
+    return navigator.userAgentData?.mobile === true ||
+      /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 0 && shortSide > 0 && shortSide < 600);
+  }
+
+  function syncDuelOrientation() {
+    if (phoneLandscape()) {
+      if (!phoneNotice.open) {
+        phoneTitle.textContent = A.i18n?.getLanguage?.() === "en"
+          ? "Turn your phone upright to continue" : "Ruota il telefono in verticale per continuare";
+        phoneNotice.showModal();
+      }
+    } else if (phoneNotice.open) phoneNotice.close();
+  }
+  new MutationObserver(syncDuelOrientation).observe($("#battlePanel"), {
+    attributes:true, attributeFilter:["class"]
+  });
+  // Modal inertness also covers the DEV controls outside the arena.
+  for (const type of ["keydown","keyup","click","pointerdown","pointerup","wheel"]) {
+    window.addEventListener(type, event => {
+      if (!phoneNotice.open) return;
+      event.stopImmediatePropagation();
+      if (event.cancelable) event.preventDefault();
+    }, {capture:true, passive:false});
+  }
+  function resizeDuel() {
+    if (mobileHandGesture) clearMobileHandGesture(!mobileHandGesture.desktop && mobileHandGesture.previewing);
+    if (mobileHoldGesture) finishMobileHoldPreview(!mobileHoldGesture.desktop && mobileHoldGesture.previewing);
+    b34CancelDesktopGestures();
+    syncDuelOrientation();
+  }
+  landscapeDuel.addEventListener("change", resizeDuel);
+  window.addEventListener("pageshow", syncDuelOrientation);
+  syncDuelOrientation();
+
   function isMobileDuelLayout() {
-    return window.matchMedia?.("(max-width: 820px)").matches && !$("#battlePanel")?.classList.contains("hidden");
+    return compactDuel.matches && !$("#battlePanel")?.classList.contains("hidden");
   }
 
   function hideMobileCardInspect() {
@@ -9271,7 +9323,7 @@
     if (now - b34WheelAt > 250) { b34WheelAt = now;button.click(); }
   },{capture:true,passive:false});
   window.addEventListener("blur",b34CancelDesktopGestures);
-  window.addEventListener("resize",b34CancelDesktopGestures);
+  window.addEventListener("resize",resizeDuel);
 
   function showMobileCardInspect(card, side = "player") {
     const inspect = $("#mobileCardInspect");
@@ -9345,7 +9397,7 @@
 
   function startMobileHoldPreview(event, card, side = "player") {
     const desktop = !isMobileDuelLayout() && event.pointerType === "mouse";
-    if ((!isMobileDuelLayout() && !desktop) || event.button !== 0 || !card) return;
+    if (phoneLandscape() || $("#battlePanel").classList.contains("hidden") || event.button !== 0 || !card) return;
     if (desktop && !b34CanInspectFull()) return;
     if (event.pointerType === "touch" && event.isPrimary === false) return;
     if (mobileHoldGesture) clearMobileHoldPreview();
@@ -9412,7 +9464,7 @@
 
   function beginMobileHandDrag(gesture, card, x, y) {
     if (!gesture?.canDrag || gesture.dragging) return false;
-    if (gesture.desktop && (engine !== gesture.expectedEngine || busy || document.body.classList.contains("duel-paused")
+    if (phoneLandscape() || (engine !== gesture.expectedEngine || busy || document.body.classList.contains("duel-paused")
       || !engine?.getPlayability("player", card).ok)) return false;
     gesture.previewing = false;
     gesture.dragging = true;
@@ -9431,7 +9483,7 @@
 
   function startMobileHandGesture(event, card, playable) {
     const desktop = !isMobileDuelLayout() && event.pointerType === "mouse" && !$("#battlePanel")?.classList.contains("hidden");
-    if ((!isMobileDuelLayout() && !desktop) || event.button !== 0) return;
+    if (phoneLandscape() || $("#battlePanel").classList.contains("hidden") || event.button !== 0) return;
     if (desktop && (!engine || busy || document.body.classList.contains("duel-paused"))) return;
     if (event.pointerType === "touch" && event.isPrimary === false) return;
     // A fresh primary pointer always supersedes any stale gesture left by a
@@ -9518,7 +9570,7 @@
 
       if (desktop && (wasPreviewing || wasDragging || releaseDistance >= MOBILE_DRAG_START_DISTANCE)) b34SuppressPointerClick = true;
       clearMobileHandGesture(!desktop && wasPreviewing && !wasDragging);
-      if (!engine || (gesture.desktop ? engine !== gesture.expectedEngine || isMobileDuelLayout() : !isMobileDuelLayout())) return;
+      if (!engine || engine !== gesture.expectedEngine || phoneLandscape()) return;
 
       // A completed hold remains inspectable until explicitly dismissed on mobile.
       if (wasPreviewing && !wasDragging) return;
@@ -9529,7 +9581,7 @@
         renderInspectPanel();
         return;
       }
-      if (busy || !canDrag || (gesture.desktop && (!engine.getPlayability("player", card).ok || document.body.classList.contains("duel-paused")))) return;
+      if (busy || !canDrag || !engine.getPlayability("player", card).ok || document.body.classList.contains("duel-paused")) return;
       if (card.type === "creature") {
         if (!slotCell) return;
         const slot = Number(slotCell.dataset.slot);
@@ -9656,6 +9708,9 @@
       clone.addEventListener("contextmenu", event => { if (isMobileDuelLayout()) event.preventDefault(); });
       clone.addEventListener("dragstart", event => event.preventDefault());
       clone.addEventListener("click", event => {
+        // Space keyup can synthesize a second click on a focused card
+        // while the mouse is still holding FULL.
+        if (b34HeldViewSwitch() || phoneLandscape()) { event.preventDefault(); return; }
         if (event.detail > 0) { event.preventDefault(); if (!isMobileDuelLayout()) inspectHandCard(); return; }
         // Keep deliberate keyboard activation accessible; pointer play is drag-only.
         if (!playable) { inspectHandCard(); return; }
