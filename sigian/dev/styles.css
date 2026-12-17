@@ -4577,22 +4577,6 @@ body:has(#battlePanel:not(.hidden)) .shell { width: 100%; max-width: none; paddi
 }
 
 @media (min-width:821px) {
-  body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell .card-header {
-    z-index:5;
-    top:0;
-    left:0;
-  }
-  body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell .cost {
-    z-index:5;
-    top:1px;
-    left:1px;
-    width:32px;
-    height:32px;
-    border:0;
-    background:rgba(3,10,24,.9);
-    box-shadow:inset 0 0 8px #000;
-    font-size:1.05rem;
-  }
 }
 
 /* Final desktop header spacing and battlefield-label refinements. */
@@ -4660,30 +4644,6 @@ body:has(#battlePanel:not(.hidden)) .shell { width: 100%; max-width: none; paddi
   }
 }
 
-body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell {
-  border:0 !important;
-  border-radius:0;
-  outline:0;
-  overflow:visible !important;
-  background:transparent !important;
-  box-shadow:0 5px 10px rgba(0,0,0,.72) !important;
-}
-body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell::before {
-  content:"";
-  position:absolute;
-  z-index:6;
-  inset:-3px;
-  border:0;
-  border-radius:0;
-  background:url("assets/ui/remastered/chrome/spell-parchment.png") center/100% 100% no-repeat;
-  box-shadow:none;
-  pointer-events:none;
-}
-body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell .art {
-  margin:0 !important;
-  border:0;
-  clip-path:none;
-}
 /* Foreground ornament layers: live controls sit inside, never over, their frames. */
 @media (min-width:821px) {
   .classic-info-bar { grid-template-columns:230px minmax(0,1fr) 230px; }
@@ -4906,12 +4866,6 @@ body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-
   text-align:center;
   text-indent:0;
   font-variant-numeric:tabular-nums;
-}
-body[data-card-art-style="new"][data-spell-frame="parchment"] #playerHand .game-card.type-spell .cost {
-  border:0;
-  background:rgba(3,10,24,.92);
-  box-shadow:inset 0 0 8px #000;
-  font-size:clamp(.82rem,1.05vw,1.05rem);
 }
 
 /* School tabs update atomically: never flash a platform scrollbar during a swap. */
@@ -25863,30 +25817,6 @@ body :is(.classic-enemy-book,.enemy-revealed-modal-content) .revealed-chip:is(.t
   filter:none !important;
 }
 /* Keep the existing optional parchment presentation symmetric. */
-body[data-card-art-style="new"][data-spell-frame="parchment"] :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip).type-spell {
-  border:0 !important;
-  border-radius:0 !important;
-  outline:0 !important;
-  overflow:visible !important;
-  background:transparent !important;
-  box-shadow:0 5px 10px rgba(0,0,0,.72) !important;
-}
-body[data-card-art-style="new"][data-spell-frame="parchment"] :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip).type-spell::before {
-  content:"" !important;
-  display:block !important;
-  position:absolute;
-  z-index:6;
-  inset:-3px;
-  border:0;
-  border-radius:0;
-  background:url("assets/ui/remastered/chrome/spell-parchment.png") center/100% 100% no-repeat;
-  box-shadow:none;
-  pointer-events:none;
-}
-body[data-spell-frame="parchment"] :is(#playerHand.hand-showcase .game-card,.classic-enemy-book .revealed-chip,.enemy-revealed-modal-content .revealed-chip).type-spell:is(.selected,:focus-visible) {
-  outline:2px solid white !important;
-  outline-offset:1px !important;
-}
 /* The temporary mobile consultation modal uses the same square compact crop. */
 body .enemy-revealed-modal-content .revealed-chip:is(.type-creature,.type-spell) {
   aspect-ratio:1 !important;
@@ -26788,3 +26718,13 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 @media (hover:hover) and (pointer:fine) and (min-width:821px) {
  body #battlePanel.b34-arena:not(.hidden) :is(#playerHand,#enemyRevealedCards) :is(.game-card,.revealed-chip),body #battlePanel.b34-arena:not(.hidden) :is(#playerBoard,#enemyBoard) .unit {pointer-events:auto!important}
 }
+
+/* OPTIONS-01: shared settings template, context-specific shell only. */
+.sigian-settings-general,.sigian-settings-shared {grid-template-columns:minmax(0,1fr)!important;align-items:start}
+.sigian-settings-group {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;min-width:0;margin:0}
+.sigian-settings-group > h3 {grid-column:1/-1;margin:0;padding:4px 0 7px;font:700 1rem/1.2 Georgia,serif;letter-spacing:.045em;color:#e3c991;border-bottom:1px solid #bca16c66}
+.sigian-settings-group label {min-width:0;box-sizing:border-box}
+.sigian-settings-group output {float:right;font-variant-numeric:tabular-nums}
+.duel-pause-options-grid .sigian-settings-group {grid-template-columns:minmax(0,1fr);gap:8px}
+.duel-pause-options-grid .sigian-settings-group > h3 {font-size:.92rem}
+@media (max-width:760px) {.sigian-settings-group {grid-template-columns:minmax(0,1fr)}}

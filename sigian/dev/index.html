@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sigian">
   <title>SIGIAN — VERSIONE DEV / PLAYTEST</title>
-  <link rel="stylesheet" href="styles.css?v=b312-flow-polish-20261216">
+  <link rel="stylesheet" href="styles.css?v=options01-20261217">
   <link rel="stylesheet" href="forge-ui-lab.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-designer.css?v=hybrid20-740f00b9f8df">
   <link rel="stylesheet" href="forge-lab-magic.css?v=hybrid20-740f00b9f8df">
@@ -343,18 +343,7 @@
               </div>
               <div id="duelPauseOptionsView" class="duel-pause-view duel-pause-options hidden">
                 <header class="duel-pause-header"><span aria-hidden="true">⚙</span><h2 id="duelPauseOptionsTitle" data-i18n="options.title">Opzioni</h2><small data-i18n="pause.optionsSubtitle">Impostazioni del duello</small></header>
-                <div class="duel-pause-options-grid">
-                  <label><span data-i18n="options.animationSpeed">Velocità animazioni</span>
-                    <select id="duelOptionsAnimationSpeed"><option value="0.55" data-i18n="speed.fastest">No animazioni carte</option><option value="0.8" data-i18n="speed.fast">Molto veloce</option><option value="1.2" data-i18n="speed.normal">Veloce</option><option value="1.5" data-i18n="speed.slow">Standard</option><option value="2" data-i18n="speed.slower">Lenta</option></select>
-                  </label>
-                  <label class="duel-pause-check"><input id="duelOptionsSoundEnabled" type="checkbox"> <span data-i18n="options.soundEffects">Effetti sonori</span></label>
-                  <label class="duel-pause-check"><input id="duelOptionsBgmEnabled" type="checkbox"> <span data-i18n="options.music">Musica di sottofondo</span></label>
-                  <label class="duel-pause-check"><input id="duelOptionsParchmentSpells" type="checkbox"> <span data-i18n="options.parchmentSpells">Cornice pergamena per le magie</span></label>
-                  <label class="duel-pause-check"><input id="duelOptionsBoardCreatureNames" type="checkbox"> <span data-i18n="options.boardCreatureNames">Mostra nomi creature sul campo</span></label>
-                  <label><span><span data-i18n="options.musicVolume">Volume musica</span> <output id="duelOptionsBgmVolumeValue">12%</output></span>
-                    <input id="duelOptionsBgmVolume" type="range" min="0" max="100" value="12">
-                  </label>
-                </div>
+                <div class="duel-pause-options-grid sigian-settings-shared" data-settings-host="duel"></div>
                 <div class="duel-pause-options-actions">
                   <button id="backFromDuelOptionsBtn" type="button" data-i18n="pause.back">Indietro</button>
                   <button id="continueFromDuelOptionsBtn" type="button" class="duel-pause-primary" data-i18n="pause.continue">Continua</button>
@@ -969,25 +958,14 @@
       <section id="diagnosticsView" class="view">
         <section class="classic-menu-screen unified-menu-screen"><div class="unified-menu-stage"><section class="parchment-panel unified-menu-panel classic-menu-config options-page-shell">
           <div class="section-heading"><div><h2 data-i18n="options.title">Opzioni</h2><p data-i18n="options.intro">Le preferenze vengono salvate in questo browser e applicate anche ai prossimi duelli.</p></div></div>
-          <div class="options-grid classic-config-grid">
-            <label><span data-i18n="menu.playerName">Nome giocatore</span>
-              <input id="optionsPlayerNameInput" type="text" maxlength="24" autocomplete="nickname" value="Giocatore">
-            </label>
-            <label><span data-i18n="options.language">Lingua</span>
-              <select id="optionsLanguageSelect"><option value="it">Italiano</option><option value="en">English</option></select>
-            </label>
-            <label><span data-i18n="options.animationSpeed">Velocità animazioni</span>
-              <select id="optionsAnimationSpeed"><option value="0.55" data-i18n="speed.fastest">No animazioni carte</option><option value="0.8" data-i18n="speed.fast">Molto veloce</option><option value="1.2" data-i18n="speed.normal">Veloce</option><option value="1.5" data-i18n="speed.slow">Standard</option><option value="2" data-i18n="speed.slower">Lenta</option></select>
-            </label>
-            <select id="optionsCardArtStyle" class="hidden" aria-hidden="true"><option value="new">Nuovo</option></select>
-            <label class="options-check"><input id="optionsSoundEnabled" type="checkbox"> <span data-i18n="options.soundEffects">Effetti sonori</span></label>
-            <label class="options-check"><input id="optionsBgmEnabled" type="checkbox"> <span data-i18n="options.music">Musica di sottofondo</span></label>
-            <label class="options-check"><input id="optionsParchmentSpells" type="checkbox"> <span data-i18n="options.parchmentSpells">Cornice pergamena per le magie</span></label>
-            <label class="options-check"><input id="optionsBoardCreatureNames" type="checkbox"> <span data-i18n="options.boardCreatureNames">Mostra nomi creature sul campo</span></label>
-            <label><span data-i18n="options.musicVolume">Volume musica</span>
-              <input id="optionsBgmVolume" type="range" min="0" max="100" value="12">
-            </label>
+          <div class="options-grid classic-config-grid sigian-settings-general">
+            <section class="sigian-settings-group">
+              <h3 data-i18n="options.groupGeneral">Generali</h3>
+              <label><span data-i18n="menu.playerName">Nome giocatore</span><input id="optionsPlayerNameInput" type="text" maxlength="24" autocomplete="nickname" value="Giocatore"></label>
+              <label><span data-i18n="options.language">Lingua</span><select id="optionsLanguageSelect"><option value="it">Italiano</option><option value="en">English</option></select></label>
+            </section>
           </div>
+          <div class="options-grid classic-config-grid sigian-settings-shared" data-settings-host="general"></div>
           <p class="app-version-info">Sigian <span data-sigian-version>v0.61.68 · build dev</span></p>
           <div class="options-actions"><button id="resetPreferencesBtn" class="classic-stone-button ghost" data-i18n="options.resetPreferences">Ripristina preferenze</button><button id="resetProfileBtn" class="classic-stone-button ghost danger" data-i18n="options.resetProgress">Azzera progressi e tornei</button></div>
           <details class="advanced-diagnostics dev-only hidden">
@@ -1003,6 +981,20 @@
       </section>
     </main>
   </div>
+
+  <template id="sigianSharedSettingsTemplate">
+    <section class="sigian-settings-group" data-settings-group="game">
+      <h3 data-i18n="options.groupGame">Gioco e interfaccia</h3>
+      <label><span data-i18n="options.animationSpeed">Velocità animazioni</span><select data-setting="animationSpeed"><option value="0.55" data-i18n="speed.fastest">No animazioni carte</option><option value="0.8" data-i18n="speed.fast">Molto veloce</option><option value="1.2" data-i18n="speed.normal">Veloce</option><option value="1.5" data-i18n="speed.slow">Standard</option><option value="2" data-i18n="speed.slower">Lenta</option></select></label>
+      <label class="options-check duel-pause-check"><input data-setting="boardCreatureNames" type="checkbox"><span data-i18n="options.boardCreatureNames">Mostra nomi creature sul campo</span></label>
+    </section>
+    <section class="sigian-settings-group" data-settings-group="audio">
+      <h3 data-i18n="options.groupAudio">Audio</h3>
+      <label class="options-check duel-pause-check"><input data-setting="soundEnabled" type="checkbox"><span data-i18n="options.soundEffects">Effetti sonori</span></label>
+      <label class="options-check duel-pause-check"><input data-setting="bgmEnabled" type="checkbox"><span data-i18n="options.music">Musica di sottofondo</span></label>
+      <label><span><span data-i18n="options.musicVolume">Volume musica</span> <output data-setting-output="bgmVolume">12%</output></span><input data-setting="bgmVolume" type="range" min="0" max="100" step="1" value="12"></label>
+    </section>
+  </template>
 
   <template id="smallCardTemplate">
     <button class="game-card" type="button">
@@ -1048,8 +1040,8 @@
   <script src="src/core/rng.js?v=hybrid20-740f00b9f8df"></script>
   <script src="src/data/cards.js?v=hybrid20-740f00b9f8df"></script>
   <script src="src/data/original-cards.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/i18n/en.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/i18n/it.js?v=hybrid20-740f00b9f8df"></script>
+  <script src="src/i18n/en.js?v=options01-20261217"></script>
+  <script src="src/i18n/it.js?v=options01-20261217"></script>
   <script src="src/i18n/ui-labels.js?v=hybrid20-740f00b9f8df"></script>
   <script src="src/i18n/index.js?v=hybrid20-740f00b9f8df"></script>
   <script src="src/core/card-schema.js?v=hybrid20-740f00b9f8df"></script>
@@ -1118,6 +1110,6 @@
   <script src="preview/art-presentation.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/formula-artwork.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/dev-matchups.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/ui/app.js?v=b312-flow-polish-20261216"></script>
+  <script src="src/ui/app.js?v=options01-20261217"></script>
 </body>
 </html>

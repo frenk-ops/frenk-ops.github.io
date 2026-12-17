@@ -112,18 +112,11 @@
   };
   const isMobileLayout = Boolean(window.matchMedia && window.matchMedia("(max-width: 820px)").matches);
   const defaultBoardCreatureNames = !isMobileLayout;
-  if (isMobileLayout) {
-    try {
-      const migrationKey = "sigian.boardCreatureNamesMobileDefault.v1";
-      if (!localStorage.getItem(migrationKey)) {
-        localStorage.setItem("sigian.boardCreatureNames", "0");
-        localStorage.setItem(migrationKey, "1");
-      }
-    } catch {}
-  }
+  // Use the responsive default only when no explicit preference was saved.
   let animationSpeed = normalizeAnimationSpeed(preference("animationSpeed", "1.5"));
   let cardArtStyle = "new";
-  let parchmentSpellFrames = preference("parchmentSpellFrames", "0") === "1";
+  // OPTIONS-01: retire the incompatible legacy compact spell frame.
+  try { localStorage.removeItem("sigian.parchmentSpellFrames"); } catch (e) {}
   let soundEnabled = preference("soundEnabled", "1") !== "0";
   let boardCreatureNames = preference("boardCreatureNames", defaultBoardCreatureNames ? "1" : "0") !== "0";
   let busy = false;
@@ -11589,53 +11582,29 @@
       <h4>Stringhe trovate nei file testuali</h4><pre>${escapeHtml(textHits.map(hit => `${hit.file}\n  ${hit.samples.join("\n  ")}`).join("\n\n") || "Nessuna stringa rilevante")}</pre>`;
   });
 
-  $("#animationSpeed").addEventListener("change", event => {
-    animationSpeed = normalizeAnimationSpeed(event.target.value);
-    localStorage.setItem("sigian.animationSpeed", String(animationSpeed));
-    document.body.dataset.animationSpeed = animationSpeedMode(animationSpeed);
-    // keep menu selector in sync if present
-    try { const m = $("#animationSpeedMenu"); if (m && m.value !== String(event.target.value)) m.value = String(event.target.value); } catch (e) {}
-    const optionsSpeed = $("#optionsAnimationSpeed");
-    if (optionsSpeed && optionsSpeed.value !== String(event.target.value)) optionsSpeed.value = String(event.target.value);
-    const duelSpeed = $("#duelOptionsAnimationSpeed");
-    if (duelSpeed && duelSpeed.value !== String(event.target.value)) duelSpeed.value = String(event.target.value);
-  });
-  // Sync menu speed selector (footer) with main selector and set mobile default
-  const menuSpeed = $("#animationSpeedMenu");
-  if (menuSpeed) {
-    // when menu selector changes, update main selector and trigger change logic
-    menuSpeed.addEventListener("change", e => {
-      const v = e.target.value;
-      const main = $("#animationSpeed");
-      if (main && main.value !== v) main.value = v;
-      animationSpeed = normalizeAnimationSpeed(v);
-      localStorage.setItem("sigian.animationSpeed", String(animationSpeed));
-      document.body.dataset.animationSpeed = animationSpeedMode(animationSpeed);
+  // OPTIONS-01: all shared controls bind to the same setters and storage keys.
+  function syncSharedSetting(key,value) {
+    $$('[data-setting="'+key+'"]').forEach(node => {
+      if (node.type === "checkbox") node.checked = Boolean(value);
+      else node.value = String(value);
     });
+    $$('[data-setting-output="'+key+'"]').forEach(node => { node.textContent = String(value)+"%"; });
   }
-  // If on narrow screens, default to slow animations
-  try {
-    const isMobile = window.matchMedia && window.matchMedia('(max-width:760px)').matches;
-    const hasSavedAnimationSpeed = window.localStorage.getItem("sigian.animationSpeed") !== null;
-    if (isMobile && !hasSavedAnimationSpeed) {
-      const slowVal = '1.5';
-      const main = $("#animationSpeed");
-      const menu = $("#animationSpeedMenu");
-      if (main) main.value = slowVal;
-      if (menu) menu.value = slowVal;
-      animationSpeed = Number(slowVal);
-      document.body.dataset.animationSpeed = "slow";
-    }
-  } catch (e) {}
-
-  // Ensure selectors reflect the actual animationSpeed on startup
-  try {
-    const cur = String(animationSpeed);
-    if (menuSpeed && menuSpeed.value !== cur) menuSpeed.value = cur;
-    const mainSel = $("#animationSpeed");
-    if (mainSel && mainSel.value !== cur) mainSel.value = cur;
+  function persistSetting(key,value) {
+    try { localStorage.setItem("sigian."+key,String(value)); } catch (e) {}
+  }
+  function setAnimationSpeed(value,{persist=true}={}) {
+    animationSpeed = normalizeAnimationSpeed(value);
+    if (persist) persistSetting("animationSpeed",animationSpeed);
     document.body.dataset.animationSpeed = animationSpeedMode(animationSpeed);
-  } catch (e) {}
+    for (const id of ["#animationSpeed","#animationSpeedMenu"]) {
+      const node = $(id); if (node) node.value = String(animationSpeed);
+    }
+    syncSharedSetting("animationSpeed",animationSpeed);
+  }
+  $("#animationSpeed")?.addEventListener("change",event=>setAnimationSpeed(event.target.value));
+  $("#animationSpeedMenu")?.addEventListener("change",event=>setAnimationSpeed(event.target.value));
+  setAnimationSpeed(animationSpeed,{persist:false});
 
   // Central background-music manager. The saved preference is intentionally
   // separate from the browser's temporary autoplay permission.
@@ -11963,17 +11932,26 @@
     musicManager.sync();
   }
 
+  function setBgmVolume(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return;
+    const percent = Math.max(0,Math.min(100,Math.round(n)));
+    bgmVolume = percent/100;
+    persistSetting("bgmVolume",percent);
+    const slider = $("#bgmVolume");
+    if (slider) slider.value = String(percent);
+    musicManager.setVolume();
+    syncSharedSetting("bgmVolume",percent);
+  }
+
   function setBackgroundMusicEnabled(enabled) {
     bgmEnabled = Boolean(enabled);
     try {
       window.localStorage.setItem("sigian.bgmEnabled", bgmEnabled ? "1" : "0");
     } catch (e) {}
-    const battleToggle = document.querySelector("#bgmEnabled");
-    const optionsToggle = document.querySelector("#optionsBgmEnabled");
-    const duelToggle = document.querySelector("#duelOptionsBgmEnabled");
+    const battleToggle = $("#bgmEnabled");
     if (battleToggle) battleToggle.checked = bgmEnabled;
-    if (optionsToggle) optionsToggle.checked = bgmEnabled;
-    if (duelToggle) duelToggle.checked = bgmEnabled;
+    syncSharedSetting("bgmEnabled",bgmEnabled);
     if (bgmEnabled) {
       armMusicUnlock();
       musicManager.sync();
@@ -12036,16 +12014,7 @@
 
     if (bgmSlider) {
       bgmSlider.value = Math.round(bgmVolume * 100);
-      bgmSlider.addEventListener("input", e => {
-        const v = Number(e.target.value || 0);
-        bgmVolume = Math.max(0, Math.min(1, v / 100));
-        window.localStorage.setItem("sigian.bgmVolume", String(Math.round(bgmVolume * 100)));
-        musicManager.setVolume();
-        const duelVolume = $("#duelOptionsBgmVolume");
-        const duelValue = $("#duelOptionsBgmVolumeValue");
-        if (duelVolume && duelVolume.value !== String(Math.round(bgmVolume * 100))) duelVolume.value = String(Math.round(bgmVolume * 100));
-        if (duelValue) duelValue.textContent = Math.round(bgmVolume * 100) + "%";
-      });
+      bgmSlider.addEventListener("input",e=>setBgmVolume(e.target.value));
     }
 
     if (bgmCheckbox) {
@@ -12070,131 +12039,86 @@
     if (persist) {
       try { localStorage.setItem("sigian.boardCreatureNames", boardCreatureNames ? "1" : "0"); } catch (e) {}
     }
-    if ($("#optionsBoardCreatureNames")) $("#optionsBoardCreatureNames").checked = boardCreatureNames;
-    if ($("#duelOptionsBoardCreatureNames")) $("#duelOptionsBoardCreatureNames").checked = boardCreatureNames;
+    syncSharedSetting("boardCreatureNames",boardCreatureNames);
   }
 
+  function setSoundEnabled(value) {
+    soundEnabled = Boolean(value);
+    persistSetting("soundEnabled",soundEnabled ? "1" : "0");
+    const toggle = $("#soundEnabled");
+    if (toggle) toggle.checked = soundEnabled;
+    syncSharedSetting("soundEnabled",soundEnabled);
+    if (soundEnabled) ensureAudio();
+  }
+  const settingsSchema = Object.freeze({
+    animationSpeed:{read:()=>animationSpeed,write:setAnimationSpeed},
+    boardCreatureNames:{read:()=>boardCreatureNames,write:setBoardCreatureNames},
+    soundEnabled:{read:()=>soundEnabled,write:setSoundEnabled},
+    bgmEnabled:{read:()=>bgmEnabled,write:setBackgroundMusicEnabled},
+    bgmVolume:{read:()=>Math.round(bgmVolume*100),write:setBgmVolume}
+  });
+  function syncSharedSettings() {
+    Object.entries(settingsSchema).forEach(([key,entry])=>syncSharedSetting(key,entry.read()));
+  }
+  function writeSharedSetting(key,value) {
+    const entry = Object.hasOwn(settingsSchema,key) ? settingsSchema[key] : null;
+    if (!entry) return false;
+    entry.write(value);
+    return true;
+  }
+  function mountSharedSettings() {
+    const template = $("#sigianSharedSettingsTemplate");
+    if (!template) return;
+    $$("[data-settings-host]").forEach(host=>{
+      if (host.dataset.settingsMounted === "1") return;
+      host.appendChild(template.content.cloneNode(true));
+      host.dataset.settingsMounted = "1";
+      const apply = event=>{
+        const node = event.target;
+        const key = node?.dataset?.setting;
+        if (!key || (node.type === "range" ? event.type !== "input" : event.type !== "change")) return;
+        writeSharedSetting(key,node.type === "checkbox" ? node.checked : node.value);
+      };
+      host.addEventListener("change",apply);
+      host.addEventListener("input",apply);
+    });
+    A.i18n?.applyDocumentTranslations?.();
+    syncSharedSettings();
+  }
   function syncOptionsPage() {
     if ($("#optionsPlayerNameInput")) $("#optionsPlayerNameInput").value = selectedPlayerName();
     if ($("#optionsLanguageSelect")) $("#optionsLanguageSelect").value = A.i18n?.getLanguage?.() || "it";
-    if ($("#optionsAnimationSpeed")) $("#optionsAnimationSpeed").value = String(animationSpeed);
-    if ($("#optionsCardArtStyle")) $("#optionsCardArtStyle").value = cardArtStyle;
-    if ($("#optionsSoundEnabled")) $("#optionsSoundEnabled").checked = soundEnabled;
-    if ($("#optionsBgmEnabled")) $("#optionsBgmEnabled").checked = bgmEnabled;
-    if ($("#optionsParchmentSpells")) $("#optionsParchmentSpells").checked = parchmentSpellFrames;
-    if ($("#optionsBoardCreatureNames")) $("#optionsBoardCreatureNames").checked = boardCreatureNames;
-    if ($("#optionsBgmVolume")) $("#optionsBgmVolume").value = String(Math.round(bgmVolume * 100));
+    syncSharedSettings();
   }
-
-  function syncDuelPauseOptions() {
-    if ($("#duelOptionsAnimationSpeed")) $("#duelOptionsAnimationSpeed").value = String(animationSpeed);
-    if ($("#duelOptionsSoundEnabled")) $("#duelOptionsSoundEnabled").checked = soundEnabled;
-    if ($("#duelOptionsBgmEnabled")) $("#duelOptionsBgmEnabled").checked = bgmEnabled;
-    if ($("#duelOptionsParchmentSpells")) $("#duelOptionsParchmentSpells").checked = parchmentSpellFrames;
-    if ($("#duelOptionsBoardCreatureNames")) $("#duelOptionsBoardCreatureNames").checked = boardCreatureNames;
-    const volume = String(Math.round(bgmVolume * 100));
-    if ($("#duelOptionsBgmVolume")) $("#duelOptionsBgmVolume").value = volume;
-    if ($("#duelOptionsBgmVolumeValue")) $("#duelOptionsBgmVolumeValue").textContent = `${volume}%`;
+  function syncDuelPauseOptions() { syncSharedSettings(); }
+  function resetSharedSettings() {
+    writeSharedSetting("animationSpeed",1.5);
+    writeSharedSetting("soundEnabled",true);
+    writeSharedSetting("bgmEnabled",false);
+    writeSharedSetting("bgmVolume",12);
+    setBoardCreatureNames(defaultBoardCreatureNames,{persist:false});
+    try {
+      localStorage.removeItem("sigian.boardCreatureNames");
+      localStorage.removeItem("sigian.parchmentSpellFrames");
+    } catch (e) {}
   }
-
-  $("#optionsPlayerNameInput")?.addEventListener("change", event => savePlayerName(event.currentTarget));
-  $("#optionsLanguageSelect")?.addEventListener("change", event => {
-    A.i18n?.setLanguage(event.target.value);
-    if ($("#languageSelect")) $("#languageSelect").value = event.target.value;
+  A.SigianSettings = Object.freeze({
+    get:key=>Object.hasOwn(settingsSchema,key) ? settingsSchema[key].read() : undefined,
+    set:writeSharedSetting,
+    sync:syncSharedSettings
   });
-  $("#optionsAnimationSpeed")?.addEventListener("change", event => {
-    $("#animationSpeed").value = event.target.value;
-    $("#animationSpeed").dispatchEvent(new Event("change"));
-  });
-  $("#optionsCardArtStyle")?.addEventListener("change", event => {
-    $("#cardArtStyleSelect").value = event.target.value;
-    $("#cardArtStyleSelect").dispatchEvent(new Event("change"));
-  });
-  $("#optionsSoundEnabled")?.addEventListener("change", event => {
-    $("#soundEnabled").checked = event.target.checked;
-    $("#soundEnabled").dispatchEvent(new Event("change"));
-  });
-  $("#optionsBgmEnabled")?.addEventListener("change", event => {
-    const battleToggle = $("#bgmEnabled");
-    battleToggle.checked = event.target.checked;
-    battleToggle.dispatchEvent(new Event("change"));
-  });
-  function setParchmentSpellFrames(enabled) {
-    parchmentSpellFrames = Boolean(enabled);
-    localStorage.setItem("sigian.parchmentSpellFrames", parchmentSpellFrames ? "1" : "0");
-    document.body.dataset.spellFrame = parchmentSpellFrames ? "parchment" : "arcane";
-    if ($("#optionsParchmentSpells")) $("#optionsParchmentSpells").checked = parchmentSpellFrames;
-    if ($("#duelOptionsParchmentSpells")) $("#duelOptionsParchmentSpells").checked = parchmentSpellFrames;
-  }
-  $("#optionsParchmentSpells")?.addEventListener("change", event => setParchmentSpellFrames(event.target.checked));
-  $("#duelOptionsParchmentSpells")?.addEventListener("change", event => setParchmentSpellFrames(event.target.checked));
-  $("#optionsBoardCreatureNames")?.addEventListener("change", event => setBoardCreatureNames(event.target.checked));
-  $("#duelOptionsBoardCreatureNames")?.addEventListener("change", event => setBoardCreatureNames(event.target.checked));
-  $("#optionsBgmVolume")?.addEventListener("input", event => {
-    const battleVolume = $("#bgmVolume");
-    battleVolume.value = event.target.value;
-    battleVolume.dispatchEvent(new Event("input"));
-  });
-  $("#duelOptionsAnimationSpeed")?.addEventListener("change", event => {
-    const mainSpeed = $("#animationSpeed");
-    mainSpeed.value = event.target.value;
-    mainSpeed.dispatchEvent(new Event("change"));
-  });
-  $("#duelOptionsSoundEnabled")?.addEventListener("change", event => {
-    const soundToggle = $("#soundEnabled");
-    soundToggle.checked = event.target.checked;
-    soundToggle.dispatchEvent(new Event("change"));
-  });
-  $("#duelOptionsBgmEnabled")?.addEventListener("change", event => {
-    const musicToggle = $("#bgmEnabled");
-    musicToggle.checked = event.target.checked;
-    musicToggle.dispatchEvent(new Event("change"));
-  });
-  $("#duelOptionsBgmVolume")?.addEventListener("input", event => {
-    const musicVolume = $("#bgmVolume");
-    musicVolume.value = event.target.value;
-    musicVolume.dispatchEvent(new Event("input"));
-  });
-  $("#resetPreferencesBtn")?.addEventListener("click", () => {
-    localStorage.removeItem("sigian.animationSpeed");
-    localStorage.removeItem("sigian.cardArtStyle");
-    localStorage.removeItem("sigian.soundEnabled");
-    localStorage.removeItem("sigian.language");
-    localStorage.removeItem("sigian.bgmEnabled");
-    localStorage.removeItem("sigian.bgmVolume");
-    localStorage.removeItem("sigian.parchmentSpellFrames");
-    localStorage.removeItem("sigian.boardCreatureNames");
-    animationSpeed = 1.5;
-    cardArtStyle = "new";
-    soundEnabled = true;
-    bgmEnabled = false;
-    bgmVolume = 0.12;
-    parchmentSpellFrames = false;
-    $("#animationSpeed").value = "1.5";
-    $("#animationSpeed").dispatchEvent(new Event("change"));
-    $("#cardArtStyleSelect").value = "new";
-    $("#cardArtStyleSelect").dispatchEvent(new Event("change"));
-    $("#soundEnabled").checked = true;
-    $("#soundEnabled").dispatchEvent(new Event("change"));
-    $("#bgmEnabled").checked = false;
-    $("#bgmEnabled").dispatchEvent(new Event("change"));
-    $("#bgmVolume").value = "12";
-    $("#bgmVolume").dispatchEvent(new Event("input"));
-    setParchmentSpellFrames(false);
-    setBoardCreatureNames(defaultBoardCreatureNames, { persist: false });
+  mountSharedSettings();
+  $("#optionsPlayerNameInput")?.addEventListener("change",event=>savePlayerName(event.currentTarget));
+  $("#optionsLanguageSelect")?.addEventListener("change",event=>A.i18n?.setLanguage(event.target.value));
+  $("#resetPreferencesBtn")?.addEventListener("click",()=>{
+    resetSharedSettings();
     A.i18n?.setLanguage("it");
     syncOptionsPage();
   });
   syncOptionsPage();
 
   $("#collectionSearch")?.addEventListener("input", event => { collectionState.search = event.target.value; renderCollectionPanels(); const other = $("#collectionPageSearch"); if (other && other.value !== event.target.value) other.value = event.target.value; });
-  $("#soundEnabled").addEventListener("change", event => {
-    soundEnabled = event.target.checked;
-    localStorage.setItem("sigian.soundEnabled", soundEnabled ? "1" : "0");
-    if ($("#optionsSoundEnabled")) $("#optionsSoundEnabled").checked = soundEnabled;
-    if ($("#duelOptionsSoundEnabled")) $("#duelOptionsSoundEnabled").checked = soundEnabled;
-    if (soundEnabled) ensureAudio();
-  });
+  $("#soundEnabled")?.addEventListener("change",event=>setSoundEnabled(event.target.checked));
   $("#languageSelect")?.addEventListener("change", event => A.i18n?.setLanguage(event.target.value));
   async function proposeRemoteDuel(mode) {
     if (!remoteRoomClient || remoteRoomClient.side !== "player") return;
@@ -12519,7 +12443,6 @@
   $("#cardArtStyleSelect").addEventListener("change", event => {
     cardArtStyle = event.target.value === "new" ? "new" : "original";
     localStorage.setItem("sigian.cardArtStyle", cardArtStyle);
-    if ($("#optionsCardArtStyle")) $("#optionsCardArtStyle").value = cardArtStyle;
     document.body.dataset.cardArtStyle = cardArtStyle;
     renderCollectionPanels();
     if (engine && $("#gameView")?.classList.contains("active")) renderInspectPanel();
@@ -12529,7 +12452,7 @@
   $("#animationSpeed").value = String(animationSpeed);
   $("#soundEnabled").checked = soundEnabled;
   document.body.dataset.cardArtStyle = cardArtStyle;
-  document.body.dataset.spellFrame = parchmentSpellFrames ? "parchment" : "arcane";
+  document.body.dataset.spellFrame = "arcane";
   renderTalentChoices();
   populateEditor();
   renderTournament();
