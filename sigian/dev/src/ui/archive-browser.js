@@ -88,21 +88,21 @@
   }
 
   function schoolOptions(includeAll = true) {
-    const schools = A.SIGIAN_AFFINITY_SCHOOL_ORDER || A.SCHOOLS?.map(item => item.id) || [];
+    const schools = A.SigianSchoolUI.order;
     const options = includeAll ? [{ id:"all", label:t("archive.all") }] : [];
     schools.forEach(id => options.push({ id, label:schoolName(id) }));
     return options;
   }
 
   function compatibilitySchoolOptions(includeAll = true) {
-    const schools = A.SIGIAN_AFFINITY_SCHOOL_ORDER || A.SCHOOLS?.map(item => item.id) || [];
+    const schools = A.SigianSchoolUI.order;
     const options = includeAll ? [{ id:"all", label:t("archive.all") }] : [];
     schools.forEach(id => options.push({ id, label:compatibilitySchoolName(id) }));
     return options;
   }
 
   function schoolNavItems(includeAll = true) {
-    const schools = A.SIGIAN_AFFINITY_SCHOOL_ORDER || A.SCHOOLS?.map(item => item.id) || [];
+    const schools = A.SigianSchoolUI.order;
     const items = includeAll ? [{ id:"all", label:t("archive.all"), markup:escapeHtml(t("archive.all")) }] : [];
     schools.forEach(id => items.push({ id, label:schoolName(id), markup:schoolLabelMarkup(id) }));
     return items;
@@ -616,7 +616,7 @@
   function affinitySchoolsMarkup(affinity) {
     const schools = affinity?.schools || [];
     if (!schools.length) return `<span class="archive-affinity-school is-neutral">${escapeHtml(t("archive.neutral"))}</span>`;
-    return schools.map(id => `<span class="archive-affinity-school">${compatibilitySchoolLabelMarkup(id)}</span>`).join("");
+    return A.SigianSchoolUI.sort(schools).map(id => `<span class="archive-affinity-school">${compatibilitySchoolLabelMarkup(id)}</span>`).join("");
   }
 
   function componentIdentityTileMarkup(group, scope, selected) {
@@ -752,12 +752,12 @@
 
   function grimoireSchoolCounts(grimoire, formulas) {
     const canonical = A.getSigianGrimoireSchoolCounts?.(grimoire);
-    if (canonical && Object.keys(canonical).length) return Object.entries(canonical);
+    if (canonical && Object.keys(canonical).length) return A.SigianSchoolUI.sort(Object.entries(canonical), item=>item[0]);
     const counts = new Map();
     grimoireFormulaItems(grimoire, formulas).forEach(formula => {
       counts.set(formula.school, (counts.get(formula.school) || 0) + 1);
     });
-    return [...counts.entries()];
+    return A.SigianSchoolUI.sort([...counts.entries()], item=>item[0]);
   }
 
   function grimoireTileMarkup(grimoire, formulas, selected) {
@@ -1564,7 +1564,8 @@
   }
 
   function chronicleCategoryMarkup(category) {
-    const entries = A.listSigianChronicleEntries?.(category.id) || [];
+    const sourceEntries = A.listSigianChronicleEntries?.(category.id) || [];
+    const entries = category.id === "schools" ? A.SigianSchoolUI.sort(sourceEntries, entry=>entry.formativeSchoolId) : sourceEntries;
     return `
       <article class="chronicles-category-card sigian-ui-panel ${entries.length ? "has-entries" : "is-empty"}" data-chronicle-category="${escapeHtml(category.id)}">
         <div class="chronicles-category-heading">

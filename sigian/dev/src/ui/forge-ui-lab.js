@@ -393,7 +393,7 @@
   }
 
   function activeSchools() {
-    return A.listSigianContent?.({ kind:"school", status:"active" }) || [];
+    return A.SigianSchoolUI.sort(A.listSigianContent?.({ kind:"school", status:"active" }) || []);
   }
 
   function forgeSigilOptions(recipe) {

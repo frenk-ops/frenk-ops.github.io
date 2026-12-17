@@ -4,6 +4,8 @@
  */
 (function(A) {
   "use strict";
+  // Fixed presentation slots. Never derive UI order from engine iteration, selected school or power.
+  const activeSlots = Object.freeze(["fire","air","nature","water","death"]);
   const entries = [
     ["fire","Pyrax","pyrax","pyrax","#ffab69","Fuoco","Fire","della Trasformazione","Transformation"],
     ["water","Umiria","umiria","umiria","#7fd9f5","Acqua","Water","del Flusso","Flow"],
@@ -23,6 +25,10 @@
   byAlias.set("earth",byAlias.get("nature"));
   const get=id=>byAlias.get(String(id??"").trim().toLowerCase())||null;
   const name=id=>get(id)?.name??String(id??"");
+  const order=Object.freeze(activeSlots.map(id=>get(id).id));
+  const rank=id=>{const i=order.indexOf(get(id)?.id);return i<0?Number.MAX_SAFE_INTEGER:i;};
+  const sort=(items,key=value=>typeof value==="string"?value:value?.id)=>[...items].sort((a,b)=>rank(key(a))-rank(key(b)));
+  const list=Object.freeze(order.map(id=>get(id)));
   const language=lang=>lang==="en"?"en":"it";
   const element=(id,lang)=>get(id)?.element[language(lang)]??String(id??"");
   const resonance=(id,lang)=>get(id)?.resonance[language(lang)]??String(id??"");
@@ -41,7 +47,7 @@
     if(title&&get(title[1])) return name(title[1]);
     return undefined;
   }
-  A.SigianSchoolUI=Object.freeze({list:Object.freeze(entries),get,name,element,resonance,tradition,emblem,iconMarkup,translation});
+  A.SigianSchoolUI=Object.freeze({list,order,activeSlots,rank,sort,get,name,element,resonance,tradition,emblem,iconMarkup,translation});
   // Compatibility adapter for UI callers of the old elemental glyph helper.
   A.schoolIconMarkup=iconMarkup;
   if(typeof document!=="undefined"&&document.documentElement?.style) {

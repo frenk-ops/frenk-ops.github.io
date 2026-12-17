@@ -916,7 +916,7 @@
       || document.querySelector("[data-sigian-version]")?.textContent
       || ""
     ).trim();
-    const schoolChoices = A.SCHOOLS.map(item => {
+    const schoolChoices = A.SigianSchoolUI.list.map(item => {
       const lore = academySchoolLore(item.id);
       const selected = academy.formativeSchoolId === item.id;
       const disabled = !academy.schoolChangeAllowed || selected;
@@ -3374,12 +3374,7 @@
   }
 
   function orderedSpecializationOptions(source = []) {
-    const schoolOrder = A.SCHOOL_ORDER || (A.SCHOOLS || []).map(item => item.id);
-    const order = new Map(schoolOrder.map((schoolId, index) => [schoolId, index]));
-    return [...source].sort((left, right) =>
-      (order.get(String(left?.talent || left?.school || "")) ?? Number.MAX_SAFE_INTEGER)
-      - (order.get(String(right?.talent || right?.school || "")) ?? Number.MAX_SAFE_INTEGER)
-    );
+    return A.SigianSchoolUI.sort(source, item => item?.talent || item?.school);
   }
 
   function sigianSpecializationOptions() {
@@ -4855,7 +4850,7 @@
     const enemyRoot = $("#enemySchoolMenu");
     const updateSide = (root, side) => {
       if (!root) return;
-      A.SCHOOLS.forEach(item => {
+      A.SigianSchoolUI.list.forEach(item => {
         let button = root.querySelector(`[data-school-id="${item.id}"]`);
         if (!button) {
           button = document.createElement("button");
@@ -7541,7 +7536,7 @@
     } else if (section === "art") {
       body = forgeArtPickerMarkup(recipe);
     } else if (section === "school") {
-      body = `<div class="forge-school-grid forge-card-editor-schools">${(A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school => `
+      body = `<div class="forge-school-grid forge-card-editor-schools">${A.SigianSchoolUI.sort(A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school => `
         <button type="button" class="forge-school-button ${recipe.school === school.id ? "active" : ""}" data-forge-school="${escapeHtml(school.id)}" aria-pressed="${recipe.school === school.id}">
           ${schoolIconMarkup(school.id, "school-icon-svg forge-school-icon")}
           <span>${escapeHtml(schoolName(school.id))}</span>
@@ -7646,7 +7641,7 @@
       ? `<label class="forge-model-field">
           <span>${escapeHtml(t("forge.school"))}</span>
           <select data-forge-constraint-school>
-            ${(A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school =>
+            ${A.SigianSchoolUI.sort(A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school =>
               `<option value="${escapeHtml(school.id)}" ${current.school === school.id ? "selected" : ""}>${escapeHtml(schoolName(school.id))}</option>`
             ).join("")}
           </select>
@@ -7803,7 +7798,7 @@
     if (affinity.mode === "universal") return t("forge.affinityUniversal");
     const modeKey = `forge.affinity.${affinity.mode}`;
     const mode = t(modeKey) === modeKey ? affinity.mode : t(modeKey);
-    const schools = (affinity.schools || []).map(schoolName).join(" · ");
+    const schools = A.SigianSchoolUI.sort(affinity.schools || []).map(schoolName).join(" · ");
     return schools ? `${mode} · ${schools}` : mode;
   }
 
@@ -7816,13 +7811,13 @@
       return `<label class="forge-model-field"><span>${escapeHtml(label)}</span><select ${dataAttrs}>${options}</select></label>`;
     }
     if (schema === "school") {
-      const options = (A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school =>
+      const options = A.SigianSchoolUI.sort(A.listSigianContent?.({ kind:"school", status:"active" }) || []).map(school =>
         `<option value="${escapeHtml(school.id)}" ${String(value) === String(school.id) ? "selected" : ""}>${escapeHtml(schoolName(school.id))}</option>`
       ).join("");
       return `<label class="forge-model-field"><span>${escapeHtml(label)}</span><select ${dataAttrs}>${options}</select></label>`;
     }
     if (schema === "schools") {
-      const activeSchools = A.listSigianSchools?.({ status:"active" }) || [];
+      const activeSchools = A.SigianSchoolUI.sort(A.listSigianSchools?.({ status:"active" }) || []);
       const all = value === "all";
       const selected = all ? [] : (Array.isArray(value) ? value : []);
       const count = all ? "all" : String(Math.max(1, Math.min(3, selected.length || 1)));
@@ -9194,13 +9189,13 @@
   }
 
   function buildCollectionFilterButtons() {
-    const schoolFilters = [{ id: "all", label: t("cards.allFeminine") }, ...A.SCHOOLS.map(item => ({ id: item.id, label: schoolIconMarkup(item.id, "school-icon-svg school-filter-icon") }))];
+    const schoolFilters = [{ id: "all", label: t("cards.allFeminine") }, ...A.SigianSchoolUI.list.map(item => ({ id: item.id, label: schoolIconMarkup(item.id, "school-icon-svg school-filter-icon") }))];
     const typeFilters = [{ id: "all", label: t("cards.allMasculine") }, { id: "creature", label: t("ui.creature") }, { id: "spell", label: t("ui.spell") }];
     const levelFilters = [{ id: "all", label: t("cards.allMasculine") }, ...Array.from({ length: 13 }, (_, i) => ({ id: String(i + 1), label: String(i + 1) }))];
     renderFilterGroup("#collectionSchoolFilters", "school", schoolFilters);
     renderFilterGroup("#collectionTypeFilters", "type", typeFilters);
     renderFilterGroup("#collectionLevelFilters", "level", levelFilters);
-    renderFilterGroup("#collectionPageSchoolFilters", "school", [{ id: "all", label: t("cards.allFeminine") }, ...A.SCHOOLS.map(item => ({ id: item.id, label: `${schoolIconMarkup(item.id, "school-icon-svg school-filter-icon")} ${escapeHtml(schoolName(item.id))}` }))]);
+    renderFilterGroup("#collectionPageSchoolFilters", "school", [{ id: "all", label: t("cards.allFeminine") }, ...A.SigianSchoolUI.list.map(item => ({ id: item.id, label: `${schoolIconMarkup(item.id, "school-icon-svg school-filter-icon")} ${escapeHtml(schoolName(item.id))}` }))]);
     renderFilterGroup("#collectionPageTypeFilters", "type", typeFilters);
     renderFilterGroup("#collectionPageLevelFilters", "level", [{ id: "all", label: t("cards.allMasculine") }, ...Array.from({ length: 13 }, (_, i) => ({ id: String(i + 1), label: String(i + 1) }))]);
   }
@@ -11398,7 +11393,7 @@
           <div><small>${t("profile.cardsPlayed")}</small><strong>${Number(stats.cardsPlayed || 0)}</strong></div>
         </div>
         <div class="profile-school-stats">
-          ${A.SCHOOLS.map(item => `<span><b>${schoolIconMarkup(item.id, "school-icon-svg profile-school-icon")}</b><small>${schoolName(item.id)}</small><strong>${Number(stats.cardsBySchool?.[item.id] || 0)}</strong></span>`).join("")}
+          ${A.SigianSchoolUI.list.map(item => `<span><b>${schoolIconMarkup(item.id, "school-icon-svg profile-school-icon")}</b><small>${schoolName(item.id)}</small><strong>${Number(stats.cardsBySchool?.[item.id] || 0)}</strong></span>`).join("")}
         </div>
       </section>
         </div>
@@ -11483,7 +11478,7 @@
   function populateEditor() {
     const setId = $("#editorSetSelect").value;
     const cards = sessionSets[setId];
-    $("#editSchool").innerHTML = A.SCHOOLS.map(s => `<option value="${s.id}">${escapeHtml(schoolName(s.id))}</option>`).join("");
+    $("#editSchool").innerHTML = A.SigianSchoolUI.list.map(s => `<option value="${s.id}">${escapeHtml(schoolName(s.id))}</option>`).join("");
     $("#editorCardSelect").innerHTML = cards.map(card => `<option value="${card.id}">${escapeHtml(schoolName(card.school))} · Lv ${card.level} · ${escapeHtml(card.name)}</option>`).join("");
     loadEditorCard(cards[0]?.id);
   }
