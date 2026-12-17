@@ -17,12 +17,7 @@
     };
   }
 
-  function schoolName(id) {
-    const key = `schools.${id}`;
-    const translated = t(key);
-    if (translated !== key) return translated;
-    return A.SCHOOLS?.find(item => item.id === id)?.name || id || "";
-  }
+  function schoolName(id) { return A.SigianSchoolUI.name(id); }
 
   function schoolIconMarkup(id, className = "school-icon-svg archive-school-icon") {
     if (typeof A.schoolIconMarkup === "function") return A.schoolIconMarkup(id, className);
@@ -35,7 +30,7 @@
   }
 
   function compatibilitySchoolName(id) {
-    return A.SIGIAN_COMPONENT_SCHOOL_DISPLAY_NAMES?.[id] || schoolName(id);
+    return schoolName(id);
   }
 
   function compatibilitySchoolLabelMarkup(id) {

@@ -14,6 +14,8 @@
     return String(value).replace(/\{(\w+)\}/g, (_, key) => Object.hasOwn(vars || {}, key) ? vars[key] : `{${key}}`);
   }
   function t(key, vars, requestedLanguage = language) {
+    const schoolLabel = A.SigianSchoolUI?.translation(key, requestedLanguage);
+    if (schoolLabel !== undefined) return interpolate(schoolLabel, vars);
     const catalog = A.I18N_CATALOGS?.[requestedLanguage] || {};
     const fallback = A.I18N_CATALOGS?.en || {};
     const value = catalog[key] ?? fallback[key];

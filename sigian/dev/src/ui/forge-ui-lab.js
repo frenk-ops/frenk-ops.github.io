@@ -369,16 +369,7 @@
     return translated && translated !== key ? translated : fallback;
   }
 
-  function schoolLabel(id) {
-    return italianText("schools." + id, {
-      fire: "Fuoco",
-      water: "Acqua",
-      air: "Aria",
-      earth: "Terra",
-      nature: "Terra",
-      death: "Morte"
-    }[id] || String(id || ""));
-  }
+  function schoolLabel(id) { return A.SigianSchoolUI.name(id); }
 
   function schoolIconMarkup(id, className = "forge-lab-school-icon") {
     return A.sigianContentSchoolIconMarkup?.(id, className)

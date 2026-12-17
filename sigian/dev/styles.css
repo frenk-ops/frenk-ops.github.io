@@ -25339,7 +25339,7 @@ body.ui-classic .classic-topbar .classic-nav {
   background:rgba(4,12,27,.74);
   color:#edcb72;
 }
-.chronicles-entry-school-icon svg {
+.chronicles-entry-school-icon :is(svg,img.sigian-school-emblem) {
   width:28px;
   height:28px;
 }
@@ -26670,7 +26670,7 @@ body #battlePanel.b34-arena:not(.hidden) .b35-quick-status[data-state="waiting"]
 /* B3.10 — approved A emblems and shared school palette, duel HUD only.
    The five readable colors are the approved B37 detail-label values.
    Preserve the legacy FULL/UI Lab renderer and neutral type/state colors. */
-body:has(#battlePanel.b34-arena:not(.hidden)) {--b310-pyrax:#ffab69;--b310-umiria:#7fd9f5;--b310-vailis:#d1bafa;--b310-gaeron:#b9df88;--b310-nekiria:#91dfd7}
+:root {--b310-pyrax:var(--sigian-ui-school-fire);--b310-umiria:var(--sigian-ui-school-water);--b310-vailis:var(--sigian-ui-school-air);--b310-gaeron:var(--sigian-ui-school-nature);--b310-nekiria:var(--sigian-ui-school-death)}
 body #battlePanel.b34-arena:not(.hidden) {--school-fire:var(--b310-pyrax);--school-water:var(--b310-umiria);--school-air:var(--b310-vailis);--school-earth:var(--b310-gaeron);--school-nature:var(--b310-gaeron);--school-death:var(--b310-nekiria)}
 body #battlePanel.b34-arena:not(.hidden) .school-fire {--b310-school:var(--b310-pyrax)}
 body #battlePanel.b34-arena:not(.hidden) .school-water {--b310-school:var(--b310-umiria)}
@@ -26731,11 +26731,11 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 
 /* UI-DUEL-04 C — scoped FULL styles; UI Lab has no data-formula-style. */
 .sigian-full-card[data-formula-style] {container-type:inline-size;isolation:isolate;position:relative;--full-accent:#d7b777}
-.sigian-full-card[data-formula-style].school-fire {--full-accent:#ffab69}
-.sigian-full-card[data-formula-style].school-water {--full-accent:#7fd9f5}
-.sigian-full-card[data-formula-style].school-air {--full-accent:#d1bafa}
-.sigian-full-card[data-formula-style]:is(.school-nature,.school-earth) {--full-accent:#b9df88}
-.sigian-full-card[data-formula-style].school-death {--full-accent:#91dfd7}
+.sigian-full-card[data-formula-style].school-fire {--full-accent:var(--sigian-ui-school-fire)}
+.sigian-full-card[data-formula-style].school-water {--full-accent:var(--sigian-ui-school-water)}
+.sigian-full-card[data-formula-style].school-air {--full-accent:var(--sigian-ui-school-air)}
+.sigian-full-card[data-formula-style]:is(.school-nature,.school-earth) {--full-accent:var(--sigian-ui-school-nature)}
+.sigian-full-card[data-formula-style].school-death {--full-accent:var(--sigian-ui-school-death)}
 .sigian-full-card[data-formula-style] .sigian-full-school-icon {object-fit:contain}
 .sigian-full-card[data-formula-style] .full-school-label {display:block;font:600 9px/1.05 system-ui,sans-serif;letter-spacing:.08em;color:var(--full-accent);text-transform:uppercase}
 .sigian-full-card[data-formula-style] .sigian-full-type {line-height:1.05}
@@ -26782,3 +26782,6 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 :is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style="immersive"] .sigian-full-art {height:98%!important}
 :is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-stats {top:50%!important}
 :is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style] .sigian-full-sigil-area {grid-template-rows:auto!important;align-items:start!important}
+
+/* SCHOOL-UI-01: shared emblem sizing without changing Lab or FULL geometry. */
+img.sigian-school-emblem {object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}

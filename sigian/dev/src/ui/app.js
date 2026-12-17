@@ -849,9 +849,8 @@
     return A.SCHOOLS.find(item => item.id === id) || A.SCHOOLS[0];
   }
 
-  function schoolName(id) {
-    return t(`schools.${id}`);
-  }
+  function schoolName(id) { return A.SigianSchoolUI.name(id); }
+  function resonanceName(id) { return A.SigianSchoolUI.resonance(id,A.i18n?.getLanguage?.() || "it"); }
 
   function currentAcademyState() {
     if (typeof A.academyProgressionState === "function") {
@@ -4841,11 +4840,8 @@
 
   // B39: canonical player-facing names; no power/recipe/engine changes.
   function b39SchoolCaptions(id,en) {
-    const italian = {fire:"della Trasformazione",water:"del Flusso",air:"del Movimento",nature:"della Fermezza",earth:"della Fermezza",death:"del Passaggio"};
-    const english = {fire:"Transformation",water:"Flow",air:"Movement",nature:"Steadfastness",earth:"Steadfastness",death:"Passage"};
-    const tradition = {fire:"pyrax",water:"umiria",air:"vailis",nature:"gairon",earth:"gairon",death:"nekiria"}[id];
-    const name = (en ? english : italian)[id];
-    return name && tradition ? [t("chronicles.school."+tradition+".subtitle"),en ? name+" Resonance" : "Risonanza "+name] : ["",""];
+    const lang=en?"en":"it";
+    return [A.SigianSchoolUI.tradition(id,lang),A.SigianSchoolUI.resonance(id,lang)];
   }
 
   function renderSchoolButtons() {
@@ -4912,13 +4908,7 @@
     const handSchool = b34HandSide === "player" ? activeSchool : enemySchool;
     const en = A.i18n?.getLanguage?.() === "en";
     const heading = $("#b34SchoolHeading");
-    const schoolIdentity = ({fire:"pyrax",water:"umiria",air:"vailis",nature:"gaeron",earth:"gaeron",death:"nekiria"})[handSchool];
-    const schoolTitleKey = "chronicles.school." + schoolIdentity + ".title";
-    const schoolTitle = schoolIdentity && t(schoolTitleKey);
-    const schoolProperName = ({pyrax:"Pyrax",umiria:"Umiria",vailis:"Vailis",gaeron:"Gaeron",nekiria:"Nekiria"})[schoolIdentity];
-    heading.textContent = schoolIdentity
-      ? (schoolTitle && schoolTitle.toLowerCase() !== schoolTitleKey.toLowerCase() ? schoolTitle : schoolProperName)
-      : schoolName(handSchool);
+    heading.textContent = schoolName(handSchool);
     heading.className = "school-" + handSchool;
     heading.style.removeProperty("color");
     $("#b34HandOwner").textContent = b34HandSide === "player" ? (en ? "Your hand" : "La tua mano") : (en ? "Opponent's revealed cards" : "Carte rivelate dell’avversario");
@@ -5273,7 +5263,7 @@
     else if (vars.sourceName) localized.source = vars.sourceName;
     if (vars.targetCardId) localized.target = localizedCardNameById(vars.targetCardId, vars.targetName);
     else if (vars.targetName) localized.target = vars.targetName;
-    if (vars.schoolId) localized.school = schoolName(vars.schoolId);
+    if (vars.schoolId) { localized.school = schoolName(vars.schoolId); localized.resonance = resonanceName(vars.schoolId); }
     return localized;
   }
 
@@ -5633,7 +5623,7 @@
     if (side === A.SIGIAN_TARGET_SIDES?.SELF && kind === A.SIGIAN_TARGET_KINDS?.CREATURES) return t("sigian.modifier.alliedCreatures");
     if (side === A.SIGIAN_TARGET_SIDES?.SELF && kind === A.SIGIAN_TARGET_KINDS?.SOURCE) return t("sigian.modifier.thisCreature");
     if (kind === A.SIGIAN_TARGET_KINDS?.POWER) {
-      const base = `${t("sigian.modifier.power")} ${schoolName(params.school || "air")}`;
+      const base = resonanceName(params.school || "air");
       return side === A.SIGIAN_TARGET_SIDES?.ENEMY ? `${base} · ${t("sigian.modifier.enemyShort")}` : base;
     }
     if (kind === A.SIGIAN_TARGET_KINDS?.POWERS) {
@@ -5666,7 +5656,7 @@
       const offset = Number(params.offset || 0);
       const coefficient = numerator === denominator ? "" : `${sigianRatioLabel(numerator, denominator)} `;
       const offsetLabel = offset === 0 ? "" : ` ${offset > 0 ? "+" : "−"} ${Math.abs(offset)}`;
-      return `${coefficient}${t("sigian.modifier.power")} ${schoolName(school)}${offsetLabel}`;
+      return `${coefficient}${resonanceName(school)}${offsetLabel}`;
     }
     if (mode === A.SIGIAN_SCALE_MODES?.TARGET_ATTACK) return t("sigian.modifier.targetAttack");
     if (mode === A.SIGIAN_SCALE_MODES?.DAMAGE_DEALT) {
@@ -5682,7 +5672,7 @@
 
   function sigianConditionOperandLabel(value = {}) {
     if (value.kind === A.SIGIAN_TARGET_KINDS?.POWER) {
-      const base = `${t("sigian.modifier.power")} ${schoolName(value.school || "air")}`;
+      const base = resonanceName(value.school || "air");
       return value.side === A.SIGIAN_TARGET_SIDES?.ENEMY ? `${base} · ${t("sigian.modifier.enemyShort")}` : base;
     }
     if (Object.prototype.hasOwnProperty.call(value, "value")) return String(Number(value.value || 0));
@@ -5698,7 +5688,7 @@
 
   function sigianConfigLabel(params = {}, effect = "") {
     if (params.destination === "own-hero") return t("sigian.modifier.ownMage");
-    if (params.school) return `${t("sigian.modifier.power")} ${schoolName(params.school)}`;
+    if (params.school) return resonanceName(params.school);
     if (params.healTarget === A.SIGIAN_TARGET_SIDES?.SELF && params.healKind === A.SIGIAN_TARGET_KINDS?.HERO) {
       return t("sigian.modifier.healFromDamage");
     }
@@ -5942,7 +5932,7 @@
   }
 
   function sigianCanonicalPowerLabel(schoolId, side = "self") {
-    const base = `${t("sigian.modifier.power")} ${schoolName(schoolId)}`;
+    const base = resonanceName(schoolId);
     return side === "enemy" ? `${base} · ${t("sigian.modifier.enemyShort")}` : base;
   }
 
@@ -6077,7 +6067,7 @@
     if (sigil.sigilId === "total-assault") chips.push({ className:"target", text:t("sigian.scope.frontEnemies") });
     if (sigil.sigilId === "arcane-attack") {
       const schoolId = config.school || card.school;
-      chips.push({ className:`config school-${schoolId}`, text:t("sigian.modifier.attackEqualsPower", { school:schoolName(schoolId) }), school:schoolId });
+      chips.push({ className:`config school-${schoolId}`, text:t("sigian.modifier.attackEqualsPower", { resonance:resonanceName(schoolId) }), school:schoolId });
     }
     if (sigil.sigilId === "absorption") {
       const numerator = Number(config.numerator ?? 1);
@@ -6338,7 +6328,7 @@
       <span class="sigian-full-cost" aria-label="${escapeHtml(t("ui.cost"))} ${escapeHtml(cost)}">${escapeHtml(cost)}</span>
       <span class="sigian-full-type">${escapeHtml(card.type === "spell" ? t("ui.spell") : t("ui.creature"))}<small class="full-school-label">${escapeHtml(schoolName(card.school))}</small></span>
       <strong class="sigian-full-name">${escapeHtml(cardName(card))}</strong>
-      <span class="sigian-full-school" aria-label="${escapeHtml(schoolName(card.school))}">${b36SchoolEmblem(card.school) ? '<img class="school-icon-svg sigian-full-school-icon" alt="" src="'+escapeHtml(b36SchoolEmblem(card.school))+'">' : schoolIconMarkup(card.school, "school-icon-svg sigian-full-school-icon")}</span>`;
+      <span class="sigian-full-school" aria-label="${escapeHtml(schoolName(card.school))}">${schoolIconMarkup(card.school, "school-icon-svg sigian-full-school-icon")}</span>`;
     article.appendChild(top);
 
     if (editable) {
@@ -7117,7 +7107,7 @@
         <div class="forge-math-cost">
           <small>${escapeHtml(t("forge.math.calculatedCost"))}</small>
           <strong>${escapeHtml(math.minimumLevel)}</strong>
-          <span>${escapeHtml(t("forge.math.powerRequired", { cost:math.resourceCost, school:schoolName(recipe.school) }))}</span>
+          <span>${escapeHtml(t("forge.math.powerRequired", { cost:math.resourceCost, resonance:resonanceName(recipe.school) }))}</span>
         </div>
         <div class="forge-math-av">
           <small>${escapeHtml(t("forge.math.arcaneValue"))}</small>
@@ -8983,15 +8973,10 @@
   }
 
   // B35: presentation only; leave FULL, game rules and M2 gestures untouched.
-  function b35SchoolName(id) {
-    return ({fire:"Pyrax",water:"Umiria",air:"Vailis",nature:"Gaeron",earth:"Gaeron",death:"Nekiria"})[id] || schoolName(id);
-  }
+  function b35SchoolName(id) { return schoolName(id); }
 
   function b36ViewSwitchIcon() { return '<svg aria-hidden="true" viewBox="0 0 36 42" width="30" height="35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12Q18-3 33 12Q18 27 3 12Z"/><circle cx="18" cy="12" r="4.5"/><path d="M5 29H30l-5-5m5 5-5 5M31 38H6l5-5m-5 5 5 4"/></svg>'; }
-  function b36SchoolEmblem(id) {
-    const name = ({fire:"pyrax",water:"umiria",air:"vailis",nature:"gaeron",earth:"gaeron",death:"nekiria"})[id];
-    return name ? "assets/school-emblems/ui-icon-light/" + name + ".svg" : "";
-  }
+  function b36SchoolEmblem(id) { return A.SigianSchoolUI.emblem(id); }
 
   function b35QuickViewSync() {
     const host = $("#b34QuickInfo");
@@ -10497,7 +10482,7 @@
           duration: 1750,
           source: true,
           sourceCardId: group.sourceCardId,
-          label: `${amount > 0 ? "+" : "−"}${Math.abs(amount)} ${schoolName(school.id)}`
+          label: `${amount > 0 ? "+" : "−"}${Math.abs(amount)} ${resonanceName(school.id)}`
         })) shown += 1;
       });
 
@@ -11498,8 +11483,8 @@
   function populateEditor() {
     const setId = $("#editorSetSelect").value;
     const cards = sessionSets[setId];
-    $("#editSchool").innerHTML = A.SCHOOLS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join("");
-    $("#editorCardSelect").innerHTML = cards.map(card => `<option value="${card.id}">${school(card.school).name} · Lv ${card.level} · ${escapeHtml(card.name)}</option>`).join("");
+    $("#editSchool").innerHTML = A.SCHOOLS.map(s => `<option value="${s.id}">${escapeHtml(schoolName(s.id))}</option>`).join("");
+    $("#editorCardSelect").innerHTML = cards.map(card => `<option value="${card.id}">${escapeHtml(schoolName(card.school))} · Lv ${card.level} · ${escapeHtml(card.name)}</option>`).join("");
     loadEditorCard(cards[0]?.id);
   }
 
