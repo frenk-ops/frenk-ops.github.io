@@ -6415,12 +6415,21 @@
     } else if (inspectable) {
       markSigianFullInspectable(sigilArea.querySelector(".sigian-full-rules"), "rules", t("sigian.inspect.rulesTitle"));
     }
-    const rawLore = card.lore || card.flavorText || card.flavourText;
-    const lore = typeof rawLore === "string" ? rawLore : rawLore?.[A.i18n?.getLanguage?.() || "it"];
-    if (typeof lore === "string" && lore.trim()) {
+    const lang = A.i18n?.getLanguage?.() || "it";
+    const lore = A.SigianFormulaLore?.resolve(card,lang);
+    if (lore?.text) {
       const line = document.createElement("p");
       line.className = "sigian-full-lore";
-      line.textContent = lore.trim();
+      line.dataset.loreStatus = lore.status;
+      if (lore.status === "draft") {
+        const marker = document.createElement("small");
+        marker.className = "sigian-full-lore-status";
+        marker.textContent = lang === "en" ? "Draft lore" : "Lore · bozza";
+        line.appendChild(marker);
+      }
+      const copy = document.createElement("span");
+      copy.textContent = lore.text;
+      line.appendChild(copy);
       sigilArea.appendChild(line);
     }
     article.appendChild(sigilArea);

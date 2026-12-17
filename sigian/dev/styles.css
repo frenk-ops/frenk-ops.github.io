@@ -26785,3 +26785,83 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 
 /* SCHOOL-UI-01: shared emblem sizing without changing Lab or FULL geometry. */
 img.sigian-school-emblem {object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+
+/* FULL A2 — classic TCG. Keep the actual art, a centered effect panel and an independent lore footer.
+   Scoped to style A; B/C/D remain their previous candidates until separate redesign. */
+article.sigian-full-card[data-formula-style="classic"] {
+  grid-template-rows:14% 50% minmax(0,1fr)!important;
+  grid-template-areas:"top" "art" "sigils"!important;
+  border-color:color-mix(in srgb,var(--full-accent) 60%,#a87942)!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-top {
+  height:100%!important;min-height:0!important;
+  grid-template-columns:16% minmax(0,1fr) 16%!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  gap:2px 6px!important;padding:5px 9px 3px!important;
+  background:linear-gradient(180deg,#282725,#332a21 37%,#e0c995 38%,#e7d4a9)!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-type {
+  padding:2px 0!important;align-self:center;white-space:normal!important;
+  text-align:center;font-size:3.05cqw!important;letter-spacing:.055em!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .full-school-label {
+  display:inline!important;margin-inline-start:.35em;font:inherit!important;letter-spacing:inherit!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-name {
+  font:700 clamp(13px,5.1cqw,20px)/1.08 Georgia,serif!important;
+  align-self:center!important;white-space:normal!important;text-wrap:balance;
+  overflow-wrap:anywhere;padding:0!important;text-overflow:clip!important;
+}
+article.sigian-full-card[data-formula-style="classic"] :is(.sigian-full-cost,.sigian-full-school) {
+  width:15cqw!important;height:15cqw!important;max-width:52px;max-height:52px;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-cost {font-size:7.3cqw!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-school-icon {width:9cqw!important;height:9cqw!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-art {
+  height:100%!important;min-height:0!important;width:auto!important;max-width:calc(100% - 18px);
+  aspect-ratio:1;justify-self:center;align-self:center;box-sizing:border-box;
+  margin:0!important;border:1px solid #795b38!important;border-radius:4px!important;
+  background:#161b20!important;overflow:hidden!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-art .art-media {width:100%!important;height:100%!important;min-height:0!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-art img.art-image {width:100%!important;height:100%!important;object-fit:contain!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-stats {top:61.5%!important;left:12px!important;right:12px!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-stat {height:11cqw!important;min-width:18cqw!important;max-height:40px;padding:0 6px!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-stat b {font-size:5.7cqw!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-constraint-slot {top:61%!important;width:12cqw;height:12cqw}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-sigil-area {
+  display:grid!important;grid-template-rows:minmax(0,1fr)!important;gap:4px!important;
+  min-height:0!important;min-width:0!important;overflow:hidden!important;
+  padding:24px 12px 9px!important;align-items:stretch!important;justify-items:stretch!important;
+}
+article.sigian-full-card[data-formula-style="classic"].type-spell:not(:has(.sigian-full-constraint-slot)) .sigian-full-sigil-area {padding-top:8px!important}
+article.sigian-full-card[data-formula-style="classic"]:has(.sigian-full-lore) .sigian-full-sigil-area {grid-template-rows:minmax(0,1fr) auto!important}
+article.sigian-full-card[data-formula-style="classic"]:has(.sigian-full-view-switch) .sigian-full-sigil-area {padding-bottom:30px!important}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-rules {
+  box-sizing:border-box;width:100%!important;min-height:0!important;max-height:100%!important;
+  align-self:center!important;overflow:auto!important;overscroll-behavior:contain;
+  margin:0!important;padding:8px 6px!important;border:0!important;background:transparent!important;
+  text-align:center;text-wrap:pretty;color:#30241a!important;
+  font:600 clamp(12px,4.35cqw,16px)/1.35 Georgia,serif!important;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-sigil-list {
+  min-height:0!important;height:auto!important;overflow:auto!important;overscroll-behavior:contain;
+  align-content:start!important;scrollbar-width:thin;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-lore {
+  width:100%;max-height:70px;min-height:0;box-sizing:border-box;overflow:auto;
+  border-top:1px solid #a68d5a99;padding:5px 2px 0;margin:0;
+  color:#6b5032;text-align:center;font:italic clamp(10px,3.3cqw,12px)/1.22 Georgia,serif;
+}
+.sigian-full-card[data-formula-style] .sigian-full-lore-status {
+  display:block;margin-bottom:2px;color:inherit;opacity:.72;font:600 8px/1.1 system-ui,sans-serif;
+  text-transform:uppercase;letter-spacing:.07em;
+}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-view-switch {width:27px;height:27px;bottom:3px;right:4px;padding:3px}
+article.sigian-full-card[data-formula-style="classic"] .sigian-full-view-switch svg {width:18px;height:20px}
+/* Earlier duel selectors carry ID specificity. Retain their fixed-size overlay, not their legacy 38% art crop. */
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style="classic"][data-b34-view] {grid-template-rows:14% 50% minmax(0,1fr)!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style="classic"][data-b34-view] .sigian-full-stats {top:61.5%!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style="classic"][data-b34-view] .sigian-full-sigil-area {grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;overflow:hidden!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style="classic"][data-b34-view]:has(.sigian-full-lore) .sigian-full-sigil-area {grid-template-rows:minmax(0,1fr) auto!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style="classic"][data-b34-view] .sigian-full-rules {max-height:100%!important;overflow:auto!important;align-self:center!important}
