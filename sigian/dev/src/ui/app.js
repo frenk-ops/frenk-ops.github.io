@@ -115,6 +115,10 @@
   // Use the responsive default only when no explicit preference was saved.
   let animationSpeed = normalizeAnimationSpeed(preference("animationSpeed", "1.5"));
   let cardArtStyle = "new";
+  const normalizeFormulaStyle = value => ["classic","illustrated","arcane","immersive"].includes(value) ? value : "classic";
+  let formulaStyle = normalizeFormulaStyle(preference("formulaStyle","classic"));
+  const normalizeFormulaView = value => value === "composition" ? "composition" : "effect";
+  let formulaView = normalizeFormulaView(preference("formulaView","effect"));
   // OPTIONS-01: retire the incompatible legacy compact spell frame.
   try { localStorage.removeItem("sigian.parchmentSpellFrames"); } catch (e) {}
   let soundEnabled = preference("soundEnabled", "1") !== "0";
@@ -6325,14 +6329,16 @@
     if (inspectable) article.classList.add("is-inspectable");
     article.dataset.cardId = card.id;
     article.dataset.sigianFullSurface = options.surface || "generic";
+    article.dataset.formulaStyle = formulaStyle;
+    article.dataset.b34View = editable ? "composition" : formulaView;
 
     const top = document.createElement("header");
     top.className = "sigian-full-top";
     top.innerHTML = `
       <span class="sigian-full-cost" aria-label="${escapeHtml(t("ui.cost"))} ${escapeHtml(cost)}">${escapeHtml(cost)}</span>
-      <span class="sigian-full-type">${escapeHtml(card.type === "spell" ? t("ui.spell") : t("ui.creature"))}</span>
+      <span class="sigian-full-type">${escapeHtml(card.type === "spell" ? t("ui.spell") : t("ui.creature"))}<small class="full-school-label">${escapeHtml(schoolName(card.school))}</small></span>
       <strong class="sigian-full-name">${escapeHtml(cardName(card))}</strong>
-      <span class="sigian-full-school" aria-label="${escapeHtml(schoolName(card.school))}">${schoolIconMarkup(card.school, "school-icon-svg sigian-full-school-icon")}</span>`;
+      <span class="sigian-full-school" aria-label="${escapeHtml(schoolName(card.school))}">${b36SchoolEmblem(card.school) ? '<img class="school-icon-svg sigian-full-school-icon" alt="" src="'+escapeHtml(b36SchoolEmblem(card.school))+'">' : schoolIconMarkup(card.school, "school-icon-svg sigian-full-school-icon")}</span>`;
     article.appendChild(top);
 
     if (editable) {
@@ -6396,7 +6402,7 @@
       article.appendChild(stats);
     }
 
-    article.appendChild(buildSigianFullConstraintSlot(card, model, { editable, inspectable }));
+    if (model.constraint || editable) article.appendChild(buildSigianFullConstraintSlot(card, model, { editable, inspectable }));
 
     const sigilArea = document.createElement("section");
     sigilArea.className = `sigian-full-sigil-area ${card.type === "spell" ? "sigian-full-spell-sigil-area" : ""}`;
@@ -6424,7 +6430,36 @@
     } else if (inspectable) {
       markSigianFullInspectable(sigilArea.querySelector(".sigian-full-rules"), "rules", t("sigian.inspect.rulesTitle"));
     }
+    const rawLore = card.lore || card.flavorText || card.flavourText;
+    const lore = typeof rawLore === "string" ? rawLore : rawLore?.[A.i18n?.getLanguage?.() || "it"];
+    if (typeof lore === "string" && lore.trim()) {
+      const line = document.createElement("p");
+      line.className = "sigian-full-lore";
+      line.textContent = lore.trim();
+      sigilArea.appendChild(line);
+    }
     article.appendChild(sigilArea);
+    if (options.surface !== "game") {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "sigian-full-view-switch";
+      toggle.innerHTML = b36ViewSwitchIcon();
+      const sync = () => {
+        const composition = article.dataset.b34View === "composition";
+        const label = t(composition ? "options.formulaViewEffect" : "options.formulaViewComposition");
+        toggle.setAttribute("aria-label",label);
+        toggle.title = label;
+        toggle.setAttribute("aria-pressed",String(composition));
+      };
+      toggle.addEventListener("click", event => {
+        event.stopPropagation();
+        article.dataset.b34View = article.dataset.b34View === "effect" ? "composition" : "effect";
+        sync();
+      });
+      article.addEventListener("sigian:full-view-change",sync);
+      sync();
+      article.appendChild(toggle);
+    }
 
     if (inspectable) {
       const activateInspection = (event, target) => {
@@ -9414,7 +9449,8 @@
         button.title += " · " + button.dataset.b34HeldHint;
       }
     };
-    update("effect");
+    update(formulaView);
+    full.addEventListener("sigian:full-view-change",()=>update(full.dataset.b34View));
     button.addEventListener("click",event=>{
       event.stopPropagation();
       update(full.dataset.b34View === "effect" ? "composition" : "effect");
@@ -12050,7 +12086,24 @@
     syncSharedSetting("soundEnabled",soundEnabled);
     if (soundEnabled) ensureAudio();
   }
+  function setFormulaStyle(value) {
+    formulaStyle = normalizeFormulaStyle(value);
+    persistSetting("formulaStyle",formulaStyle);
+    $(".sigian-full-card[data-formula-style]").forEach(node => { node.dataset.formulaStyle = formulaStyle; });
+    syncSharedSetting("formulaStyle",formulaStyle);
+  }
+  function setFormulaView(value) {
+    formulaView = normalizeFormulaView(value);
+    persistSetting("formulaView",formulaView);
+    $(".sigian-full-card[data-formula-style]:not(.is-forge-editable)").forEach(node => {
+      node.dataset.b34View = formulaView;
+      node.dispatchEvent(new Event("sigian:full-view-change"));
+    });
+    syncSharedSetting("formulaView",formulaView);
+  }
   const settingsSchema = Object.freeze({
+    formulaStyle:{read:()=>formulaStyle,write:setFormulaStyle},
+    formulaView:{read:()=>formulaView,write:setFormulaView},
     animationSpeed:{read:()=>animationSpeed,write:setAnimationSpeed},
     boardCreatureNames:{read:()=>boardCreatureNames,write:setBoardCreatureNames},
     soundEnabled:{read:()=>soundEnabled,write:setSoundEnabled},
@@ -12092,6 +12145,8 @@
   }
   function syncDuelPauseOptions() { syncSharedSettings(); }
   function resetSharedSettings() {
+    writeSharedSetting("formulaStyle","classic");
+    writeSharedSetting("formulaView","effect");
     writeSharedSetting("animationSpeed",1.5);
     writeSharedSetting("soundEnabled",true);
     writeSharedSetting("bgmEnabled",false);

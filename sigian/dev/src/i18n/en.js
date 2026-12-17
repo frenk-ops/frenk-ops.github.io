@@ -325,6 +325,7 @@
     "achievement.turn-20-damage.title": "Arcane burst", "achievement.turn-20-damage.description": "Deal at least 20 damage to the opponent in one turn.",
     "achievement.speed-5-min.title": "Lightning victory", "achievement.speed-5-min.description": "Win a game in under 5 minutes.",
     "achievement.drain-100-life.title": "Soul eater", "achievement.drain-100-life.description": "Drain a total of 100 life from opponents.",
+    "options.formulaStyle":"Formula Style", "formulaStyle.classic":"Classic TCG", "formulaStyle.illustrated":"Illustrated TCG", "formulaStyle.arcane":"Arcane", "formulaStyle.immersive":"Immersive", "options.formulaView":"Formula View", "options.formulaViewEffect":"Effect", "options.formulaViewComposition":"Composition",
     "options.groupGeneral": "General", "options.groupGame": "Game and interface", "options.groupAudio": "Audio",
     "options.title": "Options", "options.intro": "Preferences are saved in this browser and applied to future duels.",
     "options.language": "Language", "options.animationSpeed": "Animation speed", "options.soundEffects": "Sound effects", "options.music": "Background music", "options.musicVolume": "Music volume", "options.boardCreatureNames": "Show creature names on battlefield",

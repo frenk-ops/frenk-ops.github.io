@@ -326,6 +326,7 @@
     "achievement.turn-20-damage.title": "Esplosione arcana", "achievement.turn-20-damage.description": "Infliggi almeno 20 danni all'avversario in un solo turno.",
     "achievement.speed-5-min.title": "Vittoria lampo", "achievement.speed-5-min.description": "Vinci una partita in meno di 5 minuti.",
     "achievement.drain-100-life.title": "Divoratore di anime", "achievement.drain-100-life.description": "Assorbi complessivamente 100 punti vita dagli avversari.",
+    "options.formulaStyle":"Stile Formula", "formulaStyle.classic":"TCG classica", "formulaStyle.illustrated":"TCG illustrata", "formulaStyle.arcane":"Arcana", "formulaStyle.immersive":"Immersiva", "options.formulaView":"Vista Formula", "options.formulaViewEffect":"Effetto", "options.formulaViewComposition":"Composizione",
     "options.groupGeneral": "Generali", "options.groupGame": "Gioco e interfaccia", "options.groupAudio": "Audio",
     "options.title": "Opzioni", "options.intro": "Le preferenze vengono salvate in questo browser e applicate anche ai prossimi duelli.",
     "options.language": "Lingua", "options.animationSpeed": "Velocità animazioni", "options.soundEffects": "Effetti sonori", "options.music": "Musica di sottofondo", "options.musicVolume": "Volume musica", "options.boardCreatureNames": "Mostra nomi creature sul campo",

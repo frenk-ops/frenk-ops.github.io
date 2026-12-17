@@ -26728,3 +26728,57 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 .duel-pause-options-grid .sigian-settings-group {grid-template-columns:minmax(0,1fr);gap:8px}
 .duel-pause-options-grid .sigian-settings-group > h3 {font-size:.92rem;color:#79502b;border-bottom-color:#bca16b}
 @media (max-width:760px) {.sigian-settings-group {grid-template-columns:minmax(0,1fr)}}
+
+/* UI-DUEL-04 C — scoped FULL styles; UI Lab has no data-formula-style. */
+.sigian-full-card[data-formula-style] {container-type:inline-size;isolation:isolate;position:relative;--full-accent:#d7b777}
+.sigian-full-card[data-formula-style].school-fire {--full-accent:#ffab69}
+.sigian-full-card[data-formula-style].school-water {--full-accent:#7fd9f5}
+.sigian-full-card[data-formula-style].school-air {--full-accent:#d1bafa}
+.sigian-full-card[data-formula-style]:is(.school-nature,.school-earth) {--full-accent:#b9df88}
+.sigian-full-card[data-formula-style].school-death {--full-accent:#91dfd7}
+.sigian-full-card[data-formula-style] .sigian-full-school-icon {object-fit:contain}
+.sigian-full-card[data-formula-style] .full-school-label {display:block;font:600 9px/1.05 system-ui,sans-serif;letter-spacing:.08em;color:var(--full-accent);text-transform:uppercase}
+.sigian-full-card[data-formula-style] .sigian-full-type {line-height:1.05}
+.sigian-full-card[data-formula-style] .sigian-full-sigil-area {min-height:0!important;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;align-content:start!important;grid-template-rows:auto!important}
+.sigian-full-card[data-formula-style] .sigian-full-rules {max-height:none!important;overflow:visible!important;align-self:start!important;margin-top:0!important}
+.sigian-full-card[data-formula-style] .sigian-sigil-list {height:auto!important;align-content:start!important}
+.sigian-full-card[data-formula-style] .sigian-full-lore {font:italic 3.2cqw/1.25 Georgia,serif;text-align:center;border-top:1px solid #a68d5a99;padding:5px 3px;margin:6px 0 0;color:#715536}
+.sigian-full-card[data-formula-style] .sigian-full-view-switch {position:absolute;z-index:10;bottom:5px;right:5px;width:34px;height:34px;min-width:0;min-height:0;padding:4px;display:grid;place-items:center;background:#202d3d;color:#eee0be;border:1px solid #a68e60;border-radius:50%;cursor:pointer}
+.sigian-full-card[data-formula-style] .sigian-full-view-switch svg {width:23px;height:25px}
+.sigian-full-card[data-formula-style]:has(.sigian-full-view-switch) .sigian-full-sigil-area {padding-bottom:42px!important}
+.sigian-full-card[data-formula-style] .sigian-full-view-switch[aria-pressed="true"] {background:#dfc89f;color:#242017}
+.sigian-full-card[data-formula-style] .sigian-full-view-switch:focus-visible {outline:2px solid #fff;outline-offset:2px}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) {grid-template-rows:14% 39% minmax(0,1fr)!important;grid-template-areas:"top" "art" "sigils"!important}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-top {height:100%!important;min-height:0!important;z-index:4}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-art {height:100%!important;min-height:0!important}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-name {font-size:4.7cqw!important;white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;line-height:1.08!important}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-stats {top:50%!important}
+.sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-constraint-slot {top:50%!important;width:12cqw;height:12cqw}
+.sigian-full-card[data-formula-style="illustrated"] {background:linear-gradient(165deg,#262d35,#d2b17e 57%,#d7c09a 80%)!important;border-color:var(--full-accent)!important}
+.sigian-full-card[data-formula-style="illustrated"] .sigian-full-art {position:absolute!important;inset:1.8% 2.4% auto!important;height:57%!important;margin:0!important;border:0!important;border-radius:9px!important;mask-image:linear-gradient(#000 0 70%,#000e 82%,transparent 100%)}
+.sigian-full-card[data-formula-style="illustrated"] .sigian-full-top {background:linear-gradient(180deg,#101820d9,#141c2288 65%,transparent)!important}
+.sigian-full-card[data-formula-style="illustrated"] :is(.sigian-full-name,.sigian-full-type) {color:#fff1d2!important;text-shadow:0 2px 4px #000,0 0 12px #000}
+.sigian-full-card[data-formula-style="illustrated"] .sigian-full-sigil-area {background:linear-gradient(#e9d8b6a8,#e7d2abdb)!important;z-index:3}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) {background:radial-gradient(ellipse at 50% 65%,#f1deb0,#c3a16b 85%)!important;border:3px double var(--full-accent)!important;border-radius:3% 3% 5% 5%!important;box-shadow:inset 0 0 0 4px #5c442b,inset 0 0 20px #593b1b99,0 12px 30px #0008!important}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-top {position:static!important;background:none!important;display:block!important;pointer-events:none}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-top>* {position:absolute!important;pointer-events:auto;z-index:5}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) :is(.sigian-full-cost,.sigian-full-school) {top:2%;width:17cqw!important;height:17cqw!important;border:3px double var(--full-accent)!important;box-shadow:0 0 0 2px #61482b,0 3px 9px #000a,inset 0 0 8px #000!important}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-cost {left:4%;font-size:7cqw!important}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-school {right:4%}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-type {top:3%;left:23%;right:23%;text-align:center;padding:5px 3px;border:1px solid var(--full-accent);background:#292520db;border-radius:3px;color:#f6e5bb!important;font-size:3.1cqw!important}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-name {top:39%;left:7%;right:7%;padding:7px 10px!important;min-height:0;background:linear-gradient(90deg,#7f5837,#eed6a1 14%,#f4dfb1 50%,#eed6a1 86%,#7f5837);border:1px solid #977144;border-radius:3px 10px;box-shadow:0 3px 7px #0007;color:#332318!important}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-art {position:absolute!important;inset:2% 2% auto!important;height:53%!important;margin:0!important;border:0!important;mask-image:linear-gradient(#000 0 72%,#000e 84%,transparent 100%)}
+.sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-sigil-area {background:linear-gradient(100deg,#d9bc87,#f2dfb6 50%,#ddc18d)!important;z-index:3}
+.sigian-full-card[data-formula-style="immersive"] {background:#101820!important}
+.sigian-full-card[data-formula-style="immersive"] .sigian-full-art {height:98%!important;mask-image:linear-gradient(#000 0 43%,#000b 57%,#0007 100%)}
+.sigian-full-card[data-formula-style="immersive"] .sigian-full-sigil-area {background:linear-gradient(#101820b8,#101820e8)!important;color:#f3e5c7!important}
+.sigian-full-card[data-formula-style="immersive"] :is(.sigian-full-rules,.sigian-sigil-name,.sigian-full-lore,.sigian-modifier-row) {color:#f3e5c7!important;background:transparent!important;text-shadow:0 1px 3px #000}
+.sigian-full-card[data-formula-style="immersive"] .sigian-full-name {background:linear-gradient(90deg,#111b22bb,#293743ef,#111b22bb);color:#fff1d1!important;border-color:var(--full-accent)}
+/* Keep the existing duel hold and overlay geometry; use the same style proportions there. */
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) {grid-template-rows:14% 39% minmax(0,1fr)!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-art {height:100%!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style="illustrated"] .sigian-full-art {height:57%!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card:is([data-formula-style="arcane"],[data-formula-style="immersive"]) .sigian-full-art {height:53%!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style="immersive"] .sigian-full-art {height:98%!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style]:not([data-formula-style="classic"]) .sigian-full-stats {top:50%!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-full-card[data-formula-style] .sigian-full-sigil-area {grid-template-rows:auto!important;align-items:start!important}
