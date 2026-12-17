@@ -26726,5 +26726,5 @@ body #battlePanel.b34-arena:not(.hidden) .classic-power-stack .school-status {ba
 .sigian-settings-group label {min-width:0;box-sizing:border-box}
 .sigian-settings-group output {float:right;font-variant-numeric:tabular-nums}
 .duel-pause-options-grid .sigian-settings-group {grid-template-columns:minmax(0,1fr);gap:8px}
-.duel-pause-options-grid .sigian-settings-group > h3 {font-size:.92rem}
+.duel-pause-options-grid .sigian-settings-group > h3 {font-size:.92rem;color:#79502b;border-bottom-color:#bca16b}
 @media (max-width:760px) {.sigian-settings-group {grid-template-columns:minmax(0,1fr)}}
