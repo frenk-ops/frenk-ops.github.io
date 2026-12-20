@@ -94,6 +94,41 @@
 :is(#duelCardZoom,#mobileCardInspect,body) article.sigian-full-card[data-b34-view][data-formula-style=arcane] .sigian-full-sigil-area :is(.sigian-sigil-name,.sigian-modifier-row){color:#3b2518!important;background:none!important}
 :is(#duelCardZoom,#mobileCardInspect,body) article.sigian-full-card[data-b34-view][data-formula-style=arcane] .sigian-full-sigil-area .sigian-sigil-entry{background:none!important}
 </style>
+<style id="hand-style-v1">
+/* Hand portraits share MINI's height budget. Let the lower edge fall outside the fan. */
+body #battlePanel.b34-arena #playerHand[data-hand-style]:not([data-hand-style="mini"]) {
+  clip-path:inset(-50% -12% 0);
+  --portrait-width:calc(var(--b34-card-size)*.86);
+}
+body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-card.hand-portrait {
+  display:block!important; flex:0 0 var(--portrait-width)!important;
+  width:var(--portrait-width)!important; min-width:var(--portrait-width)!important; max-width:var(--portrait-width)!important;
+  background:none!important; border:0!important; padding:0!important; box-shadow:none!important;
+  overflow:visible!important; border-radius:0!important; top:calc(var(--b34-card-size)*.08)!important;
+}
+body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.hand-portrait + button.hand-portrait {
+  margin-inline-start:min(calc(var(--portrait-width)*-.26),calc((100% - 28px - var(--portrait-width)*var(--b34-count))/var(--b34-steps)))!important;
+}
+body #battlePanel.b34-arena #playerHand .hand-portrait:is(.type-spell,.type-creature)::before,
+body #battlePanel.b34-arena #playerHand .hand-portrait:is(.type-spell,.type-creature)::after {display:none!important}
+body #battlePanel.b34-arena #playerHand button.hand-portrait > article.sigian-full-card[data-formula-style] {
+  position:absolute!important; inset:0 auto auto 0!important; margin:0!important; width:350px!important;
+  max-width:none!important; height:525px!important; min-height:0!important; max-height:none!important;
+  pointer-events:none!important; transform-origin:top left!important;
+  transform:scale(var(--face-scale,.25))!important; text-transform:none; letter-spacing:normal; text-align:left;
+}
+#playerHand .hand-portrait.unplayable > article {filter:grayscale(.85) brightness(.66)}
+#playerHand .hand-portrait[data-playable="true"] > article {filter:drop-shadow(0 0 5px #7edfff)}
+@media(hover:hover) and (pointer:fine) {
+  body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-card.hand-portrait:is(:hover,:focus-visible) {
+    transform:none!important;z-index:60!important;
+  }
+  body #battlePanel.b34-arena #playerHand button.hand-portrait:is(:hover,:focus-visible) > article.sigian-full-card[data-formula-style] {
+    top:calc(var(--b34-card-size)*-.41)!important;
+  }
+}
+body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-card.hand-portrait:is(.type-spell,.type-creature):not(:focus-visible) {outline:none!important;box-shadow:none!important;border:0!important}
+</style>
 </head>
 <body class="hybrid20-web-preview-profile" data-sigian-build-label="v0.61.68 · build dev">
   <div class="hybrid-web-dev-banner" role="status">SIGIAN — VERSIONE DEV / PLAYTEST · sessione effimera · nessun account o multiplayer</div>
@@ -1188,6 +1223,6 @@
   <script src="preview/formula-lore.js?v=full-classic-02-20261217"></script>
   <script src="preview/formula-artwork.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/dev-matchups.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/ui/app.js?v=full-classic-02-20261217"></script>
+  <script src="src/ui/app.js?v=hand-style-20261220"></script>
 </body>
 </html>
