@@ -116,6 +116,8 @@
   let animationSpeed = normalizeAnimationSpeed(preference("animationSpeed", "1.5"));
   let cardArtStyle = "new";
   const normalizeFormulaStyle = value => ["classic","illustrated","arcane","immersive"].includes(value) ? value : "classic";
+  const normalizeHandStyle = value => value === normalizeFormulaStyle(value) ? value : "mini";
+  let handStyle = normalizeHandStyle(preference("handStyle","mini"));
   let formulaStyle = normalizeFormulaStyle(preference("formulaStyle","classic"));
   const normalizeFormulaView = value => value === "composition" ? "composition" : "effect";
   let formulaView = normalizeFormulaView(preference("formulaView","effect"));
@@ -6303,7 +6305,7 @@
   }
 
   function buildSigianFullCard(card, side = null, options = {}) {
-    const model = sigianCardUiModel(card);
+    const model = sigianCardUiModel(card) || (options.surface === "hand" ? {sigils:[],constraint:null} : null);
     if (!model) return null;
     const editable = options.editable === true || Boolean(card?.__forgePreview);
     const inspectable = options.inspectable !== false && !editable;
@@ -6314,7 +6316,7 @@
     if (inspectable) article.classList.add("is-inspectable");
     article.dataset.cardId = card.id;
     article.dataset.sigianFullSurface = options.surface || "generic";
-    article.dataset.formulaStyle = formulaStyle;
+    article.dataset.formulaStyle = options.surface === "hand" ? handStyle : formulaStyle;
     article.dataset.b34View = editable ? "composition" : formulaView;
 
     const top = document.createElement("header");
@@ -6433,7 +6435,7 @@
       sigilArea.appendChild(line);
     }
     article.appendChild(sigilArea);
-    if (options.surface !== "game") {
+    if (options.surface !== "game" && options.surface !== "hand") {
       const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "sigian-full-view-switch";
@@ -9826,8 +9828,15 @@
     return {dim:false,reason:""};
   }
 
+  const handFaceSizer = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      target.style.setProperty("--face-scale",String(contentRect.width / 350));
+    }
+  });
   function renderHand() {
     const root = $("#playerHand");
+    if (b34HandSide !== "player") handFaceSizer.disconnect();
+    root.dataset.handStyle = handStyle;
     root.hidden = b34HandSide !== "player";
     if (root.hidden) {
       if (root.childNodes.length) root.replaceChildren();
@@ -9839,7 +9848,7 @@
     root.style.setProperty('--b34-count',Math.max(1,cards.length));
     root.style.setProperty('--b34-steps',Math.max(1,cards.length-1));
     const signature = JSON.stringify({
-      school: activeSchool,
+      school: activeSchool, handStyle, language:A.i18n?.getLanguage?.(),
       phase: engine.state.phase,
       pending: engine.state.pendingCardId,
       art: cardArtStyle,
@@ -9851,6 +9860,7 @@
     });
     if (engine === renderedHandEngine && signature === renderedHandSignature) return;
     clearMobileHandGesture();
+    handFaceSizer.disconnect();
     renderedHandEngine = engine;
     renderedHandSignature = signature;
     root.style.setProperty("--hand-steps", Math.max(1, cards.length - 1));
@@ -9879,16 +9889,25 @@
         clone.title = "";
       }
       clone.setAttribute("aria-label",cardName(card)+(visual.reason && !selected ? " — "+visual.reason : ""));
-      clone.querySelector(".cost").textContent = cost;
-      clone.querySelector(".school").innerHTML = `${schoolIconMarkup(card.school, "school-icon-svg card-school-svg")} ${escapeHtml(schoolName(card.school))}`;
-      const artNode = clone.querySelector(".art");
-      artNode.innerHTML = "";
-      artNode.appendChild(buildArtBlock(card, "hand"));
-      clone.querySelector(".name").textContent = cardName(card);
-      clone.querySelector(".text").textContent = cardText(card);
-      clone.querySelector(".keyword").textContent = visibleCardKeyword(card);
-      clone.querySelector(".stats").textContent = card.type === "spell" ? `${firstFiveDevelopment ? "DEV C"+cost : "Lv "+card.level}` : `Lv ${card.level} · ⚔ ${card.attack} · ♥ ${card.health}`;
-      decorateSigianHandCard(clone, card);
+      if (handStyle !== "mini") {
+        const face = buildSigianFullCard(card,"player",{surface:"hand",inspectable:false});
+        face.inert = true;
+        face.setAttribute("aria-hidden","true");
+        clone.classList.add("hand-portrait");
+        clone.replaceChildren(face);
+        handFaceSizer.observe(clone);
+      } else {
+        clone.querySelector(".cost").textContent = cost;
+        clone.querySelector(".school").innerHTML = `${schoolIconMarkup(card.school, "school-icon-svg card-school-svg")} ${escapeHtml(schoolName(card.school))}`;
+        const artNode = clone.querySelector(".art");
+        artNode.innerHTML = "";
+        artNode.appendChild(buildArtBlock(card, "hand"));
+        clone.querySelector(".name").textContent = cardName(card);
+        clone.querySelector(".text").textContent = cardText(card);
+        clone.querySelector(".keyword").textContent = visibleCardKeyword(card);
+        clone.querySelector(".stats").textContent = card.type === "spell" ? `${firstFiveDevelopment ? "DEV C"+cost : "Lv "+card.level}` : `Lv ${card.level} · ⚔ ${card.attack} · ♥ ${card.health}`;
+        decorateSigianHandCard(clone, card);
+      }
       const inspectHandCard = () => { inspectedCardId = card.id; inspectedCardSide = "player"; inspectedCardInstanceId = null; renderInspectPanel(); };
       clone.addEventListener("focus", inspectHandCard);
       b34BindFullHover(clone,card,"player");
@@ -12075,22 +12094,29 @@
     syncSharedSetting("soundEnabled",soundEnabled);
     if (soundEnabled) ensureAudio();
   }
+  function setHandStyle(value) {
+    handStyle = normalizeHandStyle(value);
+    persistSetting("handStyle",handStyle);
+    syncSharedSetting("handStyle",handStyle);
+    if (engine?.state?.player?.hand) renderHand();
+  }
   function setFormulaStyle(value) {
     formulaStyle = normalizeFormulaStyle(value);
     persistSetting("formulaStyle",formulaStyle);
-    $(".sigian-full-card[data-formula-style]").forEach(node => { node.dataset.formulaStyle = formulaStyle; });
+    $$('.sigian-full-card[data-formula-style]:not([data-sigian-full-surface="hand"])').forEach(node => { node.dataset.formulaStyle = formulaStyle; });
     syncSharedSetting("formulaStyle",formulaStyle);
   }
   function setFormulaView(value) {
     formulaView = normalizeFormulaView(value);
     persistSetting("formulaView",formulaView);
-    $(".sigian-full-card[data-formula-style]:not(.is-forge-editable)").forEach(node => {
+    $$(".sigian-full-card[data-formula-style]:not(.is-forge-editable)").forEach(node => {
       node.dataset.b34View = formulaView;
       node.dispatchEvent(new Event("sigian:full-view-change"));
     });
     syncSharedSetting("formulaView",formulaView);
   }
   const settingsSchema = Object.freeze({
+    handStyle:{read:()=>handStyle,write:setHandStyle},
     formulaStyle:{read:()=>formulaStyle,write:setFormulaStyle},
     formulaView:{read:()=>formulaView,write:setFormulaView},
     animationSpeed:{read:()=>animationSpeed,write:setAnimationSpeed},
@@ -12100,6 +12126,10 @@
     bgmVolume:{read:()=>Math.round(bgmVolume*100),write:setBgmVolume}
   });
   function syncSharedSettings() {
+    $$('[data-setting="handStyle"]').forEach(select=>{
+      select.closest("label").querySelector("span").textContent = A.i18n?.getLanguage?.() === "en" ? "Hand card style" : "Stile carte in mano";
+      select.querySelectorAll("[data-i18n]").forEach(option=>option.textContent=t(option.dataset.i18n));
+    });
     Object.entries(settingsSchema).forEach(([key,entry])=>syncSharedSetting(key,entry.read()));
   }
   function writeSharedSetting(key,value) {
@@ -12110,6 +12140,16 @@
   }
   function mountSharedSettings() {
     const template = $("#sigianSharedSettingsTemplate");
+    const styleControl = template?.content.querySelector('[data-setting="formulaStyle"]')?.closest("label");
+    if (styleControl && !template.content.querySelector('[data-setting="handStyle"]')) {
+      const row = styleControl.cloneNode(true);
+      const label = row.querySelector("span");
+      label.removeAttribute("data-i18n");
+      const select = row.querySelector("select");
+      select.dataset.setting = "handStyle";
+      select.prepend(new Option("MINI","mini"));
+      styleControl.after(row);
+    }
     if (!template) return;
     $$("[data-settings-host]").forEach(host=>{
       if (host.dataset.settingsMounted === "1") return;
@@ -12134,6 +12174,7 @@
   }
   function syncDuelPauseOptions() { syncSharedSettings(); }
   function resetSharedSettings() {
+    writeSharedSetting("handStyle","mini");
     writeSharedSetting("formulaStyle","classic");
     writeSharedSetting("formulaView","effect");
     writeSharedSetting("animationSpeed",1.5);
