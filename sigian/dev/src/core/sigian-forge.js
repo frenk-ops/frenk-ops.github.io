@@ -71,7 +71,7 @@
     return {
       slotId: `forge-${slotIndex + 1}-${sigilId}`,
       sigilId,
-      grade: 1,
+      grade: definition.gradeModel?.type === "binary" ? null : 1,
       affinity: A.normalizeSigianAffinity?.({ mode:"mono", schools:[school] }, school) || { mode:"mono", schools:[school] },
       config: defaultConfigForSigil(definition, school),
       modifiers

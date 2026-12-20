@@ -474,7 +474,7 @@
 
   for (const [id, name] of [["move-first-free-lane-v1","Movimento"], ["initiative-v1","Iniziativa"], ["collective-initiative-v1","Iniziativa Collettiva"], ["death-curse-v1","Maledizione"]]) {
     add({ id, name, baseSigilId:id, family:"combat", atomic:true,
-      calibrationPending:true, presetConfig:{ capabilityVersion:1 } });
+      calibrationPending:id !== "move-first-free-lane-v1", presetConfig:{ capabilityVersion:1 } });
   }
 
   activeSchools().forEach(school => add({
@@ -601,7 +601,7 @@
       displayName:template.atomic ? template.name : `${template.name} ${roman(grade)}`,
       baseSigilId:template.baseSigilId,
       family:template.family,
-      grade,
+      grade:template.id === "move-first-free-lane-v1" ? null : grade,
       atomic:Boolean(template.atomic),
       ...(template.calibrationPending ? { calibrationPending:true } : {}),
       affinitySupport:["mono","dual","triple","universal"],

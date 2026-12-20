@@ -297,7 +297,7 @@
 
   // Executable but not admitted to the collectible/Forge catalog until calibration.
   ["initiative-v1", "collective-initiative-v1", "move-first-free-lane-v1", "swap-creatures-v1", "death-curse-v1"].forEach(id => sigils.register({
-    id, version: 1, family: "combat", status: "reserved",
+    id, version: 1, family: "combat", status: id === "move-first-free-lane-v1" ? "active" : "reserved",
     gradeModel: { type: "binary" },
     modifierFamilies: [], modifierOptions: {},
     configSchema: { capabilityVersion: [1] }

@@ -813,8 +813,8 @@
     },
     "schemaVersion": 1
   },
-  "modelId": "50412cecb9fb281c84003a15b9bb6a683600edc78b400df0029ccfda372f05c5",
-  "sourceFingerprint": "abeb891b886fc28b32a39396ee0eaa53a3430afcabf289d1db976f38d34237b3",
+  "modelId": "9c20106014a5f314bc0de50b4c6221968227d2520cfd10674726e9eae91911cd",
+  "sourceFingerprint": "ecc6bbe3d18652c9e5da08672218a6b7f7e46ed5f7ce03b6fd828b2363bfdd78",
   "sourceManifest": [
     {
       "path": "src/core/constants.js",
@@ -842,7 +842,7 @@
     },
     {
       "path": "src/core/sigian-registry.js",
-      "sha256": "aa18b09e3a76691f104981bdf1baee417c67bcfa18dbbe3d790fb0be89a0723d"
+      "sha256": "cc035c2ec4a25a4e5c40da2c58a1e15b121d900d26b1809b905cdc04a7cb4f60"
     },
     {
       "path": "src/core/sigian-content-catalog.js",
@@ -854,7 +854,7 @@
     },
     {
       "path": "src/core/sigian-collectible-catalog.js",
-      "sha256": "0344cbea162ba9cff8dc2b782dcccf15ad243768afe77aa7f2d0e9193040ab5e"
+      "sha256": "f3360263fa5a24560835c685c2ebccd5242b3b646af0c486c7bcf042a8c8fdbf"
     },
     {
       "path": "src/core/sigian-recipe.js",
@@ -866,7 +866,7 @@
     },
     {
       "path": "src/core/sigian-forge.js",
-      "sha256": "3a179ee45c4e45ec5c146d09dbff44229c12b4d57ead1d6a7c326137722ec0ff"
+      "sha256": "f756f9fce8d902e4b55d2d62a7686256c2a7955a9c64bea88320fbaf690dccad"
     },
     {
       "path": "src/core/sigian-compiler.js",
@@ -942,7 +942,7 @@
     },
     {
       "path": "src/core/sigian-runtime.js",
-      "sha256": "fd7d8f190a2da651fff04f8462d2ee56abee118a3a1f83e5db6f5f8e0b7014c2"
+      "sha256": "6e88571539a2c4a3403f441ee5f2503e77187b0ead0c4b41b53b983dad298722"
     },
     {
       "path": "src/core/game-engine.js",
@@ -986,7 +986,7 @@
     },
     {
       "path": "src/core/sigian-forge-math.js",
-      "sha256": "6a6d96a11a38eaa3420291aa5f60968b28118e6124c7bfda4de95104b0b30ac0"
+      "sha256": "fe6cf7d46d3d06a175b2efe59e2016d521d7bea276a3a7c7541fd589a82bac51"
     },
     {
       "path": "src/core/sigian-forge-static-model.js",

@@ -126,8 +126,27 @@
   A.analyzeSigianForgeRecipe = function analyzeSigianForgeRecipe(recipe) {
     const core = buildCore();
     const sample = sampleForRecipe(recipe);
-    const breakdown = core.evaluator.evaluate(sample);
-    const minimum = core.evaluator.minimumLevel(sample);
+    const movement = recipe.sigils?.filter(sigil => sigil.sigilId === "move-first-free-lane-v1") || [];
+    let breakdown, minimum;
+    if (movement.length) {
+      // User-approved V02 valuation (2026-12-16), scoped to this composition.
+      if (recipe.school !== "air" || recipe.type !== "creature" || recipe.stats?.attack !== 3
+        || recipe.stats?.health !== 8 || recipe.sigils.length !== 1 || recipe.constraint
+        || !A.validateFormulaRecipe(recipe).valid) {
+        throw new Error("Movimento: calibrazione disponibile per la sola composizione V02 (Aria 3/8).");
+      }
+      const bodySample = sampleForRecipe({ ...recipe, sigils:[] });
+      const base = core.evaluator.evaluate(bodySample);
+      const value = 0.30;
+      breakdown = { ...base, total:base.total + value, sigilSubtotal:base.sigilSubtotal + value,
+        sigils:[...base.sigils, { slotId:movement[0].slotId, sigilId:movement[0].sigilId, value }],
+        movementCalibration:"USER-V02-2026-12-16" };
+      minimum = A.findMinimumLegalSigianLevel({ evaluateAtLevel:() => breakdown.total,
+        capForLevel:core.evaluator.capForLevel, technicalSearchLimit:256 });
+    } else {
+      breakdown = core.evaluator.evaluate(sample);
+      minimum = core.evaluator.minimumLevel(sample);
+    }
     const value = Math.max(0, finite(breakdown.total, 0));
     const caps = capWindow(core.evaluator, minimum.level, value);
 

@@ -72,15 +72,66 @@
     return Number.isFinite(best) ? best * 0.55 : 0;
   }
 
+  // Keep the seeded decision unless it loses during the acting side's own turn.
+  function avoidImmediateLoss(engine, side, chosen, alternatives) {
+    if (!A.isSigianGrimorio65Engine?.(engine)) return chosen;
+    const opponent = engine.getOpponentSide(side);
+    let fallback;
+    for (const move of [chosen, ...alternatives.filter(m => m !== chosen)]) {
+      const probe = engine.clone();
+      if (!probe.playMove(side, move).ok) continue;
+      resolveSimulation(probe, side);
+      if (probe.state.winner === opponent) continue;
+      if (move === chosen || probe.state.gameOver) return move;
+      fallback ??= move;
+      // Only after an immediate loss, check whether passing into the
+      // opponent's existing attacks would also lose without another card.
+      if (opponent === "enemy") probe.beginEnemyPlay();
+      if (!probe.playMove(opponent, { type: "pass" }).ok) continue;
+      resolveSimulation(probe, opponent);
+      if (probe.state.winner !== opponent) return move;
+    }
+    return fallback || chosen;
+  }
+
+  // Compare legal choices at the same horizon, including the first attack
+  // after summoning sickness. Future passes are projections, not AI replies.
+  function intermediateUtility(engine, side, move) {
+    const probe = engine.clone();
+    const opponent = engine.getOpponentSide(side);
+    for (const [step, actor] of [side, opponent, side].entries()) {
+      if (actor === "enemy" && probe.state.phase === A.PHASES.ENEMY_THINK) probe.beginEnemyPlay();
+      const action = step === 0 ? move : { type: "pass" };
+      if (!probe.playMove(actor, action).ok) return -Infinity;
+      resolveSimulation(probe, actor);
+      if (probe.state.gameOver) {
+        if (probe.state.winner === side) return Number.MAX_SAFE_INTEGER;
+        if (probe.state.winner === opponent) return Number.MIN_SAFE_INTEGER;
+        return 0;
+      }
+    }
+    return probe.evaluate(side);
+  }
+
+  function utility(engine, side, move, difficulty) {
+    return difficulty.id === "intermediate" && A.isSigianGrimorio65Engine?.(engine)
+      ? intermediateUtility(engine, side, move)
+      : cardUtility(engine, side, move);
+  }
+
   A.chooseAiMove = function chooseAiMove(engine, side, difficultyId, seedSuffix) {
     const difficulty = A.DIFFICULTIES[difficultyId] || A.DIFFICULTIES.intermediate;
     const rng = A.createRng(`${engine.state.seed}-${engine.state.round}-${side}-${seedSuffix || difficultyId}`);
     const moves = engine.legalMoves(side);
     if (!moves.length) return { type: "pass" };
-    if (difficulty.id === "novice") return rng.pick(moves);
+    if (difficulty.id === "novice") {
+      const chosen = rng.pick(moves);
+      const start = moves.indexOf(chosen);
+      return avoidImmediateLoss(engine, side, chosen, moves.slice(start).concat(moves.slice(0, start)));
+    }
 
     const ranked = moves.map(move => {
-      const immediate = cardUtility(engine, side, move);
+      const immediate = utility(engine, side, move, difficulty);
       let score = immediate;
       if (difficulty.searchDepth > 0) {
         const simulated = simulateMove(engine, side, move);
@@ -92,18 +143,23 @@
     }).sort((a, b) => b.score - a.score);
 
     const candidates = ranked.slice(0, Math.min(difficulty.candidateLimit, ranked.length));
+    if (difficulty.id === "intermediate" && A.isSigianGrimorio65Engine?.(engine)
+        && candidates[0].score === Number.MAX_SAFE_INTEGER) return candidates[0].move;
+    let index = 0;
     if (difficulty.errorRate > 0 && rng.next() < difficulty.errorRate && candidates.length > 1) {
-      const index = 1 + rng.int(candidates.length - 1);
-      return candidates[index].move;
+      index = 1 + rng.int(candidates.length - 1);
     }
-    return candidates[0].move;
+    const chosen = candidates[index].move;
+    return difficulty.id === "intermediate"
+      ? avoidImmediateLoss(engine, side, chosen, ranked.map(entry => entry.move))
+      : chosen;
   };
 
   A.scoreAiMoves = function scoreAiMoves(engine, side, difficultyId) {
     const difficulty = A.DIFFICULTIES[difficultyId] || A.DIFFICULTIES.intermediate;
     return engine.legalMoves(side).map(move => ({
       move,
-      score: cardUtility(engine, side, move)
+      score: utility(engine, side, move, difficulty)
     })).sort((a, b) => b.score - a.score).slice(0, difficulty.candidateLimit);
   };
 })(window.Arcane = window.Arcane || {});

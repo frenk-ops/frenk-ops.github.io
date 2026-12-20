@@ -703,7 +703,27 @@
     "slot": "V02",
     "name": "Antilope alata",
     "school": "air",
-    "type": "creature"
+    "type": "creature",
+    "recipe": {
+      "schemaVersion": 3,
+      "id": "sigian-starter-v02",
+      "school": "air",
+      "type": "creature",
+      "stats": { "attack": 3, "health": 8 },
+      "presentation": { "name": "Antilope alata", "text": "", "keyword": "", "art": "", "imageKey": null },
+      "sigils": [{
+        "slotId": "forge-move-first-free-lane-v1-g1",
+        "collectibleId": "move-first-free-lane-v1-g1",
+        "sigilId": "move-first-free-lane-v1",
+        "grade": null,
+        "intensity": null,
+        "affinity": { "mode": "mono", "schools": ["air"] },
+        "config": { "capabilityVersion": 1 },
+        "modifiers": []
+      }],
+      "constraint": null,
+      "metadata": {}
+    }
   },
   {
     "slot": "V03",

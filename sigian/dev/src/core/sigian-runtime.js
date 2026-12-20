@@ -86,7 +86,7 @@
   };
   A.isSigianHybridLegacyCard = (engine, card) => {
     const native = hybridCapabilities.get(experimentalEngines.get(engine))?.cards[card?.id];
-    if (native && canonicalJson(card) !== canonicalJson(native)) experimentalError("hybrid-legacy-card-mismatch");
+    if (native && !matchesExpectedCard(card, native)) experimentalError("hybrid-legacy-card-mismatch");
     return Boolean(native);
   };
   A.validateSigianGameplaySelection = function (profile, handle) {
@@ -273,6 +273,19 @@
     // Recompile on restore: dependency/compiler drift cannot silently reinterpret a save.
     if (compileExperimentalManifest(record.manifest).ref.contentKey !== record.ref.contentKey) experimentalError("incompatible-compiler-or-definitions");
   };
+  // Only private catalogue records are stable. Always read live cards again,
+  // including nested values. Preserve canonical equality for reordered keys.
+  const expectedCards = new WeakMap();
+  function matchesExpectedCard(card, record, compiled = false) {
+    let expected = expectedCards.get(record);
+    if (!expected) {
+      const value = compiled ? A.normalizeCard(A.materializeLegacyCardFromFormula(record.formula)) : record;
+      expected = { json: JSON.stringify(value), canonical: canonicalJson(value) };
+      expectedCards.set(record, expected);
+    }
+    return JSON.stringify(card) === expected.json || canonicalJson(card) === expected.canonical;
+  }
+
   A.validateSigianExperimentalEngine = function validateSigianExperimentalEngine(engine, handle) {
     const record = handle ? experimentalRecord(handle) : null;
     if (record && engine.rules.id !== A.ASTRAL_ORIGINAL_RULESET?.id) experimentalError("unsupported-ruleset");
@@ -282,7 +295,7 @@
         const hybrid = hybridCapabilities.get(handle), legacy = hybrid?.cards[card.id];
         if (legacy) {
           if (card.formulaInstanceId || card.formulaEvaluation || card.formulaRecipe || card.lifecycleState) experimentalError("production-metadata-forbidden");
-          if (card.school !== legacy.school || card.type !== legacy.type || (!mutableInstance && canonicalJson(card) !== canonicalJson(legacy))) experimentalError("hybrid-legacy-card-mismatch");
+          if (card.school !== legacy.school || card.type !== legacy.type || (!mutableInstance && !matchesExpectedCard(card, legacy))) experimentalError("hybrid-legacy-card-mismatch");
           return;
         }
         if (hybrid && !hybrid.selection.newIds.includes(card.id)) experimentalError("unauthorized-hybrid-definition");
@@ -291,7 +304,7 @@
         if (card.formulaInstanceId || card.formulaEvaluation || card.formulaRecipe || card.lifecycleState) experimentalError("production-metadata-forbidden");
         const formula = definition.formula;
         if (card.school !== formula.school || card.type !== formula.type) experimentalError("definition-identity-mismatch");
-        if (!mutableInstance && canonicalJson(card) !== canonicalJson(A.normalizeCard(A.materializeLegacyCardFromFormula(formula)))) {
+        if (!mutableInstance && !matchesExpectedCard(card, definition, true)) {
           experimentalError("definition-card-mismatch");
         }
       } else if (String(card.id || "").startsWith(experimentalPrefix)) experimentalError("context-required");
@@ -336,13 +349,13 @@
     A.validateSigianExperimentalEngine(engine, handle);
     const hybrid = hybridCapabilities.get(handle);
     if (hybrid?.cards[card?.id]) {
-      if (canonicalJson(card) !== canonicalJson(hybrid.cards[card.id])) experimentalError("hybrid-legacy-card-mismatch");
+      if (!matchesExpectedCard(card, hybrid.cards[card.id])) experimentalError("hybrid-legacy-card-mismatch");
       return null;
     }
     if (hybrid && !hybrid.selection.newIds.includes(card?.id)) experimentalError("unauthorized-hybrid-definition");
     const definition = record.byId[card?.id];
     if (!definition) experimentalError("unauthorized-definition");
-    if (canonicalJson(card) !== canonicalJson(A.normalizeCard(A.materializeLegacyCardFromFormula(definition.formula)))) {
+    if (!matchesExpectedCard(card, definition, true)) {
       experimentalError("definition-card-mismatch");
     }
     if (definition.formula.sigils.some(sigil => configOf(sigil).resolutionTrait || sigil.effect === A.SIGIAN_EFFECTS.DEATH_CURSE || sigil.trigger === "onSelfDeath" && sigil.effect !== A.SIGIAN_EFFECTS.RESURRECT) && !A.isSigianGrimorio65Engine(engine)) experimentalError("resolution-profile-required");
