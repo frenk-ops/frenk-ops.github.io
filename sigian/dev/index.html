@@ -129,6 +129,63 @@ body #battlePanel.b34-arena #playerHand button.hand-portrait > article.sigian-fu
 }
 body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-card.hand-portrait:is(.type-spell,.type-creature):not(:focus-visible) {outline:none!important;box-shadow:none!important;border:0!important}
 </style>
+<style id="hand-art-21">
+/* INFO.2 — reserve square space where the text column allows it. */
+@media(min-width:821px) and (not (any-pointer:coarse)),(min-width:1024px) and (min-height:700px) and (orientation:landscape){
+ body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo.duel-card-info:has(.art-open) {grid-template-columns:min(var(--art-edge,44%),56%) minmax(0,1fr)!important}
+ body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo.duel-card-info #inspectCardAbility {font-size:clamp(.76rem,2.4cqw,1.14rem)!important;line-height:1.28!important}
+ body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase[data-hand-style]:not([data-hand-style="mini"]) {clip-path:none!important;overflow:visible!important}
+ body #battlePanel.b34-arena:not(.hidden):has(#playerHand .hand-portrait){overflow:clip!important}
+}
+#battlePanel #b34QuickInfo #b34QuickArt .art-open {display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#101b29;cursor:zoom-in;pointer-events:auto}
+body #battlePanel #b34QuickInfo #b34QuickArt .art-image,body .duel-art-gallery .art-media .art-image {object-fit:contain!important;object-position:center!important;transform:none!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important}
+body #battlePanel #b34QuickInfo #b34QuickArt::after {opacity:.42;inset:0 0 0 90%!important}
+.duel-art-gallery {width:min(92vw,89dvh);height:min(92vw,89dvh);padding:0;border:0;background:transparent;overflow:visible;cursor:zoom-out}
+.duel-art-gallery::backdrop {background:#02060ef2}
+body .duel-art-gallery .art-media {display:block!important;position:relative;width:100%!important;height:100%!important;max-height:none!important;border:0;box-shadow:none;background:none}
+.duel-art-gallery button {position:absolute;right:0;top:-36px;font:26px/30px system-ui;color:white;border:0;background:none;cursor:pointer}
+:is(#b34QuickInfo,#duelCardZoom,#mobileCardInspect),:is(#b34QuickInfo,#duelCardZoom,#mobileCardInspect) * {scrollbar-width:none!important}
+:is(#b34QuickInfo,#duelCardZoom,#mobileCardInspect) *::-webkit-scrollbar {display:none}
+/* HAND.3 */
+#playerHand .hand-components {position:absolute;z-index:8;inset:62% 5% 13%;display:flex;align-items:center;justify-content:center;gap:3cqw;color:#ffdd91;pointer-events:none}
+#playerHand .hand-mark {display:flex;align-items:center;justify-content:center;gap:2cqw;min-width:0}
+#playerHand .hand-mark i {display:grid;place-items:center;width:13cqw;aspect-ratio:1;border-radius:50%;background:#10141cf2;border:1px solid #d5af6c;flex:none}
+#playerHand .hand-mark.bound i {transform:rotate(45deg);border-radius:8%;background:#421d34;width:10cqw}
+#playerHand .hand-mark.bound svg {transform:rotate(-45deg)}
+#playerHand .hand-mark svg {width:95%;height:95%}
+#playerHand .hand-mark b {display:none;font:bold 4.65cqw/1 Georgia;color:#ffedc5;text-shadow:0 1px 3px #000;white-space:normal}
+#playerHand [data-formula-style=classic] .hand-mark b,#playerHand [data-formula-style=arcane] .hand-mark b {color:#352112;text-shadow:none}
+#playerHand [data-formula-style=illustrated] .hand-components {top:63%}
+@media(hover:hover) and (pointer:fine){
+ body #battlePanel.b34-arena #playerHand button.hand-portrait:is(:hover,:focus-visible) > article.sigian-full-card[data-formula-style] {top:calc(var(--b34-card-size)*-.44)!important}
+ #playerHand button:is(:hover,:focus-visible) .hand-components {flex-direction:column;gap:1cqw}
+ #playerHand button:is(:hover,:focus-visible) .hand-mark b {display:block}
+ #playerHand button:is(:hover,:focus-visible) .hand-mark i {width:9cqw}
+ #playerHand button:is(:hover,:focus-visible) .hand-components:is([data-count="4"],[data-count="5"],[data-count="6"]) {display:grid;grid-template-columns:1fr 1fr}
+ #playerHand button:is(:hover,:focus-visible) .hand-components:is([data-count="4"],[data-count="5"],[data-count="6"]) b {font-size:3.3cqw}
+}
+/* Duel composition. Preserve inspection targets and Forge editing. */
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view=composition][data-formula-style] .sigian-full-sigil-area {display:flex!important;flex-direction:column!important;justify-content:safe center!important;gap:1cqw!important;overflow:auto!important;padding:0!important;align-items:stretch!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view=composition][data-formula-style] .sigian-sigil-list {display:flex!important;flex-direction:column;flex:none!important;gap:1.6cqw!important;height:auto!important;max-height:none!important;overflow:visible!important;width:100%!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view] .sigian-sigil-entry {display:grid!important;grid-template-columns:10cqw 1fr!important;gap:2cqw!important;align-items:center!important;padding:0!important;min-height:0!important;height:auto!important;margin:0!important;border:0!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view] .sigian-sigil-medallion {height:10cqw!important;width:10cqw!important;min-width:0!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view] .sigian-sigil-copy {display:block!important;text-align:left;overflow:visible!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view] .sigian-sigil-name {font:bold 4cqw/1.1 Georgia!important;white-space:normal!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view] :is(.sigian-modifier-row,.full-bound-detail) {display:block!important;font:3.35cqw/1.16 system-ui!important;white-space:normal!important;overflow:visible!important;min-height:0!important;margin:0!important}
+:is(#duelCardZoom,#mobileCardInspect) .sigian-modifier-row :is(img,svg) {width:1em!important;height:1em!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view=composition] .sigian-full-lore {font-size:2.9cqw!important;line-height:1.14!important;padding:1cqw 0!important;margin:0!important;flex:none!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style=illustrated][data-b34-view=composition] .sigian-full-type {top:48%!important}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-formula-style=illustrated][data-b34-view=composition] .sigian-full-sigil-area {inset:55% 8% 12%!important;color:#ffefca;text-shadow:0 1px 3px #000}
+:is(#duelCardZoom,#mobileCardInspect) article.sigian-full-card[data-b34-view=composition][data-formula-style=illustrated] .sigian-full-art:after {background:linear-gradient(#100d0bd9,transparent 23% 38%,#140d0bf2 59%,#140d0bfa)!important}
+@media(hover:hover) and (pointer:fine){
+ body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-card.hand-portrait:hover::before {content:""!important;display:block!important;position:absolute!important;inset:-44% 0 0!important;pointer-events:auto!important;background:none!important;border:none!important;box-shadow:none!important}
+}
+@media(min-width:821px) and (max-width:1450px) {
+ body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails > .detail-combat-stat small i {display:none!important}
+ body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo .duel-card-info-main {padding-block:3px!important;gap:3px!important}
+ body #battlePanel.b34-arena:not(.hidden) #b34QuickInfo #inspectCardDetails > span {padding-block:2px!important}
+}
+</style>
 </head>
 <body class="hybrid20-web-preview-profile" data-sigian-build-label="v0.61.68 · build dev">
   <div class="hybrid-web-dev-banner" role="status">SIGIAN — VERSIONE DEV / PLAYTEST · sessione effimera · nessun account o multiplayer</div>
@@ -1223,6 +1280,6 @@ body #battlePanel.b34-arena:not(.hidden) #playerHand.hand-showcase button.game-c
   <script src="preview/formula-lore.js?v=full-classic-02-20261217"></script>
   <script src="preview/formula-artwork.js?v=hybrid20-740f00b9f8df"></script>
   <script src="preview/dev-matchups.js?v=hybrid20-740f00b9f8df"></script>
-  <script src="src/ui/app.js?v=hand-style-20261220"></script>
+  <script src="src/ui/app.js?v=hand-art-20261221"></script>
 </body>
 </html>
