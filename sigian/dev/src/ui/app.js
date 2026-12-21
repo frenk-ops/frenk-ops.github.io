@@ -6434,7 +6434,47 @@
       line.appendChild(copy);
       sigilArea.appendChild(line);
     }
-    article.appendChild(sigilArea);
+    if (options.surface === "hand") {
+      // The button supplies the accessible name. Keep the compact face free of nested controls.
+      const rail = document.createElement("div");
+      rail.className = "hand-components";
+      const items = [...model.sigils, ...(model.constraint ? [model.constraint] : [])];
+      rail.dataset.count = items.length;
+      for (const item of items) {
+        const cell = document.createElement("span");
+        cell.className = item === model.constraint ? "hand-mark bound" : "hand-mark";
+        cell.innerHTML = '<i>' + (item.iconMarkup?.("hand-symbol") || "◇") + '</i><b>' + escapeHtml(item.name) + '</b>';
+        rail.append(cell);
+      }
+      article.querySelector(".sigian-full-constraint-slot")?.remove();
+      article.append(rail);
+    } else {
+      if (options.surface === "game" && !editable) {
+        const recipe = firstFiveDevelopment?.recipes[card.id];
+        const parts = recipe ? A.duelRecipeParts?.(recipe,lang) || [] : [];
+        sigilArea.querySelectorAll(".sigian-modifier-row").forEach((row,i)=>{
+          const tokens = parts.find(p=>!p.constraint && p.component?.slotId === recipe?.sigils?.[i]?.slotId)?.tokens;
+          const item = model.sigils[i];
+          if (tokens?.length) {
+            row.replaceChildren();
+            appendDuelText(row,tokens);
+          } else if (item.detail && item.detail !== item.name && !/undefined|[-_]v\d/.test(item.detail)) {
+            row.textContent = b34ReadableLegacyText(item.detail);
+          }
+        });
+        if (!model.sigils.length && !model.constraint) article.dataset.b34View = "effect";
+        if (model.constraint) {
+          const note = document.createElement("div");
+          note.className = "full-bound-detail";
+          note.textContent = "◇ " + model.constraint.name;
+          const tokens = parts.find(p=>p.constraint)?.tokens;
+          if (tokens?.length) { note.append(" · "); appendDuelText(note,tokens); }
+          else if (model.constraint.detail && model.constraint.detail !== model.constraint.name) note.append(" · "+model.constraint.detail);
+          sigilArea.querySelector(".sigian-sigil-list").append(note);
+        }
+      }
+      article.appendChild(sigilArea);
+    }
     if (options.surface !== "game" && options.surface !== "hand") {
       const toggle = document.createElement("button");
       toggle.type = "button";
@@ -8967,6 +9007,12 @@
   window.addEventListener("resize",b311HideComponentTooltip);
 
 
+  const quickArtHost = $("#b34QuickArt");
+  if (quickArtHost) new ResizeObserver(([entry])=>{
+    const height = Math.round(entry.contentRect.height);
+    if (height) quickArtHost.parentElement.style.setProperty("--art-edge",height+"px");
+  }).observe(quickArtHost);
+
   function b34RenderQuickArt(card) {
     const host = $("#b34QuickArt");
     if (!host) return;
@@ -8975,7 +9021,28 @@
     if (key === b34QuickArtKey && (key ? host.childNodes.length : !host.childNodes.length)) return;
     b34QuickArtKey = key;
     host.replaceChildren();
-    if (key) host.appendChild(buildArtBlock(card, "quickInfo"));
+    if (key) {
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "art-open";
+      open.setAttribute("aria-label",(A.i18n?.getLanguage?.()==="en" ? "View artwork · " : "Mostra illustrazione · ")+cardName(card));
+      open.append(buildArtBlock(card,"quickInfo"));
+      open.onclick = event=>{
+        event.stopPropagation();
+        const dialog = document.createElement("dialog");
+        dialog.className = "duel-art-gallery";
+        dialog.setAttribute("aria-label",cardName(card));
+        const close = document.createElement("button");
+        close.textContent = "×";
+        close.setAttribute("aria-label",A.i18n?.getLanguage?.()==="en" ? "Close" : "Chiudi");
+        dialog.append(buildArtBlock(card,"sigianFull"),close);
+        dialog.onclick = ()=>dialog.close();
+        dialog.onclose = ()=>dialog.remove();
+        document.body.append(dialog);
+        dialog.showModal();
+      };
+      host.append(open);
+    }
   }
 
   // B35: presentation only; leave FULL, game rules and M2 gestures untouched.
